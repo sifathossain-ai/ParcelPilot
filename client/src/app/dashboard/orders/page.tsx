@@ -272,6 +272,10 @@ export default function OrdersPage() {
       router.push('/dashboard/courier-bookings');
       return;
     }
+    if (nav === 'settings') {
+      router.push('/dashboard/settings');
+      return;
+    }
     router.push('/dashboard');
   };
 

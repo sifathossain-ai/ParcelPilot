@@ -84,6 +84,14 @@ export default function DashboardPage() {
       setNewOrderModalOpen(true);
       return;
     }
+    if (nav === 'courier-bookings') {
+      router.push('/dashboard/courier-bookings');
+      return;
+    }
+    if (nav === 'settings') {
+      router.push('/dashboard/settings');
+      return;
+    }
     setActiveNav(nav);
   };
 

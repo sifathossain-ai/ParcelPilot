@@ -365,6 +365,10 @@ export default function CourierBookingsPage() {
       router.push('/dashboard/orders');
       return;
     }
+    if (nav === 'settings') {
+      router.push('/dashboard/settings');
+      return;
+    }
     router.push('/dashboard');
   };
 
