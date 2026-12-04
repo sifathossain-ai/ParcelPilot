@@ -175,6 +175,10 @@ export default function NewOrderPage() {
       router.push('/dashboard/orders');
       return;
     }
+    if (nav === 'courier-bookings') {
+      router.push('/dashboard/courier-bookings');
+      return;
+    }
     router.push('/dashboard');
   };
 
