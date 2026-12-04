@@ -1,14 +1,56 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { getStoredUser, clearAuthSession, AuthUser } from '@/lib/auth';
+import {
+  INITIAL_ORDERS,
+  INITIAL_ATTENTION_ITEMS,
+  DASHBOARD_COPY,
+  DashboardNavKey,
+  ConsignmentOrder,
+  AttentionItem,
+} from '@/data/dashboardMock';
+import DashboardSidebar from '@/components/dashboard/DashboardSidebar';
+import DashboardTopbar from '@/components/dashboard/DashboardTopbar';
+import AnalyticsSection from '@/components/dashboard/AnalyticsSection';
+import AttentionAndRoster from '@/components/dashboard/AttentionAndRoster';
+import {
+  NewOrderModal,
+  AttentionFixModal,
+  OrderInspectorModal,
+} from '@/components/dashboard/QuickOrderModal';
 
 export default function DashboardPage() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<'orders' | 'extract'>('orders');
   const [user, setUser] = useState<AuthUser | null>(null);
+  const [lang, setLang] = useState<'EN' | 'BN'>('EN');
+  const [activeNav, setActiveNav] = useState<DashboardNavKey>('dashboard');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const [orders, setOrders] = useState<ConsignmentOrder[]>(INITIAL_ORDERS);
+  const [attentionItems, setAttentionItems] = useState<AttentionItem[]>(
+    INITIAL_ATTENTION_ITEMS,
+  );
+  const [totalOrdersCount, setTotalOrdersCount] = useState(148);
+  const [readyToBookCount, setReadyToBookCount] = useState(24);
+  const [inTransitCount, setInTransitCount] = useState(86);
+  const [deliveredCount] = useState(34);
+
+  const [newOrderModalOpen, setNewOrderModalOpen] = useState(false);
+  const [editingAttention, setEditingAttention] =
+    useState<AttentionItem | null>(null);
+  const [inspectingOrder, setInspectingOrder] = useState<{
+    order: ConsignmentOrder;
+    mode: 'track' | 'receipt';
+  } | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3200);
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -20,142 +62,299 @@ export default function DashboardPage() {
     return () => clearTimeout(timer);
   }, []);
 
+  // Keyboard shortcut Cmd/Ctrl + N for + New Order
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'n') {
+        e.preventDefault();
+        setNewOrderModalOpen(true);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   const handleLogout = () => {
     clearAuthSession();
     router.push('/login');
   };
 
+  const handleSelectNav = (nav: DashboardNavKey) => {
+    if (nav === 'new-order') {
+      setNewOrderModalOpen(true);
+      return;
+    }
+    if (nav === 'courier-bookings') {
+      router.push('/dashboard/courier-bookings');
+      return;
+    }
+    if (nav === 'settings') {
+      router.push('/dashboard/settings');
+      return;
+    }
+    setActiveNav(nav);
+  };
+
+  const handleExportCsv = () => {
+    const headers = [
+      'Order ID',
+      'Customer',
+      'Phone',
+      'Delivery Location',
+      'COD Amount',
+      'AI Confidence',
+      'Status',
+      'Steadfast ID',
+    ];
+    const rows = orders.map((o) => [
+      o.id,
+      `"${o.customerName}"`,
+      o.phone,
+      `"${o.deliveryLocation}"`,
+      o.codAmount,
+      `${o.aiConfidence}%`,
+      o.status,
+      o.steadfastId || 'Unassigned',
+    ]);
+    const csvContent =
+      [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'parcelpilot_daily_dispatch.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+    showToast('Exported parcelpilot_daily_dispatch.csv');
+  };
+
+  const handleCreateOrder = (newOrder: ConsignmentOrder) => {
+    setOrders((prev) => [newOrder, ...prev]);
+    setTotalOrdersCount((prev) => prev + 1);
+    setReadyToBookCount((prev) => prev + 1);
+    showToast(`Added ${newOrder.id} (${newOrder.customerName}) as READY_TO_BOOK`);
+  };
+
+  const handleBookOrder = (orderId: string) => {
+    const generatedSf = `SF-${Math.floor(70000000 + Math.random() * 29000000)}`;
+    setOrders((prev) =>
+      prev.map((o) =>
+        o.id === orderId
+          ? {
+              ...o,
+              status: 'BOOKED',
+              steadfastId: o.steadfastId || generatedSf,
+            }
+          : o,
+      ),
+    );
+    setReadyToBookCount((prev) => Math.max(0, prev - 1));
+    setInTransitCount((prev) => prev + 1);
+    showToast(`Booked ${orderId} to Steadfast Courier (${generatedSf})`);
+  };
+
+  const handleBatchVerify = () => {
+    setAttentionItems([]);
+    showToast('All flagged consignments verified and cleared.');
+  };
+
+  const handleSaveAttentionFix = (id: string, updatedValue: string) => {
+    setAttentionItems((prev) => prev.filter((item) => item.id !== id));
+    setEditingAttention(null);
+    showToast(`Verified consignment details: ${updatedValue}`);
+  };
+
+  const shopDisplayName = user?.shopName || 'Dhaka Trends & Co.';
+  const t = DASHBOARD_COPY[lang];
+  const nextOrderNumber = 8493 + (orders.length - INITIAL_ORDERS.length);
+
   return (
-    <div className="min-h-screen bg-[#f8f9ff] p-4 sm:p-6 text-[#0b1c30]">
-      {/* Top Header */}
-      <header className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#006d32] flex items-center justify-center text-white shadow-sm">
-            <span className="material-symbols-outlined text-[24px]">local_shipping</span>
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl font-bold text-[#0b1c30]">ParcelPilot Dashboard</h1>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#00d166]/20 text-[#006d32] border border-[#00d166]/40">
-                ACTIVE
-              </span>
-            </div>
-            <p className="text-xs text-[#64748b]">
-              {user ? (
-                <span>Logged in as <strong className="text-[#0b1c30]">{user.shopName || user.email}</strong> ({user.email})</span>
-              ) : (
-                'AI Address Structuring & Courier Automation Hub'
-              )}
-            </p>
-          </div>
-        </div>
+    <div className="min-h-screen bg-[#f8f9ff] text-[#0b1c30] font-sans">
+      <DashboardSidebar
+        activeNav={activeNav}
+        onSelectNav={handleSelectNav}
+        user={user}
+        onLogout={handleLogout}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+      />
 
-        <div className="flex items-center gap-2.5 flex-wrap self-end sm:self-auto">
-          <div className="flex gap-1.5 bg-[#eff4ff] p-1 rounded-xl">
-            <button
-              onClick={() => setActiveTab('orders')}
-              className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-                activeTab === 'orders'
-                  ? 'bg-white text-[#0b1c30] shadow-xs'
-                  : 'text-[#64748b] hover:text-[#0b1c30]'
-              }`}
-            >
-              Orders / Leads
-            </button>
-            <button
-              onClick={() => setActiveTab('extract')}
-              className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-                activeTab === 'extract'
-                  ? 'bg-white text-[#0b1c30] shadow-xs'
-                  : 'text-[#64748b] hover:text-[#0b1c30]'
-              }`}
-            >
-              + Parse Raw Chat (AI)
-            </button>
-          </div>
+      <div className="lg:pl-[260px]">
+        <DashboardTopbar
+          lang={lang}
+          onChangeLang={setLang}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          onOpenNewOrder={() => setNewOrderModalOpen(true)}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          onSelectNav={handleSelectNav}
+          user={user}
+          onLogout={handleLogout}
+        />
 
-          <Link
-            href="/"
-            className="px-3 py-1.5 text-xs font-semibold text-[#64748b] hover:text-[#0b1c30] hover:bg-slate-100 rounded-lg transition-colors inline-flex items-center gap-1"
-          >
-            <span className="material-symbols-outlined text-[16px]">home</span>
-            <span>Home</span>
-          </Link>
-
-          <button
-            onClick={handleLogout}
-            className="px-3.5 py-1.5 text-xs font-bold text-red-600 hover:bg-red-50 rounded-lg transition-colors border border-red-200 inline-flex items-center gap-1 cursor-pointer"
-          >
-            <span className="material-symbols-outlined text-[16px]">logout</span>
-            <span>Sign Out</span>
-          </button>
-        </div>
-      </header>
-
-      {/* Main Content Area */}
-      <main className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100">
-        {activeTab === 'orders' ? (
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h2 className="text-lg font-bold text-[#0b1c30]">Consignments Ready to Book</h2>
-                <p className="text-xs text-[#64748b]">Structured leads ready for 1-click Steadfast booking</p>
-              </div>
-              <button
-                onClick={() => setActiveTab('extract')}
-                className="px-4 py-2 bg-[#00d166] hover:bg-[#00b858] text-[#00210b] font-bold text-xs rounded-xl shadow-xs inline-flex items-center gap-1.5"
-              >
-                <span className="material-symbols-outlined text-[16px]">add</span>
-                <span>New AI Consignment</span>
-              </button>
-            </div>
-
-            <div className="border border-dashed border-slate-200 bg-[#eff4ff]/30 rounded-2xl p-10 text-center flex flex-col items-center justify-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-[#eff4ff] flex items-center justify-center text-[#006d32]">
-                <span className="material-symbols-outlined text-[28px]">local_shipping</span>
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-[#0b1c30]">No consignments queued yet</p>
-                <p className="text-xs text-[#64748b] mt-0.5 max-w-sm">
-                  Paste raw customer chat messages from Facebook Messenger or WhatsApp to extract addresses automatically.
-                </p>
-              </div>
-              <button
-                onClick={() => setActiveTab('extract')}
-                className="mt-2 px-4 py-2 bg-white border border-slate-200 text-xs font-bold text-[#0b1c30] hover:bg-slate-50 rounded-xl shadow-2xs"
-              >
-                Try AI Parser Now
-              </button>
-            </div>
-          </div>
-        ) : (
-          <div>
-            <div className="mb-4">
-              <h2 className="text-lg font-bold text-[#0b1c30]">AI Chat-to-Address Parser</h2>
-              <p className="text-xs text-[#64748b]">Paste unstructured Bangladeshi customer chats to extract Name, Phone, and Thana</p>
-            </div>
-
-            <div className="border border-slate-200 rounded-2xl p-5 bg-[#eff4ff]/20 flex flex-col gap-3">
-              <label className="text-xs font-semibold text-[#0b1c30]">Raw Customer Message</label>
-              <textarea
-                rows={4}
-                placeholder="e.g. ভাইয়া আমার নাম সাকিব। মিরপুর ১০, ব্লক সি, রোড ৪, বাসা ১২। ফোন 01712345678। ২ টা টিশার্ট পাঠায়েন।"
-                className="w-full p-3 rounded-xl bg-white border border-slate-200 text-sm text-[#0b1c30] focus:outline-none focus:border-[#00d166]"
-              />
-              <div className="flex justify-end">
+        <main className="w-full pt-20 sm:pt-22 px-4 sm:px-6 lg:px-8 pb-8">
+          <div className="flex flex-col w-full gap-6">
+            {/* Sub-tab Banner when viewing Orders / Courier Bookings / Settings */}
+            {activeNav !== 'dashboard' && (
+              <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-xs flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-[#006d32]">
+                    {activeNav === 'orders'
+                      ? 'inventory_2'
+                      : activeNav === 'courier-bookings'
+                        ? 'local_shipping'
+                        : 'settings'}
+                  </span>
+                  <span className="font-semibold text-[14px] capitalize">
+                    {activeNav.replace('-', ' ')} View (Mock Preview)
+                  </span>
+                </div>
                 <button
                   type="button"
-                  onClick={() => alert('AI Engine ready! Connect server API to run live OpenAI/Gemini extraction.')}
-                  className="px-5 py-2.5 bg-[#00d166] hover:bg-[#00b858] text-[#00210b] font-bold text-xs rounded-xl shadow-xs inline-flex items-center gap-1.5 cursor-pointer"
+                  onClick={() => setActiveNav('dashboard')}
+                  className="text-[12px] font-semibold text-[#0059bb] hover:underline cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[16px]">auto_awesome</span>
-                  <span>Extract Address</span>
+                  Back to Overview
+                </button>
+              </div>
+            )}
+
+            {/* 1. Header & Welcome Area */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex flex-col gap-1">
+                <div className="flex items-center gap-1.5">
+                  <h1 className="text-[22px] sm:text-[24px] leading-[32px] font-semibold text-[#0b1c30] tracking-tight">
+                    {t.welcomeBack}, {shopDisplayName}
+                  </h1>
+                  <span className="text-[24px]" aria-hidden="true">
+                    👋
+                  </span>
+                </div>
+                <p className="text-[14px] leading-[20px] text-[#565e74]">
+                  {t.subtitle}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleExportCsv}
+                  className="inline-flex items-center gap-2 h-10 px-4 bg-white text-[#0b1c30] font-semibold text-[13px] rounded-lg shadow-xs border border-slate-100 hover:bg-[#eff4ff] transition-all cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-[18px] text-[#565e74]">
+                    download
+                  </span>
+                  <span>{t.exportCsv}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setNewOrderModalOpen(true)}
+                  className="inline-flex items-center gap-2 h-10 px-4 bg-[#00d166] text-[#005324] font-semibold text-[13px] rounded-lg shadow-xs hover:brightness-95 transition-all cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-[18px]">
+                    add_circle
+                  </span>
+                  <span>{t.newOrderPaste}</span>
+                  <kbd className="ml-1 px-1.5 py-0.5 text-[11px] font-semibold bg-[#005324]/10 rounded">
+                    ⌘N
+                  </kbd>
                 </button>
               </div>
             </div>
+
+            {activeNav === 'settings' ? (
+              <div className="bg-white rounded-xl p-6 shadow-xs border border-slate-100 max-w-2xl">
+                <h2 className="text-[18px] font-bold text-[#0b1c30] mb-1">
+                  Merchant &amp; Steadfast API Settings
+                </h2>
+                <p className="text-[13px] text-[#565e74] mb-4">
+                  Connect live Steadfast Courier API keys once backend server deployment is active.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
+                  <div>
+                    <label className="block font-semibold text-[#0b1c30] mb-1">
+                      Store Name
+                    </label>
+                    <input
+                      readOnly
+                      value={shopDisplayName}
+                      className="w-full h-10 px-3 rounded-lg bg-[#eff4ff] border border-[#bbcbb9]/40 text-[#0b1c30]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-[#0b1c30] mb-1">
+                      Merchant Email
+                    </label>
+                    <input
+                      readOnly
+                      value={user?.email || 'dhakatrends@gmail.com'}
+                      className="w-full h-10 px-3 rounded-lg bg-[#eff4ff] border border-[#bbcbb9]/40 text-[#0b1c30]"
+                    />
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <>
+                {activeNav === 'dashboard' && (
+                  <AnalyticsSection
+                    lang={lang}
+                    totalOrdersCount={totalOrdersCount}
+                    readyToBookCount={readyToBookCount}
+                    inTransitCount={inTransitCount}
+                    deliveredCount={deliveredCount}
+                  />
+                )}
+
+                <AttentionAndRoster
+                  lang={lang}
+                  attentionItems={attentionItems}
+                  onBatchVerify={handleBatchVerify}
+                  onResolveAttention={(item) => setEditingAttention(item)}
+                  orders={orders}
+                  totalOrdersCount={totalOrdersCount}
+                  searchQuery={searchQuery}
+                  onBookOrder={handleBookOrder}
+                  onInspectOrder={(order, mode) =>
+                    setInspectingOrder({ order, mode })
+                  }
+                  onViewAllOrders={() => setActiveNav('orders')}
+                />
+              </>
+            )}
           </div>
-        )}
-      </main>
+        </main>
+      </div>
+
+      {/* Modals */}
+      <NewOrderModal
+        open={newOrderModalOpen}
+        onClose={() => setNewOrderModalOpen(false)}
+        onCreateOrder={handleCreateOrder}
+        nextOrderNum={nextOrderNumber}
+      />
+
+      <AttentionFixModal
+        key={editingAttention?.id || 'closed'}
+        item={editingAttention}
+        onClose={() => setEditingAttention(null)}
+        onSaveFix={handleSaveAttentionFix}
+      />
+
+      <OrderInspectorModal
+        inspection={inspectingOrder}
+        onClose={() => setInspectingOrder(null)}
+      />
+
+      {/* Toast Notification */}
+      {toastMessage && (
+        <div className="fixed bottom-5 right-5 z-50 bg-[#0b1c30] text-white px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 text-[13px] font-medium flex items-center gap-2">
+          <span className="material-symbols-outlined text-[#00d166] text-[18px]">
+            check_circle
+          </span>
+          <span>{toastMessage}</span>
+        </div>
+      )}
     </div>
   );
 }
