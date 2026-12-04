@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { AuthUser } from '@/lib/auth';
 import { DashboardNavKey } from '@/data/dashboardMock';
 
@@ -22,6 +23,7 @@ export default function DashboardSidebar({
   mobileOpen,
   onCloseMobile,
 }: DashboardSidebarProps) {
+  const router = useRouter();
   const shopName = user?.shopName || 'Dhaka Trends & Co.';
   const email = user?.email || 'dhakatrends@gmail.com';
 
@@ -67,8 +69,12 @@ export default function DashboardSidebar({
                 key={item.key}
                 type="button"
                 onClick={() => {
-                  onSelectNav(item.key);
                   onCloseMobile();
+                  if (item.key === 'new-order' && activeNav !== 'new-order') {
+                    router.push('/dashboard/new-order');
+                    return;
+                  }
+                  onSelectNav(item.key);
                 }}
                 aria-current={isActive ? 'page' : undefined}
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[14px] transition-all cursor-pointer text-left ${
