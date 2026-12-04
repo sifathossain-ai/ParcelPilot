@@ -7,7 +7,9 @@ const CHIP_STYLE: Record<EntityKind, { className: string; icon: string }> = {
   address: { className: 'bg-[#d3e4fe] text-[#0059bb]', icon: 'location_on' },
   name: { className: 'bg-[#d8e2ff] text-[#001a41]', icon: 'person' },
   phone: { className: 'bg-[#64ff92] text-[#00210b]', icon: 'call' },
+  altPhone: { className: 'bg-[#bbf7d0] text-[#00210b]', icon: 'phone_forwarded' },
   cod: { className: 'bg-[#dce9ff] text-[#0b1c30] font-bold tabular-nums', icon: 'payments' },
+  note: { className: 'bg-[#fef3c7] text-[#78350f]', icon: 'sticky_note_2' },
 };
 
 type Segment = { text: string; entity?: ParsedEntity };

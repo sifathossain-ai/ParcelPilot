@@ -3,7 +3,7 @@
 
 export type PresetKey = 'mirpur' | 'chattogram' | 'banglish';
 
-export type EntityKind = 'address' | 'name' | 'phone' | 'cod';
+export type EntityKind = 'address' | 'name' | 'phone' | 'altPhone' | 'cod' | 'note';
 
 export interface ParsedEntity {
   kind: EntityKind;
@@ -164,14 +164,49 @@ const AREA_LOOKUP: [RegExp, string, string, string][] = [
   [/mirpur|মিরপুর/i, 'Mirpur', 'Mirpur', DISTRICT_HUBS[0]],
   [/uttara|উত্তরা/i, 'Uttara', 'Uttara West', DISTRICT_HUBS[0]],
   [/dhanmondi|ধানমন্ডি/i, 'Dhanmondi', 'Dhanmondi', DISTRICT_HUBS[0]],
+  [/banani|বনানী/i, 'Banani', 'Banani', DISTRICT_HUBS[0]],
   [/gulshan|গুলশান/i, 'Gulshan', 'Gulshan', DISTRICT_HUBS[0]],
   [/mohammadpur|মোহাম্মদপুর/i, 'Mohammadpur', 'Mohammadpur', DISTRICT_HUBS[0]],
+  [/badda|বাড্ডা/i, 'Badda', 'Badda', DISTRICT_HUBS[0]],
+  [/bashundhara|বসুন্ধরা/i, 'Bashundhara R/A', 'Vatara', DISTRICT_HUBS[0]],
+  [/rampura|রামপুরা/i, 'Rampura', 'Rampura', DISTRICT_HUBS[0]],
+  [/jatrabari|যাত্রাবাড়ী/i, 'Jatrabari', 'Jatrabari', DISTRICT_HUBS[0]],
+  [/motijheel|মতিঝিল/i, 'Motijheel', 'Motijheel', DISTRICT_HUBS[0]],
+  [/farmgate|ফার্মগেট/i, 'Farmgate', 'Tejgaon', DISTRICT_HUBS[0]],
+  [/tejgaon|তেজগাঁও/i, 'Tejgaon', 'Tejgaon', DISTRICT_HUBS[0]],
+  [/savar|সাভার/i, 'Savar', 'Savar', DISTRICT_HUBS[0]],
   [/nasirabad/i, 'Nasirabad', 'Panchlaish', 'Chattogram'],
+  [/agrabad|আগ্রাবাদ/i, 'Agrabad', 'Double Mooring', 'Chattogram'],
   [/chattogram|chittagong|চট্টগ্রাম/i, 'Chattogram City', 'Kotwali', 'Chattogram'],
+  [/zindabazar|জিন্দাবাজার/i, 'Zindabazar', 'Kotwali', 'Sylhet'],
   [/sylhet|সিলেট/i, 'Sylhet City', 'Kotwali', 'Sylhet'],
+  [/boalia|বোয়ালিয়া/i, 'Boalia', 'Boalia', 'Rajshahi'],
+  [/rajshahi|রাজশাহী/i, 'Rajshahi City', 'Boalia', 'Rajshahi'],
+  [/khulna|খুলনা/i, 'Khulna Sadar', 'Khulna Sadar', 'Khulna'],
   [/gazipur|গাজীপুর/i, 'Gazipur Sadar', 'Gazipur Sadar', 'Gazipur'],
   [/narayanganj|নারায়ণগঞ্জ/i, 'Narayanganj Sadar', 'Narayanganj Sadar', 'Narayanganj'],
 ];
+
+const ALT_PHONE_CUE_RE =
+  /(?:alternative|alt\b|secondary|backup|2nd|second|another|extra|বিকল্প|অন্য\s*(?:নাম্বার|নম্বর|ফোন)?|আরেক(?:টা|টি)|দ্বিতীয়|বন্ধ\s*থাকলে|না\s*পেলে)/i;
+
+const NON_ADDRESS_CLAUSE_RE =
+  /^(?:নাম|name|receiver|প্রাপক|customer|ফোন|মোবাইল|phone|mobile|alternative|alt\b|secondary|বিকল্প|ক্যাশ|cash|cod|total\s*bill|bill|landmark|note|delivery\s*note|ল্যান্ডমার্ক|নোট|ডেলিভারি\s*নোট)\b/i;
+
+const ADDRESS_CUE_RE =
+  /(?:বাসা|বাড়ি|রোড|ব্লক|সেক্টর|ফ্ল্যাট|তলা|বিল্ডিং|হাউজ|লেন|গলি|পাড়া|মহল্লা|সড়ক|house|road|flat|floor|building|block|sector|lane|avenue|society|housing)/i;
+
+const GREETING_PREFIX_RE =
+  /^(?:হ্যালো|আসসালামু\s*আলাইকুম|সালামু\s*আলাইকুম|ভাইয়া|ভাই|আপু|দাদা|স্যার|bhaiya|bhai|apu|hello|hi|assalamu\s*alaikum)[,\s।:-]*/i;
+
+const TIME_SCHEDULE_RE =
+  /(?:সকাল|সকালে|দুপুর|দুপুরে|দুপুর\s*বেলা|বিকাল|বিকালে|বিকেল|বিকেলে|সন্ধ্যা|সন্ধ্যায়|রাত|রাতে|কালকে|আগামীকাল|আজকে|আজকেই|[0-9০-৯]+\s*টার?\s*(?:আগে|পরে|মধ্যে|দিকে)|\b(?:sokal|sokale|shokal|shokale|dupur|dupure|dupur\s*bela|bikal|bikale|bikel|bikele|sondha|shondha|shondhay|raat|rate|ratey|kalke|agamikal|ajke|ajkei|morning|noon|afternoon|evening|night|tonight|tomorrow|today)\b|\b\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm)\b|\b\d{1,2}\s*tar\s*(?:age|pore|moddhe|dike)\b)/i;
+
+const DELIVERY_ACTION_RE =
+  /(?:ডেলিভারি|পার্সেল|অর্ডার|পাঠা|দিয়েন|দিবেন|দিতে|করবেন|আসবেন|লাগবে|যাবে|চাই|\b(?:delivery|deliver|parcel|order|patha\w*|diyen|diben|dite|korben|koro|ashben|asben|lagbe|jabe|send)\b)/i;
+
+const DIRECT_DELIVERY_NOTE_RE =
+  /(?:ডেলিভারি(?:টা|টি)?\s+.*?(?:দিয়েন|দিবেন|দিতে|করবেন|পাঠাবেন)|\bdelivery(?:\s*ta|\s*ti)?\s+.*?(?:diyen|diben|dite|korben|koro)\b|(?:আসার\s*আগে|ডেলিভারির?\s*আগে|নিচে\s*এসে|গেটে\s*এসে)?\s*(?:একটু\s*)?(?:কল|ফোন|নক)\s*(?:দিয়ে|করে|দিবেন|দিয়েন|করবেন)|\b(?:call|phone|knock|ring)\s+(?:before|prior|diye|kore|diben|diyen|korben)\b|(?:গার্ডের?\s*কাছে|সিকিউরিটির?\s*কাছে|রিসেপশনে|সাবধানে|ভঙ্গুর|জরুরি\s*লাগবে|তাড়াতাড়ি\s*পাঠাবেন)|\b(?:leave\s+with\s+(?:guard|security|reception)|guard\s*er\s*kache|urgent(?:\s*lagbe|\s*delivery)?|fragile|handle\s+with\s+care|(?:kindly|please)\s+send\s+by\s+\S+)\b)/i;
 
 export function parseCustomerMessage(raw: string, preset?: PresetKey | null): ParseResult {
   if (preset && PRESET_MESSAGES[preset].text === raw) {
@@ -182,48 +217,226 @@ export function parseCustomerMessage(raw: string, preset?: PresetKey | null): Pa
   const fields: CourierFields = { ...EMPTY_FIELDS };
   let score = 40;
 
-  // Phone (english or bangla digits)
-  const phoneMatch = raw.match(/(?:\+?88)?[0০][1১][3-9৩-৯][0-9০-৯]{8}/);
-  if (phoneMatch) {
-    const clean = toEnglishDigits(phoneMatch[0]).replace(/^\+?88/, '');
-    fields.phone = clean;
-    entities.push({ kind: 'phone', match: phoneMatch[0], label: formatPhone(clean) });
-    score += 20;
+  // 1. Phones: detect primary and alternative numbers (Bangla or English digits)
+  const phoneRegex =
+    /(?<![0-9০-৯])(?:\+?[8৮]{2}[\s-]?)?[0০][1১][3-9৩-৯](?:[\s-]?[0-9০-৯]){8}(?![0-9০-৯])/g;
+  const seenPhones = new Set<string>();
+  const phoneItems: { raw: string; clean: string; isExplicitAlt: boolean }[] = [];
+
+  for (const match of raw.matchAll(phoneRegex)) {
+    const rawMatch = match[0];
+    const clean = toEnglishDigits(rawMatch).replace(/\D/g, '').replace(/^88/, '');
+    if (!/^01[3-9]\d{8}$/.test(clean) || seenPhones.has(clean)) continue;
+    seenPhones.add(clean);
+    const startIdx = match.index ?? 0;
+    const lookback = raw.slice(Math.max(0, startIdx - 38), startIdx);
+    phoneItems.push({
+      raw: rawMatch,
+      clean,
+      isExplicitAlt: ALT_PHONE_CUE_RE.test(lookback),
+    });
   }
 
-  // COD amount
+  const primaryPhone = phoneItems.find((item) => !item.isExplicitAlt) ?? phoneItems[0];
+  const altPhone =
+    phoneItems.find((item) => item.clean !== primaryPhone?.clean && item.isExplicitAlt) ??
+    phoneItems.find((item) => item.clean !== primaryPhone?.clean);
+
+  if (primaryPhone) {
+    fields.phone = primaryPhone.clean;
+    entities.push({ kind: 'phone', match: primaryPhone.raw, label: formatPhone(primaryPhone.clean) });
+    score += 20;
+  }
+  if (altPhone) {
+    fields.altPhone = altPhone.clean;
+    entities.push({
+      kind: 'altPhone',
+      match: altPhone.raw,
+      label: `Alt: ${formatPhone(altPhone.clean)}`,
+    });
+    score += 5;
+  }
+
+  // 2. COD amount
   const codMatch =
-    raw.match(/([0-9০-৯][0-9০-৯,]{2,})\s*(?:taka|tk|টাকা|৳)/i) ||
-    raw.match(/(?:cod|bill|৳)\s*([0-9০-৯][0-9০-৯,]{2,})/i);
+    raw.match(/([0-9০-৯][0-9০-৯,]{1,6})\s*(?:taka|tk\b|টাকা|৳|bdt)/i) ||
+    raw.match(
+      /(?:ক্যাশ\s*অন\s*ডেলিভারি|cash\s*on\s*delivery|cod|total\s*bill|bill|মূল্য|দাম|৳)\s*[:：\-]?\s*([0-9০-৯][0-9০-৯,]{1,6})/i,
+    );
   if (codMatch) {
     fields.cod = formatTaka(codMatch[1]);
     entities.push({ kind: 'cod', match: codMatch[1], label: `৳${fields.cod}` });
     score += 15;
   }
 
-  // Name
-  const nameMatch = raw.match(/(?:নাম|name|receiver)\s*[:：]?\s*([^\n,।.0-9০-৯]{3,40})/i);
+  // 3. Recipient name
+  const nameMatch = raw.match(/(?:নাম|name|receiver|প্রাপক|customer)\s*[:：\-]?\s*([^\n,।.!?;0-9০-৯]{2,45})/i);
   if (nameMatch) {
-    const name = nameMatch[1].trim();
-    fields.recipientName = name;
-    entities.push({ kind: 'name', match: name });
-    score += 15;
+    const cleanedName = nameMatch[1]
+      .replace(
+        /\s+(?:ফোন|মোবাইল|নাম্বার|নম্বর|phone|mobile|mob|call|ঠিকানা|address|ক্যাশ|cash|cod|landmark|note|alternative|alt)\b.*$/i,
+        '',
+      )
+      .trim();
+    if (cleanedName) {
+      fields.recipientName = cleanedName;
+      entities.push({ kind: 'name', match: cleanedName });
+      score += 15;
+    }
   }
 
-  // Area / address
+  // 4. Area / Thana / District + Full Delivery Address
+  let areaMatchRaw = '';
   for (const [pattern, area, thana, district] of AREA_LOOKUP) {
     const m = raw.match(pattern);
     if (m) {
       fields.area = area;
       fields.thana = thana;
       fields.district = district;
-      entities.push({ kind: 'address', match: m[0], label: area });
+      areaMatchRaw = m[0];
       score += 10;
       break;
     }
   }
-  const addrMatch = raw.match(/(?:house|road|bari|বাসা|রোড|ফ্ল্যাট|delivery to|location)[^।\n]*/i);
-  fields.fullAddress = addrMatch ? addrMatch[0].replace(/^(delivery to|location)\s*:?\s*/i, '').trim() : fields.area;
+
+  let addressEntitySpan = '';
+  const labeledAddrMatch = raw.match(
+    /(?:ডেলিভারি\s*ঠিকানা|ঠিকানা|delivery\s*(?:location|address|to)|address|location)\s*[:：\-]?\s*([^\n।!?]+?)(?=(?:\.(?!\d)|[।\n!?]|,\s*(?:নাম|name|receiver|ফোন|মোবাইল|phone|mobile|ক্যাশ|cash|cod|total|bill|landmark|note|alt)|$))/i,
+  );
+
+  if (labeledAddrMatch?.[1]) {
+    const cleaned = labeledAddrMatch[1].trim();
+    fields.fullAddress = cleaned;
+    addressEntitySpan = cleaned;
+  } else {
+    const sentences = raw
+      .split(/(?:[।\n!?]+|\.(?!\d))/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const addrSentence = sentences.find(
+      (s) =>
+        (ADDRESS_CUE_RE.test(s) || (areaMatchRaw && s.includes(areaMatchRaw))) &&
+        !/^(?:নাম|name|receiver|landmark|note|alternative|alt\b)/i.test(s),
+    );
+
+    if (addrSentence) {
+      const filteredClauses = addrSentence
+        .replace(GREETING_PREFIX_RE, '')
+        .split(',')
+        .map((c) => c.trim())
+        .filter((c) => c && !NON_ADDRESS_CLAUSE_RE.test(c) && !/[0০][1১][3-9৩-৯]/.test(c));
+      const candidate = filteredClauses.join(', ').trim();
+      if (candidate) {
+        fields.fullAddress = candidate;
+        addressEntitySpan = raw.includes(candidate) ? candidate : areaMatchRaw;
+      }
+    }
+  }
+
+  if (!fields.fullAddress) {
+    fields.fullAddress = fields.area;
+  }
+  if (!addressEntitySpan) {
+    addressEntitySpan = areaMatchRaw;
+  }
+  if (addressEntitySpan) {
+    entities.push({
+      kind: 'address',
+      match: addressEntitySpan,
+      label: addressEntitySpan,
+    });
+  }
+
+  // 5. Landmarks & Delivery Notes (explicit labels, physical landmarks, and conversational notes)
+  const landmarkAndNotes: string[] = [];
+  const noteEntities: string[] = [];
+
+  const pushUniqueNote = (text: string, addAsEntity: boolean) => {
+    const cleaned = text.trim();
+    if (!cleaned) return;
+    const lower = cleaned.toLowerCase();
+    const alreadyInList = landmarkAndNotes.some(
+      (item) => item.toLowerCase().includes(lower) || lower.includes(item.toLowerCase()),
+    );
+    if (!alreadyInList) {
+      landmarkAndNotes.push(cleaned);
+    }
+    if (addAsEntity && !noteEntities.some((n) => n.toLowerCase() === lower)) {
+      noteEntities.push(cleaned);
+    }
+  };
+
+  // 5a. Explicit labeled Landmark / Delivery Note
+  const explicitNoteRegex =
+    /(?:delivery\s*notes?|special\s*notes?|rider\s*notes?|landmarks?|instructions?|notes?|n\.?b\.?|ল্যান্ডমার্ক|ডেলিভারি\s*নোট|বিশেষ\s*দ্রষ্টব্য|নির্দেশনা|নোট)\s*[:：\-]\s*([^\n।!?]+?)(?=(?:\.(?!\d)|[।\n!?]|,\s*(?:alternative|alt\b|secondary|ফোন|phone|mobile|নাম|name|ক্যাশ|cod)\b|$))/gi;
+  for (const m of raw.matchAll(explicitNoteRegex)) {
+    const val = m[1]?.trim();
+    if (val) {
+      pushUniqueNote(val, true);
+    }
+  }
+
+  // 5b. Physical landmarks embedded in text
+  const bnLandmarkMatch =
+    raw.match(/([\u0980-\u09FF]{3,}(?:ের|র)\s+(?:পাশে|পেছনে|পিছনে|সামনে|বিপরীতে|অপোজিটে|মোড়ে|কাছে))/) ||
+    raw.match(/([\u0980-\u09FFa-zA-Z0-9-]+(?:\s+[\u0980-\u09FFa-zA-Z0-9-]+){0,1}\s+এর\s+(?:পাশে|পেছনে|পিছনে|সামনে|বিপরীতে|কাছে))/);
+  const enLandmarkMatch =
+    raw.match(
+      /\b((?:near|beside|behind|opposite|next\s+to|in\s+front\s+of)\s+[A-Za-z0-9\s'-]{3,30}?)(?=(?:[,.।\n!?]|$|\s+(?:house|road|flat|sector|block|receiver|name|phone|mobile|cash|cod)))/i,
+    ) ||
+    raw.match(/\b([A-Za-z0-9]+(?:\s+[A-Za-z0-9]+){0,1}\s+(?:er\s+)?(?:pashe|pechone|pichone|samne|shamne))\b/i);
+
+  const physicalLandmark = (bnLandmarkMatch?.[1] || enLandmarkMatch?.[1] || '').trim();
+  if (physicalLandmark) {
+    const insideAddress = Boolean(addressEntitySpan && addressEntitySpan.includes(physicalLandmark));
+    if (!landmarkAndNotes.some((item) => item.toLowerCase() === physicalLandmark.toLowerCase())) {
+      landmarkAndNotes.unshift(physicalLandmark);
+    }
+    if (!insideAddress) {
+      noteEntities.push(physicalLandmark);
+    }
+  }
+
+  // 5c. Unlabeled conversational delivery notes (e.g. "delivery ta dupur bela dite", "call before delivery")
+  const rawClauses = raw.split(/(?:[।\n!?]+|\.(?!\d)|,)/);
+  for (const rawClause of rawClauses) {
+    const trimmed = rawClause.trim();
+    if (!trimmed || /[0০][1১][3-9৩-৯]/.test(trimmed)) continue;
+    if (
+      /^(?:delivery\s*notes?|special\s*notes?|rider\s*notes?|landmarks?|instructions?|notes?|n\.?b\.?|ল্যান্ডমার্ক|ডেলিভারি\s*নোট|বিশেষ\s*দ্রষ্টব্য|নির্দেশনা|নোট)\s*[:：\-]/i.test(
+        trimmed,
+      )
+    ) {
+      continue;
+    }
+
+    const cleanedClause = trimmed
+      .replace(/^(?:আর|এবং|প্লিজ|দয়া\s*করে|ভাইয়া|ভাই|আপু|please|kindly|and|plz)\s+/i, '')
+      .trim();
+    if (!cleanedClause) continue;
+
+    const isTimingNote = TIME_SCHEDULE_RE.test(cleanedClause) && DELIVERY_ACTION_RE.test(cleanedClause);
+    const isDirectInstruction = DIRECT_DELIVERY_NOTE_RE.test(cleanedClause);
+
+    if (!isTimingNote && !isDirectInstruction) continue;
+
+    const idx = raw.indexOf(trimmed);
+    const endsWithQuestion = idx >= 0 && raw[idx + trimmed.length] === '?';
+    if (endsWithQuestion && noteEntities.length > 0 && !isDirectInstruction) {
+      continue;
+    }
+
+    pushUniqueNote(cleanedClause, true);
+  }
+
+  fields.landmark = landmarkAndNotes.join(' • ');
+  for (const note of noteEntities) {
+    entities.push({ kind: 'note', match: note });
+  }
+  if (fields.landmark) {
+    score += 5;
+  }
 
   return { entities, fields, confidence: Math.min(score, 97) };
 }
@@ -267,6 +480,7 @@ export const NEW_ORDER_COPY = {
     altPhone: 'Alternative Phone',
     altPhonePlaceholder: 'Optional secondary phone',
     landmark: 'Specific Landmark / Delivery Note',
+    noteDetected: 'Note Detected',
     fullAddress: 'Full Delivery Address',
     area: 'Area / Sub-Zone',
     thana: 'Thana / Upazila',
@@ -319,6 +533,7 @@ export const NEW_ORDER_COPY = {
     altPhone: 'বিকল্প ফোন',
     altPhonePlaceholder: 'ঐচ্ছিক দ্বিতীয় নম্বর',
     landmark: 'ল্যান্ডমার্ক / ডেলিভারি নোট',
+    noteDetected: 'নোট শনাক্ত',
     fullAddress: 'পূর্ণ ডেলিভারি ঠিকানা',
     area: 'এলাকা / সাব-জোন',
     thana: 'থানা / উপজেলা',
