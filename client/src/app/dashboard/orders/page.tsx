@@ -268,6 +268,10 @@ export default function OrdersPage() {
       router.push('/dashboard/new-order');
       return;
     }
+    if (nav === 'courier-bookings') {
+      router.push('/dashboard/courier-bookings');
+      return;
+    }
     router.push('/dashboard');
   };
 
