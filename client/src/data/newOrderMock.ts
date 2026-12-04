@@ -188,13 +188,16 @@ const AREA_LOOKUP: [RegExp, string, string, string][] = [
 ];
 
 const ALT_PHONE_CUE_RE =
-  /(?:alternative|alt\b|secondary|backup|2nd|second|another|extra|বিকল্প|অন্য\s*(?:নাম্বার|নম্বর|ফোন)?|আরেক(?:টা|টি)|দ্বিতীয়|বন্ধ\s*থাকলে|না\s*পেলে)/i;
+  /(?:alternative|alt\b|secondary|backup|2nd|second|another|extra|বিকল্প|অন্য\s*(?:নাম্বার|নম্বর|ফোন)?|আরেক(?:টা|টি)|দ্বিতীয়|বন্ধ\s*থাকলে|না\s*পেলে|na\s*pele)/i;
 
 const NON_ADDRESS_CLAUSE_RE =
-  /^(?:নাম|name|receiver|প্রাপক|customer|ফোন|মোবাইল|phone|mobile|alternative|alt\b|secondary|বিকল্প|ক্যাশ|cash|cod|total\s*bill|bill|landmark|note|delivery\s*note|ল্যান্ডমার্ক|নোট|ডেলিভারি\s*নোট)\b/i;
+  /^(?:(?:আমার\s*নাম|আমি|নাম|প্রাপক|amar\s*na+m|amr\s*na+m|my\s*name\s*is|i\s*am|i'm|this\s*is|ami|name|receiver|customer|ফোন|মোবাইল|phone|mobile|alternative|alt\b|secondary|বিকল্প|ক্যাশ|cash|cod|total\s*bill|bill|landmark|note|delivery\s*note|ল্যান্ডমার্ক|নোট|ডেলিভারি\s*নোট)\b)/i;
+
+const ORDER_WANT_CLAUSE_RE =
+  /(?:\b(?:lagbe|chai|nibo|order\s*korbo)\b|লাগবে|চাই|নিব)/i;
 
 const ADDRESS_CUE_RE =
-  /(?:বাসা|বাড়ি|রোড|ব্লক|সেক্টর|ফ্ল্যাট|তলা|বিল্ডিং|হাউজ|লেন|গলি|পাড়া|মহল্লা|সড়ক|house|road|flat|floor|building|block|sector|lane|avenue|society|housing)/i;
+  /(?:বাসা|বাড়ি|রোড|ব্লক|সেক্টর|ফ্ল্যাট|তলা|বিল্ডিং|ভবন|ভিলা|মঞ্জিল|হাউজ|লেন|গলি|পাড়া|মহল্লা|সড়ক|স্ট্যান্ড|মোড়|বাজার|মার্কেট|গেট|প্লাজা|টাওয়ার|house|road|flat|floor|building|block|sector|lane|avenue|society|housing|stand|mor|more|bazar|market|gate|plaza|tower|villa|circle|point)/i;
 
 const GREETING_PREFIX_RE =
   /^(?:হ্যালো|আসসালামু\s*আলাইকুম|সালামু\s*আলাইকুম|ভাইয়া|ভাই|আপু|দাদা|স্যার|bhaiya|bhai|apu|hello|hi|assalamu\s*alaikum)[,\s।:-]*/i;
@@ -207,6 +210,47 @@ const DELIVERY_ACTION_RE =
 
 const DIRECT_DELIVERY_NOTE_RE =
   /(?:ডেলিভারি(?:টা|টি)?\s+.*?(?:দিয়েন|দিবেন|দিতে|করবেন|পাঠাবেন)|\bdelivery(?:\s*ta|\s*ti)?\s+.*?(?:diyen|diben|dite|korben|koro)\b|(?:আসার\s*আগে|ডেলিভারির?\s*আগে|নিচে\s*এসে|গেটে\s*এসে)?\s*(?:একটু\s*)?(?:কল|ফোন|নক)\s*(?:দিয়ে|করে|দিবেন|দিয়েন|করবেন)|\b(?:call|phone|knock|ring)\s+(?:before|prior|diye|kore|diben|diyen|korben)\b|(?:গার্ডের?\s*কাছে|সিকিউরিটির?\s*কাছে|রিসেপশনে|সাবধানে|ভঙ্গুর|জরুরি\s*লাগবে|তাড়াতাড়ি\s*পাঠাবেন)|\b(?:leave\s+with\s+(?:guard|security|reception)|guard\s*er\s*kache|urgent(?:\s*lagbe|\s*delivery)?|fragile|handle\s+with\s+care|(?:kindly|please)\s+send\s+by\s+\S+)\b)/i;
+
+const NAME_FORBIDDEN_WORDS_RE =
+  /\b(?:theke|thake|ekta|duita|tinta|kono|ektu|lagbe|chai|nibo|kinte|order|parcel|delivery|taka|bosta|piece|pcs|saree|dress|shirt|pant|panjabi|pathate|bolchi|dhaka)\b|(?:থেকে|একটা|দুইটা|লাগবে|চাই|নিব|অর্ডার|পার্সেল|ডেলিভারি|টাকা|বস্তা|পাঠাতে|ঢাকা)/i;
+
+function extractRecipientName(raw: string): string {
+  // Tier 1: Explicit name labels (Bangla, Banglish, English)
+  const explicitMatch = raw.match(
+    /(?:আমার\s*নাম|amar\s*na+m|amr\s*(?:na+m|name)|my\s*name\s*is|প্রাপক|receiver|recipient|customer|নাম|name)\s*(?:হলো|হচ্ছে|is|:|：|-)?\s*([^\n,।.!?;0-9০-৯]{2,45})/i,
+  );
+  if (explicitMatch?.[1]) {
+    const cleaned = explicitMatch[1]
+      .replace(
+        /\s+(?:(?:ফোন|মোবাইল|নাম্বার|নম্বর|ঠিকানা|ক্যাশ|বলছি|বলছিলাম|ল্যান্ডমার্ক|নোট)(?=$|\s|[,.।!?])|(?:phone|mobile|mob|call|address|cash|cod|landmark|note|alternative|alt|bolchi|bolchilam)\b).*$/i,
+        '',
+      )
+      .trim();
+    if (cleaned) return cleaned;
+  }
+
+  // Tier 2: Conversational self-introduction ("ami Nazmus Sakib", "আমি নাজমুস সাকিব বলছি")
+  const selfIntroRegex =
+    /(?:^|[।\n!?]\s*|\.(?!\d)\s*|,\s*)(?:(?:হ্যালো|আসসালামু\s*আলাইকুম|সালামু\s*আলাইকুম|ভাইয়া|ভাই|আপু|দাদা|hello|hi|assalamu\s*alaikum|bhaiya|bhai|apu)[,\s]+)*(?:আমি|ami|i\s+am|i'm|this\s+is)\s+([^\n,।.!?;0-9০-৯]{2,40})/gi;
+
+  for (const m of raw.matchAll(selfIntroRegex)) {
+    const rawCandidate = m[1];
+    if (!rawCandidate) continue;
+    const candidate = rawCandidate
+      .replace(
+        /\s+(?:(?:বলছি|বলছিলাম|বলতেছি)(?=$|\s|[,.।!?])|(?:bolchi|bolchilam|boltesi|speaking|here)\b).*$/i,
+        '',
+      )
+      .trim();
+    if (!candidate) continue;
+    if (candidate.split(/\s+/).length > 4) continue;
+    if (NAME_FORBIDDEN_WORDS_RE.test(candidate)) continue;
+    if (AREA_LOOKUP.some(([pattern]) => pattern.test(candidate))) continue;
+    return candidate;
+  }
+
+  return '';
+}
 
 export function parseCustomerMessage(raw: string, preset?: PresetKey | null): ParseResult {
   if (preset && PRESET_MESSAGES[preset].text === raw) {
@@ -270,19 +314,11 @@ export function parseCustomerMessage(raw: string, preset?: PresetKey | null): Pa
   }
 
   // 3. Recipient name
-  const nameMatch = raw.match(/(?:নাম|name|receiver|প্রাপক|customer)\s*[:：\-]?\s*([^\n,।.!?;0-9০-৯]{2,45})/i);
-  if (nameMatch) {
-    const cleanedName = nameMatch[1]
-      .replace(
-        /\s+(?:ফোন|মোবাইল|নাম্বার|নম্বর|phone|mobile|mob|call|ঠিকানা|address|ক্যাশ|cash|cod|landmark|note|alternative|alt)\b.*$/i,
-        '',
-      )
-      .trim();
-    if (cleanedName) {
-      fields.recipientName = cleanedName;
-      entities.push({ kind: 'name', match: cleanedName });
-      score += 15;
-    }
+  const detectedName = extractRecipientName(raw);
+  if (detectedName) {
+    fields.recipientName = detectedName;
+    entities.push({ kind: 'name', match: detectedName });
+    score += 15;
   }
 
   // 4. Area / Thana / District + Full Delivery Address
@@ -325,7 +361,33 @@ export function parseCustomerMessage(raw: string, preset?: PresetKey | null): Pa
         .replace(GREETING_PREFIX_RE, '')
         .split(',')
         .map((c) => c.trim())
-        .filter((c) => c && !NON_ADDRESS_CLAUSE_RE.test(c) && !/[0০][1১][3-9৩-৯]/.test(c));
+        .filter((c) => {
+          if (!c || NON_ADDRESS_CLAUSE_RE.test(c) || /[0০][1১][3-9৩-৯]/.test(c)) {
+            return false;
+          }
+          const hasLocationSignal =
+            ADDRESS_CUE_RE.test(c) || Boolean(areaMatchRaw && c.includes(areaMatchRaw));
+          if (ORDER_WANT_CLAUSE_RE.test(c) && !hasLocationSignal) {
+            return false;
+          }
+          if (fields.recipientName && c.includes(fields.recipientName) && !hasLocationSignal) {
+            return false;
+          }
+          return true;
+        })
+        .map((c) =>
+          c
+            .replace(
+              /^(?:(?:আর|এবং|r|ar|and)\s+)?(?:parcel(?:\s*ta|\s*ti)?|order(?:\s*ta|\s*ti)?|পার্সেল(?:টা|টি)?|অর্ডার(?:টা|টি)?|ডেলিভারি(?:টা|টি)?)\s+/i,
+              '',
+            )
+            .replace(
+              /\s+(?:(?:এ|তে|য়|a|e|te)\s+)?(?:পাঠাতে\s*হবে|পাঠাবেন|পাঠায়েন|পাঠিয়ে\s*দিয়েন|দিতে\s*হবে|ডেলিভারি\s*(?:হবে|দিবেন|দিয়েন|করবেন)|pathate\s*hobe|pathaben|pathayen|pathiye\s*diyen|dite\s*hobe|deliver\s*korben|delivery\s*(?:hobe|diben|diyen))$/i,
+              '',
+            )
+            .trim(),
+        )
+        .filter(Boolean);
       const candidate = filteredClauses.join(', ').trim();
       if (candidate) {
         fields.fullAddress = candidate;
@@ -412,9 +474,10 @@ export function parseCustomerMessage(raw: string, preset?: PresetKey | null): Pa
     }
 
     const cleanedClause = trimmed
-      .replace(/^(?:আর|এবং|প্লিজ|দয়া\s*করে|ভাইয়া|ভাই|আপু|please|kindly|and|plz)\s+/i, '')
+      .replace(/^(?:আর|এবং|প্লিজ|দয়া\s*করে|ভাইয়া|ভাই|আপু|please|kindly|and|plz|r|ar)\s+/i, '')
       .trim();
     if (!cleanedClause) continue;
+    if (fields.fullAddress && cleanedClause.includes(fields.fullAddress)) continue;
 
     const isTimingNote = TIME_SCHEDULE_RE.test(cleanedClause) && DELIVERY_ACTION_RE.test(cleanedClause);
     const isDirectInstruction = DIRECT_DELIVERY_NOTE_RE.test(cleanedClause);
