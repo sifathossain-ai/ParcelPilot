@@ -33,6 +33,7 @@ function ErrorText({ message }: { message?: string }) {
 
 export default function StructuredCourierForm({ t, fields, errors, onChange }: StructuredCourierFormProps) {
   const operator = detectOperator(fields.phone);
+  const altOperator = fields.altPhone ? detectOperator(fields.altPhone) : null;
   const nameOk = fields.recipientName.trim().length >= 2;
 
   return (
@@ -105,27 +106,50 @@ export default function StructuredCourierForm({ t, fields, errors, onChange }: S
 
         {/* Alt phone */}
         <div className="flex flex-col gap-1">
-          <label htmlFor="altPhone" className="text-[13px] font-semibold text-[#0b1c30]">
-            {t.altPhone}
-          </label>
-          <input
-            id="altPhone"
-            type="tel"
-            inputMode="numeric"
-            maxLength={11}
-            value={fields.altPhone}
-            placeholder={t.altPhonePlaceholder}
-            onChange={(e) => onChange('altPhone', e.target.value.replace(/[^\d]/g, ''))}
-            className={`${inputBase} px-4 tabular-nums ${inputState(!!errors.altPhone)}`}
-          />
+          <div className="flex items-center justify-between">
+            <label htmlFor="altPhone" className="text-[13px] font-semibold text-[#0b1c30]">
+              {t.altPhone}
+            </label>
+            {fields.altPhone && (
+              <span
+                className={`text-[11px] font-semibold flex items-center gap-1 ${
+                  altOperator ? 'text-[#006d32]' : 'text-[#ba1a1a]'
+                }`}
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${altOperator ? 'bg-[#00d166]' : 'bg-[#ba1a1a]'}`} />
+                {altOperator ? `${altOperator} • ${t.valid}` : t.invalid}
+              </span>
+            )}
+          </div>
+          <div className="relative flex items-center">
+            <span className="absolute left-3 text-[12px] font-semibold text-[#565e74]">+88</span>
+            <input
+              id="altPhone"
+              type="tel"
+              inputMode="numeric"
+              maxLength={11}
+              value={fields.altPhone}
+              placeholder={t.altPhonePlaceholder}
+              onChange={(e) => onChange('altPhone', e.target.value.replace(/[^\d]/g, ''))}
+              className={`${inputBase} pl-11 pr-4 font-medium tracking-wide tabular-nums ${inputState(!!errors.altPhone)}`}
+            />
+          </div>
           <ErrorText message={errors.altPhone} />
         </div>
 
         {/* Landmark */}
         <div className="flex flex-col gap-1">
-          <label htmlFor="landmark" className="text-[13px] font-semibold text-[#0b1c30]">
-            {t.landmark}
-          </label>
+          <div className="flex items-center justify-between">
+            <label htmlFor="landmark" className="text-[13px] font-semibold text-[#0b1c30]">
+              {t.landmark}
+            </label>
+            {fields.landmark.trim() && (
+              <span className="text-[12px] font-medium text-[#006d32] flex items-center gap-0.5">
+                <span className="material-symbols-outlined text-[14px]">check</span>
+                {t.noteDetected}
+              </span>
+            )}
+          </div>
           <input
             id="landmark"
             type="text"
