@@ -1,5 +1,5 @@
 # ParcelPilot 🚀
-**AI-Assisted Address Structuring and Courier Booking Automation for Bangladeshi F-commerce Sellers**
+**AI-Assisted Address Structuring and Courier Booking Automation for Bangladeshi E-commerce Sellers**
 
 A Software Engineering Capstone Project at Daffodil International University (DS 331).
 
