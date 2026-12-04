@@ -78,6 +78,10 @@ export default function DashboardSidebar({
                     router.push('/dashboard/orders');
                     return;
                   }
+                  if (item.key === 'courier-bookings' && activeNav !== 'courier-bookings') {
+                    router.push('/dashboard/courier-bookings');
+                    return;
+                  }
                   onSelectNav(item.key);
                 }}
                 aria-current={isActive ? 'page' : undefined}
