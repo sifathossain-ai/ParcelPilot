@@ -171,6 +171,10 @@ export default function NewOrderPage() {
 
   const handleNav = (nav: DashboardNavKey) => {
     if (nav === 'new-order') return;
+    if (nav === 'orders') {
+      router.push('/dashboard/orders');
+      return;
+    }
     router.push('/dashboard');
   };
 
