@@ -74,6 +74,10 @@ export default function DashboardSidebar({
                     router.push('/dashboard/new-order');
                     return;
                   }
+                  if (item.key === 'orders' && activeNav !== 'orders') {
+                    router.push('/dashboard/orders');
+                    return;
+                  }
                   onSelectNav(item.key);
                 }}
                 aria-current={isActive ? 'page' : undefined}
