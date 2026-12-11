@@ -409,26 +409,26 @@ export default function LandingPage() {
       </section>
 
       {/* =========================================================================
-          LIVE METRIC STRIP
+          LIVE METRIC ISLAND
           ========================================================================= */}
-      <section className="border-b border-brand-border bg-white py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 divide-x-0 md:divide-x divide-slate-200">
+      <section className="relative z-20 bg-brand-bg pt-8 pb-4 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto stats-glass-island rounded-2xl px-6 py-6 sm:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 divide-x-0 md:divide-x divide-slate-200/80">
             <div className="flex flex-col items-center text-center">
-              <span className="text-3xl sm:text-4xl font-black text-brand-green">{t.metric1Val}</span>
-              <span className="text-xs sm:text-sm font-semibold text-brand-muted mt-1">{t.metric1Label}</span>
+              <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-green">{t.metric1Val}</span>
+              <span className="text-xs sm:text-[13px] font-medium text-brand-muted mt-1">{t.metric1Label}</span>
             </div>
             <div className="flex flex-col items-center text-center">
-              <span className="text-3xl sm:text-4xl font-black text-brand-dark">{t.metric2Val}</span>
-              <span className="text-xs sm:text-sm font-semibold text-brand-muted mt-1">{t.metric2Label}</span>
+              <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-dark">{t.metric2Val}</span>
+              <span className="text-xs sm:text-[13px] font-medium text-brand-muted mt-1">{t.metric2Label}</span>
             </div>
             <div className="flex flex-col items-center text-center">
-              <span className="text-3xl sm:text-4xl font-black text-brand-blue">{t.metric3Val}</span>
-              <span className="text-xs sm:text-sm font-semibold text-brand-muted mt-1">{t.metric3Label}</span>
+              <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-blue">{t.metric3Val}</span>
+              <span className="text-xs sm:text-[13px] font-medium text-brand-muted mt-1">{t.metric3Label}</span>
             </div>
             <div className="flex flex-col items-center text-center">
-              <span className="text-3xl sm:text-4xl font-black text-slate-800">{t.metric4Val}</span>
-              <span className="text-xs sm:text-sm font-semibold text-brand-muted mt-1">{t.metric4Label}</span>
+              <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-800">{t.metric4Val}</span>
+              <span className="text-xs sm:text-[13px] font-medium text-brand-muted mt-1">{t.metric4Label}</span>
             </div>
           </div>
         </div>
@@ -437,16 +437,16 @@ export default function LandingPage() {
       {/* =========================================================================
           PROBLEM SECTION
           ========================================================================= */}
-      <section className="py-20 lg:py-24 bg-brand-bg">
+      <section className="py-16 lg:py-20 bg-brand-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">
+          <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">
               {t.problemBadge}
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-4xl text-brand-dark font-extrabold tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] leading-tight text-brand-dark font-bold tracking-tight">
               {t.problemTitle}
             </h2>
-            <p className="text-base sm:text-lg text-brand-muted">
+            <p className="text-sm sm:text-base text-brand-muted">
               {t.problemDesc}
             </p>
           </div>
