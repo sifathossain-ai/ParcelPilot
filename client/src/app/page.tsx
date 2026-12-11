@@ -667,49 +667,9 @@ export default function LandingPage() {
       </section>
 
       {/* =========================================================================
-          FINAL CTA BANNER
-          ========================================================================= */}
-      <section className="py-16 bg-white border-b border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative bg-brand-dark text-white rounded-3xl p-8 sm:p-14 overflow-hidden shadow-2xl">
-            {/* Ambient decorative blobs */}
-            <div className="absolute -top-24 -right-24 w-80 h-80 bg-brand-green/20 rounded-full blur-3xl pointer-events-none"></div>
-            <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div className="relative z-10 max-w-2xl space-y-5">
-              <div className="space-y-2.5">
-                <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  <span className="w-4 h-[2px] bg-brand-green rounded-full" />
-                  <span>{t.ctaTag}</span>
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-white leading-tight">
-                  {t.ctaTitle}
-                </h2>
-              </div>
-              <p className="text-slate-300 text-sm sm:text-[15px] leading-relaxed">
-                {t.ctaDesc}
-              </p>
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-                <Link
-                  href="/register"
-                  className="bg-brand-green hover:bg-brand-green-hover text-brand-dark font-black text-base px-8 py-4 rounded-xl shadow-lg shadow-brand-green/30 transition-all flex items-center justify-center gap-2"
-                >
-                  <span>{t.ctaButton}</span>
-                  <AppIcon name="arrow_forward" className="text-lg" />
-                </Link>
-              </div>
-              <p className="text-xs text-slate-400">
-                {t.ctaFootnote}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
           COMPREHENSIVE FOOTER
           ========================================================================= */}
-      <footer className="bg-brand-bg py-16" id="contact">
+      <footer className="bg-brand-bg border-t border-brand-border py-16" id="contact">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-brand-border">
             {/* Brand Info */}

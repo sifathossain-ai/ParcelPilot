@@ -167,14 +167,6 @@ export const LANDING_COPY = {
     tier3F4: 'Custom webhook & Google Sheets export',
     tier3Cta: 'Contact Enterprise Sales',
 
-    ctaTag: 'Zero Risk • Set Up in 120 Seconds',
-    ctaTitle: 'Ready to automate your parcel delivery workflow?',
-    ctaDesc:
-      'Stop losing hours to manual typing and return penalties. Join thousands of smart Bangladeshi sellers dispatching parcels effortlessly.',
-    ctaButton: 'Start Shipping Smarter Now',
-    ctaFootnote:
-      '✨ Free 100 AI Address Extractions every month • bKash and Nagad verified',
-
     footerDesc:
       'AI-powered conversational address structuring and seamless courier fulfillment designed specifically for Bangladeshi digital commerce.',
     footerCol1: 'Product',
@@ -360,13 +352,6 @@ export const LANDING_COPY = {
     tier3F3: 'পাঠাও ও রেডএক্স কুরিয়ার ইন্টিগ্রেশন',
     tier3F4: 'কাস্টম ওয়েবহুক ও গুগল শীট এক্সপোর্ট',
     tier3Cta: 'এন্টারপ্রাইজ সেলসে যোগাযোগ করুন',
-
-    ctaTag: 'কোনো ঝুঁকি নেই • ১২০ সেকেন্ডে সেটআপ',
-    ctaTitle: 'পার্সেল ডেলিভারি প্রসেস অটোমেট করতে প্রস্তুত?',
-    ctaDesc:
-      'ম্যানুয়াল টাইপিংয়ে সময় ও টাকা নষ্ট করা বন্ধ করুন। হাজারো স্মার্ট বাংলাদেশি সেলারের সাথে দ্রুত ডেলিভারি শুরু করুন।',
-    ctaButton: 'এখনই স্মার্ট শিপিং শুরু করুন',
-    ctaFootnote: '✨ প্রতি মাসে ১০০টি ফ্রি AI ঠিকানা বিশ্লেষণ • বিকাশ ও নগদ সাপোর্টেড',
 
     footerDesc:
       'বাংলাদেশের ডিজিটাল কমার্সের জন্য বিশেষভাবে নির্মিত AI-চালিত ঠিকানা ফরম্যাটিং ও কুরিয়ার অটোমেশন প্ল্যাটফর্ম।',
