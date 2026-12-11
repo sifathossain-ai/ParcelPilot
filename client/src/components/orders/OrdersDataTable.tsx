@@ -285,7 +285,7 @@ export default function OrdersDataTable({
                         onClick={() => onInspectOrder(order)}
                         className="hover:underline inline-flex items-center gap-1 cursor-pointer"
                       >
-                        <span>{order.id}</span>
+                        <span>{order.displayId || order.id}</span>
                         {!isEditing && (
                           <AppIcon name="open_in_new" className="text-[14px] text-[#565e74]" />
                         )}

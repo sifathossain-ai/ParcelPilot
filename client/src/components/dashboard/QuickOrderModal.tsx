@@ -96,8 +96,8 @@ export function OrderInspectorModal({
             <AppIcon name={mode === 'track' ? 'near_me' : 'receipt'} className="text-[#006d32]" />
             <h3 className="text-[16px] font-bold text-[#0b1c30]">
               {mode === 'track'
-                ? `Steadfast Tracking (${order.id})`
-                : `COD Receipt (${order.id})`}
+                ? `Steadfast Tracking (${order.displayId || order.id})`
+                : `COD Receipt (${order.displayId || order.id})`}
             </h3>
           </div>
           <button

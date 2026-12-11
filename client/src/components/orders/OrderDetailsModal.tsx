@@ -31,7 +31,7 @@ export default function OrderDetailsModal({
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-[16px] font-bold text-[#0b1c30]">
-                  Order {order.id}
+                  Order {order.displayId || order.id}
                 </h3>
                 <span className="px-2 py-0.5 rounded-full bg-[#e5eeff] text-[#0b1c30] text-[10px] font-bold">
                   {order.status}

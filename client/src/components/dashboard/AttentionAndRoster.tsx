@@ -20,6 +20,7 @@ interface AttentionAndRosterProps {
   onBookOrder: (orderId: string) => void;
   onInspectOrder: (order: ConsignmentOrder, mode: 'track' | 'receipt') => void;
   onViewAllOrders: () => void;
+  onRefresh?: () => Promise<void> | void;
 }
 
 const STATUS_FILTERS: ('ALL' | OrderStatus)[] = [
@@ -41,6 +42,7 @@ export default function AttentionAndRoster({
   onBookOrder,
   onInspectOrder,
   onViewAllOrders,
+  onRefresh,
 }: AttentionAndRosterProps) {
   const [statusFilter, setStatusFilter] = useState<'ALL' | OrderStatus>('ALL');
   const [filterOpen, setFilterOpen] = useState(false);
@@ -65,12 +67,18 @@ export default function AttentionAndRoster({
     );
   });
 
-  const handleRefresh = () => {
+  const handleRefresh = async () => {
     setIsRefreshing(true);
-    setTimeout(() => {
-      setIsRefreshing(false);
+    try {
+      if (onRefresh) {
+        await onRefresh();
+      }
       setSyncText('Synchronized just now');
-    }, 550);
+    } finally {
+      setTimeout(() => {
+        setIsRefreshing(false);
+      }, 400);
+    }
   };
 
   return (
@@ -257,7 +265,7 @@ export default function AttentionAndRoster({
                       className="hover:bg-[#eff4ff]/60 transition-colors"
                     >
                       <td className="py-3 px-4 font-semibold text-[#0059bb] text-[12px] whitespace-nowrap">
-                        {order.id}
+                        {order.displayId || order.id}
                       </td>
                       <td className="py-3 px-4">
                         <div className="font-medium text-[#0b1c30]">

@@ -22,6 +22,7 @@ export type DateRangePreset = 'OCT_19_25' | 'TODAY' | 'LAST_30' | 'ALL';
 
 export interface OrderRecord {
   id: string;
+  displayId?: string;
   customerName: string;
   phone: string;
   address: string;

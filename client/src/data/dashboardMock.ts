@@ -11,6 +11,7 @@ export type TrendRange = 'Daily' | 'Weekly' | 'Monthly';
 
 export interface ConsignmentOrder {
   id: string;
+  displayId?: string;
   customerName: string;
   phone: string;
   deliveryLocation: string;

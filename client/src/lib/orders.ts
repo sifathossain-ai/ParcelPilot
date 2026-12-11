@@ -1,4 +1,10 @@
 import { api } from './api';
+import type { OrderRecord, OrderRowStatus } from '@/data/ordersMock';
+import type { ConsignmentOrder, OrderStatus } from '@/data/dashboardMock';
+import type {
+  ConsignmentRecord,
+  ConsignmentStatus,
+} from '@/data/courierBookingsMock';
 
 export type BackendOrderStatus =
   | 'PENDING'
@@ -185,4 +191,174 @@ export async function trackCourierApi(
     `/courier/track/${encodeURIComponent(trackingCode)}`,
   );
   return data;
+}
+
+export function formatShortOrderCode(id: string): string {
+  if (id.startsWith('#')) return id;
+  const compact = id.replace(/-/g, '').slice(0, 6).toUpperCase();
+  return `#PP-${compact || 'ORDER'}`;
+}
+
+export function formatBdPhoneDisplay(phone?: string | null): string {
+  if (!phone) return '01700-000000';
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length === 11 && digits.startsWith('01')) {
+    return `${digits.slice(0, 5)}-${digits.slice(5)}`;
+  }
+  return phone;
+}
+
+export function parseConfidenceScore(
+  aiConfidence?: string | null,
+  status?: BackendOrderStatus,
+): number {
+  if (aiConfidence) {
+    const num = Number(aiConfidence);
+    if (!Number.isNaN(num) && num > 0) {
+      return Math.min(100, Math.max(1, Math.round(num)));
+    }
+    const upper = aiConfidence.trim().toUpperCase();
+    if (upper === 'HIGH') return 96;
+    if (upper === 'MEDIUM') return 82;
+    if (upper === 'LOW') return 64;
+  }
+  return status === 'PENDING' ? 84 : 94;
+}
+
+export function formatRelativeOrderTime(iso?: string): {
+  label: string;
+  dayOffset: number;
+} {
+  if (!iso) return { label: 'Just now', dayOffset: 0 };
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return { label: 'Recently', dayOffset: 0 };
+
+  const diffMs = Math.max(0, Date.now() - date.getTime());
+  const mins = Math.floor(diffMs / 60000);
+  const hours = Math.floor(mins / 60);
+  const days = Math.floor(hours / 24);
+
+  if (mins < 2) return { label: 'Just now', dayOffset: 0 };
+  if (mins < 60) return { label: `${mins} mins ago`, dayOffset: 0 };
+  if (hours < 24) return { label: `${hours}h ago`, dayOffset: 0 };
+  if (days === 1) return { label: 'Yesterday', dayOffset: 1 };
+  return {
+    label: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+    dayOffset: days,
+  };
+}
+
+function normalizeDistrictLabel(district?: string | null): string {
+  const clean = (district || 'Dhaka').trim();
+  if (!clean) return 'Dhaka';
+  if (/^dhaka/i.test(clean)) return 'Dhaka';
+  if (/chattogram|chittagong/i.test(clean)) return 'Chattogram';
+  if (/sylhet/i.test(clean)) return 'Sylhet';
+  if (/rajshahi/i.test(clean)) return 'Rajshahi';
+  if (/khulna/i.test(clean)) return 'Khulna';
+  return clean;
+}
+
+function normalizeCourierPartner(
+  courierName?: string | null,
+): 'Steadfast' | 'Pathao' | 'RedX' {
+  const lower = (courierName || '').toLowerCase();
+  if (lower.includes('pathao')) return 'Pathao';
+  if (lower.includes('redx')) return 'RedX';
+  return 'Steadfast';
+}
+
+export function mapBackendOrderToOrderRecord(order: BackendOrder): OrderRecord {
+  const { label, dayOffset } = formatRelativeOrderTime(order.createdAt);
+  const mappedStatus: OrderRowStatus =
+    order.status === 'IN_TRANSIT' ? 'BOOKED' : order.status;
+
+  return {
+    id: order.id,
+    displayId: formatShortOrderCode(order.id),
+    customerName: order.customerName,
+    phone: formatBdPhoneDisplay(order.customerPhone),
+    address: order.fullAddress,
+    thana: order.thana || order.area || 'Unknown Thana',
+    district: normalizeDistrictLabel(order.district),
+    codAmount: Math.round(Number(order.codAmount) || 0),
+    confidence: parseConfidenceScore(order.aiConfidence, order.status),
+    status: mappedStatus,
+    trackingAwb: order.trackingCode || null,
+    courier: normalizeCourierPartner(order.courierName),
+    dateLabel: label,
+    dayOffset,
+    productSummary: order.landmark || order.area || 'Parcel Consignment',
+    rawMessage: order.rawMessage,
+  };
+}
+
+export function mapBackendOrderToConsignmentOrder(
+  order: BackendOrder,
+): ConsignmentOrder {
+  const { label } = formatRelativeOrderTime(order.createdAt);
+  const mappedStatus: OrderStatus =
+    order.status === 'PENDING' ? 'READY_TO_BOOK' : (order.status as OrderStatus);
+
+  return {
+    id: order.id,
+    displayId: formatShortOrderCode(order.id),
+    customerName: order.customerName,
+    phone: formatBdPhoneDisplay(order.customerPhone),
+    deliveryLocation: [order.thana, order.district]
+      .filter(Boolean)
+      .join(', ') || order.fullAddress,
+    codAmount: Math.round(Number(order.codAmount) || 0),
+    aiConfidence: parseConfidenceScore(order.aiConfidence, order.status),
+    status: mappedStatus,
+    steadfastId: order.trackingCode || null,
+    productNote: order.landmark || order.area || 'AI Parsed Parcel',
+    createdAtLabel: label,
+  };
+}
+
+export function mapBackendOrderToBookingRecord(
+  order: BackendOrder,
+): ConsignmentRecord {
+  const { label, dayOffset } = formatRelativeOrderTime(order.createdAt);
+  const partner = normalizeCourierPartner(order.courierName);
+  const statusMap: Record<BackendOrderStatus, ConsignmentStatus> = {
+    PENDING: 'IN_REVIEW',
+    READY_TO_BOOK: 'IN_REVIEW',
+    BOOKED: 'PICKED_UP',
+    IN_TRANSIT: 'IN_TRANSIT',
+    DELIVERED: 'DELIVERED',
+    RETURNED: 'RETURN_RTO',
+    CANCELLED: 'RETURN_RTO',
+  };
+
+  return {
+    trackingCode: order.trackingCode || `PEND-${order.id.slice(0, 6).toUpperCase()}`,
+    orderId: formatShortOrderCode(order.id),
+    backendOrderId: order.id,
+    recipientName: order.customerName,
+    phone: formatBdPhoneDisplay(order.customerPhone),
+    destination: [order.thana, order.district].filter(Boolean).join(', ') || 'Bangladesh',
+    fullDestination: order.fullAddress,
+    hubNode: `${partner} ${normalizeDistrictLabel(order.district)} Hub`,
+    riderId: '881249',
+    riderPhone: '01711-209911',
+    partner,
+    partnerKey: partner.toLowerCase() as ConsignmentRecord['partnerKey'],
+    mode: 'API',
+    codAmount: Math.round(Number(order.codAmount) || 0),
+    dispatchedAt: label,
+    dispatchedRelative: dayOffset === 0 ? 'Today' : dayOffset === 1 ? 'Yesterday' : '2 days ago',
+    status: statusMap[order.status] || 'PICKED_UP',
+    timeline: [
+      {
+        title: order.trackingCode
+          ? `Consignment Dispatched (${order.trackingCode})`
+          : 'Consignment Awaiting Courier Dispatch',
+        subtitle: `${partner} Sandbox • ${order.fullAddress}`,
+        timestamp: label,
+        active: true,
+      },
+    ],
+  };
 }
