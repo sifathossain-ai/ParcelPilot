@@ -6,6 +6,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
+import { getApiBaseUrl } from '@/lib/api';
 import { loginMerchant, saveAuthSession, AuthUser } from '@/lib/auth';
 
 export default function LoginPage() {
@@ -143,13 +144,14 @@ export default function LoginPage() {
           ? responseData.message.join(', ')
           : responseData.message;
         setErrorMessage(msg || 'Authentication failed. Please verify your credentials.');
-      } else if (axios.isAxiosError(err) && (err.code === 'ERR_NETWORK' || !err.response)) {
-        // Backend server is not running
+      } else if (axios.isAxiosError(err) && (err.code === 'ERR_NETWORK' || err.code === 'ECONNABORTED' || !err.response)) {
+        // Backend server is not reachable or waking up
         setServerOffline(true);
+        const currentApi = getApiBaseUrl();
         setErrorMessage(
           lang === 'EN'
-            ? 'Cannot reach the backend server (http://localhost:5000). You can still continue using Demo Mode below.'
-            : 'ব্যাকএন্ড সার্ভারে সংযোগ স্থাপন করা সম্ভব হয়নি। নিচে ডেমো মোড ব্যবহার করতে পারেন।'
+            ? `Cannot reach the backend server (${currentApi}). If it is waking up on Render, wait ~30s and retry or use Demo Mode.`
+            : `ব্যাকএন্ড সার্ভারে (${currentApi}) সংযোগ স্থাপন করা সম্ভব হয়নি। নিচে ডেমো মোড ব্যবহার করতে পারেন।`
         );
       } else {
         setErrorMessage(
@@ -189,8 +191,7 @@ export default function LoginPage() {
   const handleGoogleLogin = () => {
     setIsGoogleLoading(true);
     setErrorMessage(null);
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
-    window.location.href = `${apiUrl}/auth/google`;
+    window.location.href = `${getApiBaseUrl()}/auth/google`;
   };
 
   return (
