@@ -242,64 +242,66 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
             {/* Left Column: Copy & Value Proposition (7 cols) */}
-            <div className="lg:col-span-7 flex flex-col items-start gap-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                {t.heroBadge}
-              </div>
-
-              <div className="space-y-2">
-                <h1 className="text-4xl sm:text-5xl lg:text-[52px] leading-[1.15] text-brand-dark font-extrabold tracking-tight">
-                  {t.heroTitleTop}<br />
-                  <span className="text-brand-green">{t.heroTitleAccent}</span>
-                </h1>
-                <p className="text-base sm:text-lg text-slate-600 font-medium font-bangla">
-                  {t.heroTaglineBn}
-                </p>
-              </div>
-
-              <p className="text-sm sm:text-base text-brand-muted max-w-lg leading-relaxed">
-                {t.heroDesc}
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto pt-1">
-                <Link
-                  href="/register"
-                  className="bg-brand-green hover:bg-brand-green-hover text-brand-dark font-bold text-sm px-6 py-3 rounded-xl shadow-md shadow-brand-green/20 transition-all flex items-center justify-center gap-2"
-                >
-                  <AppIcon name="bolt" className="text-lg" />
-                  <span>{t.heroCtaPrimary}</span>
-                </Link>
-                <a
-                  href="#how-it-works"
-                  className="bg-white hover:bg-slate-50 text-brand-dark border border-brand-border font-semibold text-sm px-5 py-3 rounded-xl transition-all flex items-center justify-center gap-2 shadow-xs"
-                >
-                  <AppIcon name="play_circle" className="text-brand-blue text-lg" />
-                  <span>{t.heroCtaSecondary}</span>
-                </a>
-              </div>
-
-              <div className="pt-4 flex items-center gap-3 border-t border-brand-border w-full">
-                <div className="flex -space-x-2">
-                  <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold ring-2 ring-white">
-                    SK
-                  </div>
-                  <div className="w-8 h-8 rounded-full bg-brand-green text-brand-dark flex items-center justify-center text-xs font-bold ring-2 ring-white">
-                    FZ
-                  </div>
-                  <div className="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center text-xs font-bold ring-2 ring-white">
-                    RH
-                  </div>
-                  <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-bold ring-2 ring-white">
-                    +2k
-                  </div>
+            <div className="lg:col-span-7">
+              <div className="hero-glass-box rounded-3xl p-6 sm:p-8 lg:p-9 flex flex-col items-start gap-6">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50/90 border border-emerald-200 text-xs font-semibold text-emerald-800">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  {t.heroBadge}
                 </div>
-                <p className="text-xs text-brand-muted">
-                  <span className="text-brand-dark font-semibold">{t.heroSocialCount}</span>{' '}
-                  {t.heroSocialMiddle}{' '}
-                  <span className="text-brand-dark font-semibold">{t.heroSocialAmount}</span>{' '}
-                  {t.heroSocialEnd}
+
+                <div className="space-y-2">
+                  <h1 className="text-4xl sm:text-5xl lg:text-[52px] leading-[1.15] text-brand-dark font-extrabold tracking-tight">
+                    {t.heroTitleTop}<br />
+                    <span className="text-brand-green">{t.heroTitleAccent}</span>
+                  </h1>
+                  <p className="text-base sm:text-lg text-slate-600 font-medium font-bangla">
+                    {t.heroTaglineBn}
+                  </p>
+                </div>
+
+                <p className="text-sm sm:text-base text-brand-muted max-w-lg leading-relaxed">
+                  {t.heroDesc}
                 </p>
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto pt-1">
+                  <Link
+                    href="/register"
+                    className="bg-brand-green hover:bg-brand-green-hover text-brand-dark font-bold text-sm px-6 py-3 rounded-xl shadow-md shadow-brand-green/20 transition-all flex items-center justify-center gap-2"
+                  >
+                    <AppIcon name="bolt" className="text-lg" />
+                    <span>{t.heroCtaPrimary}</span>
+                  </Link>
+                  <a
+                    href="#how-it-works"
+                    className="bg-white/85 hover:bg-white text-brand-dark border border-brand-border font-semibold text-sm px-5 py-3 rounded-xl transition-all flex items-center justify-center gap-2 shadow-xs"
+                  >
+                    <AppIcon name="play_circle" className="text-brand-blue text-lg" />
+                    <span>{t.heroCtaSecondary}</span>
+                  </a>
+                </div>
+
+                <div className="pt-4 flex items-center gap-3 border-t border-brand-border/80 w-full">
+                  <div className="flex -space-x-2">
+                    <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold ring-2 ring-white">
+                      SK
+                    </div>
+                    <div className="w-8 h-8 rounded-full bg-brand-green text-brand-dark flex items-center justify-center text-xs font-bold ring-2 ring-white">
+                      FZ
+                    </div>
+                    <div className="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center text-xs font-bold ring-2 ring-white">
+                      RH
+                    </div>
+                    <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-bold ring-2 ring-white">
+                      +2k
+                    </div>
+                  </div>
+                  <p className="text-xs text-brand-muted">
+                    <span className="text-brand-dark font-semibold">{t.heroSocialCount}</span>{' '}
+                    {t.heroSocialMiddle}{' '}
+                    <span className="text-brand-dark font-semibold">{t.heroSocialAmount}</span>{' '}
+                    {t.heroSocialEnd}
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -416,26 +418,26 @@ export default function LandingPage() {
       </section>
 
       {/* =========================================================================
-          LIVE METRIC STRIP
+          LIVE METRIC ISLAND
           ========================================================================= */}
-      <section className="border-b border-brand-border bg-white py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 divide-x-0 md:divide-x divide-slate-200">
+      <section className="relative z-20 bg-brand-bg pt-8 pb-4 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto stats-glass-island rounded-2xl px-6 py-6 sm:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 divide-x-0 md:divide-x divide-slate-200/80">
             <div className="flex flex-col items-center text-center">
-              <span className="text-3xl sm:text-4xl font-black text-brand-green">{t.metric1Val}</span>
-              <span className="text-xs sm:text-sm font-semibold text-brand-muted mt-1">{t.metric1Label}</span>
+              <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-green">{t.metric1Val}</span>
+              <span className="text-xs sm:text-[13px] font-medium text-brand-muted mt-1">{t.metric1Label}</span>
             </div>
             <div className="flex flex-col items-center text-center">
-              <span className="text-3xl sm:text-4xl font-black text-brand-dark">{t.metric2Val}</span>
-              <span className="text-xs sm:text-sm font-semibold text-brand-muted mt-1">{t.metric2Label}</span>
+              <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-dark">{t.metric2Val}</span>
+              <span className="text-xs sm:text-[13px] font-medium text-brand-muted mt-1">{t.metric2Label}</span>
             </div>
             <div className="flex flex-col items-center text-center">
-              <span className="text-3xl sm:text-4xl font-black text-brand-blue">{t.metric3Val}</span>
-              <span className="text-xs sm:text-sm font-semibold text-brand-muted mt-1">{t.metric3Label}</span>
+              <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-blue">{t.metric3Val}</span>
+              <span className="text-xs sm:text-[13px] font-medium text-brand-muted mt-1">{t.metric3Label}</span>
             </div>
             <div className="flex flex-col items-center text-center">
-              <span className="text-3xl sm:text-4xl font-black text-slate-800">{t.metric4Val}</span>
-              <span className="text-xs sm:text-sm font-semibold text-brand-muted mt-1">{t.metric4Label}</span>
+              <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-800">{t.metric4Val}</span>
+              <span className="text-xs sm:text-[13px] font-medium text-brand-muted mt-1">{t.metric4Label}</span>
             </div>
           </div>
         </div>
@@ -444,16 +446,16 @@ export default function LandingPage() {
       {/* =========================================================================
           PROBLEM SECTION
           ========================================================================= */}
-      <section className="py-20 lg:py-24 bg-brand-bg">
+      <section className="py-16 lg:py-20 bg-brand-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">
+          <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">
               {t.problemBadge}
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-4xl text-brand-dark font-extrabold tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] leading-tight text-brand-dark font-bold tracking-tight">
               {t.problemTitle}
             </h2>
-            <p className="text-base sm:text-lg text-brand-muted">
+            <p className="text-sm sm:text-base text-brand-muted">
               {t.problemDesc}
             </p>
           </div>
