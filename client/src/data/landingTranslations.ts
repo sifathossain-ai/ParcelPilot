@@ -142,7 +142,7 @@ export const LANDING_COPY = {
     tier1F4: 'Printable label generator',
     tier1Cta: 'Get Started Free',
 
-    tier2Ribbon: 'Most Popular For F-Commerce',
+    tier2Ribbon: 'Most Popular',
     tier2Name: 'Growth Seller',
     tier2Tag: 'Fast Scaling',
     tier2Price: '৳799',
@@ -329,7 +329,7 @@ export const LANDING_COPY = {
     tier1F4: 'প্রিন্টেবল লেবেল জেনারেটর',
     tier1Cta: 'ফ্রিতে শুরু করুন',
 
-    tier2Ribbon: 'এফ-কমার্সের জন্য সবচেয়ে জনপ্রিয়',
+    tier2Ribbon: 'সবচেয়ে জনপ্রিয়',
     tier2Name: 'গ্রোথ সেলার',
     tier2Tag: 'দ্রুত প্রবৃদ্ধি',
     tier2Price: '৳৭৯৯',
