@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useState } from 'react';
 import { ConsignmentRecord, formatBdt } from '@/data/courierBookingsMock';
 
@@ -112,7 +113,7 @@ export function BookConsignmentModal({
         <div className="flex items-center justify-between pb-3 border-b border-[#eff4ff]">
           <div className="flex items-center gap-2">
             <div className="w-9 h-9 rounded-lg bg-[#00d166]/20 text-[#006d32] flex items-center justify-center">
-              <span className="material-symbols-outlined text-[20px]">add_task</span>
+              <AppIcon name="add_task" className="text-[20px]" />
             </div>
             <div>
               <h2 className="text-[18px] font-bold text-[#0b1c30]">
@@ -128,7 +129,7 @@ export function BookConsignmentModal({
             onClick={onClose}
             className="p-1.5 rounded-lg text-[#565e74] hover:bg-[#eff4ff] cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <AppIcon name="close" className="text-[20px]" />
           </button>
         </div>
 
@@ -247,7 +248,7 @@ export function BookConsignmentModal({
               type="submit"
               className="px-5 py-2 rounded-lg bg-[#00d166] hover:brightness-95 text-[#005324] text-[13px] font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[18px]">send</span>
+              <AppIcon name="send" className="text-[18px]" />
               <span>Dispatch Consignment</span>
             </button>
           </div>
@@ -302,7 +303,7 @@ export function LabelManifestModal({
             onClick={onClose}
             className="p-1.5 rounded-lg text-[#565e74] hover:bg-[#eff4ff] cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <AppIcon name="close" className="text-[20px]" />
           </button>
         </div>
 
@@ -390,7 +391,7 @@ export function LabelManifestModal({
             }}
             className="px-5 py-2 rounded-lg bg-[#0059bb] hover:brightness-105 text-white text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">print</span>
+            <AppIcon name="print" className="text-[18px]" />
             <span>{mode === 'manifest' ? 'Print Manifest' : 'Print Stickers'}</span>
           </button>
         </div>

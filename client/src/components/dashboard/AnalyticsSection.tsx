@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useState } from 'react';
 import {
   TrendRange,
@@ -64,9 +65,7 @@ export default function AnalyticsSection({
               {t.kpiTotal}
             </span>
             <div className="w-8 h-8 rounded-lg bg-[#e5eeff] flex items-center justify-center text-[#0b1c30]">
-              <span className="material-symbols-outlined text-[18px]">
-                package_2
-              </span>
+              <AppIcon name="package_2" className="text-[18px]" />
             </div>
           </div>
           <div className="mt-4 flex items-baseline justify-between">
@@ -74,9 +73,7 @@ export default function AnalyticsSection({
               {totalOrdersCount}
             </span>
             <span className="inline-flex items-center gap-0.5 text-[#006d32] text-[12px] font-semibold bg-[#64ff92]/25 px-2 py-0.5 rounded-full">
-              <span className="material-symbols-outlined text-[14px]">
-                trending_up
-              </span>
+              <AppIcon name="trending_up" className="text-[14px]" />
               +14%
             </span>
           </div>
@@ -89,9 +86,7 @@ export default function AnalyticsSection({
               {t.kpiReady}
             </span>
             <div className="w-8 h-8 rounded-lg bg-[#dce9ff] flex items-center justify-center text-[#0059bb]">
-              <span className="material-symbols-outlined text-[18px]">
-                schedule_send
-              </span>
+              <AppIcon name="schedule_send" className="text-[18px]" />
             </div>
           </div>
           <div className="mt-4 flex items-baseline justify-between">
@@ -111,9 +106,7 @@ export default function AnalyticsSection({
               {t.kpiTransit}
             </span>
             <div className="w-8 h-8 rounded-lg bg-[#64ff92]/30 flex items-center justify-center text-[#006d32]">
-              <span className="material-symbols-outlined text-[18px]">
-                local_shipping
-              </span>
+              <AppIcon name="local_shipping" className="text-[18px]" />
             </div>
           </div>
           <div className="mt-4 flex items-baseline justify-between">
@@ -133,9 +126,7 @@ export default function AnalyticsSection({
               {t.kpiDelivered}
             </span>
             <div className="w-8 h-8 rounded-lg bg-[#213145] flex items-center justify-center text-[#eaf1ff]">
-              <span className="material-symbols-outlined text-[18px]">
-                done_all
-              </span>
+              <AppIcon name="done_all" className="text-[18px]" />
             </div>
           </div>
           <div className="mt-4 flex items-baseline justify-between">
@@ -316,9 +307,7 @@ export default function AnalyticsSection({
               <h2 className="text-[18px] leading-[26px] font-semibold text-[#0b1c30]">
                 {t.statusTitle}
               </h2>
-              <span className="material-symbols-outlined text-[#565e74] text-[20px]">
-                pie_chart
-              </span>
+              <AppIcon name="pie_chart" className="text-[#565e74] text-[20px]" />
             </div>
             <p className="text-[12px] text-[#565e74] mt-0.5">
               {t.statusSubtitle}

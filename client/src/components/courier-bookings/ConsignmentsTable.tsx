@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ConsignmentRecord,
@@ -138,9 +139,7 @@ export default function ConsignmentsTable({
               <tr>
                 <td colSpan={8} className="py-12 px-6 text-center">
                   <div className="flex flex-col items-center gap-2">
-                    <span className="material-symbols-outlined text-[36px] text-[#565e74]/60">
-                      local_shipping
-                    </span>
+                    <AppIcon name="local_shipping" className="text-[36px] text-[#565e74]/60" />
                     <p className="text-[15px] font-semibold text-[#0b1c30]">
                       {t.noResultsTitle}
                     </p>
@@ -194,9 +193,7 @@ export default function ConsignmentsTable({
                           className="text-[12px] font-bold text-[#0059bb] inline-flex items-center gap-1 hover:underline text-left cursor-pointer tracking-wide"
                         >
                           <span>{row.trackingCode}</span>
-                          <span className="material-symbols-outlined text-[13px]">
-                            open_in_new
-                          </span>
+                          <AppIcon name="open_in_new" className="text-[13px]" />
                         </button>
                         <span className="text-[12px] text-[#565e74] font-medium">
                           {row.orderId}
@@ -246,9 +243,7 @@ export default function ConsignmentsTable({
                       <span
                         className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap ${badge.className}`}
                       >
-                        <span className="material-symbols-outlined text-[13px]">
-                          {badge.icon}
-                        </span>
+                        <AppIcon name={badge.icon} className="text-[13px]" />
                         {badge.label}
                       </span>
                     </td>
@@ -264,9 +259,7 @@ export default function ConsignmentsTable({
                           onClick={() => onPrintSingle(row)}
                           className="p-1 text-[#565e74] hover:text-[#0b1c30] rounded hover:bg-[#e5eeff] transition-colors cursor-pointer"
                         >
-                          <span className="material-symbols-outlined text-[18px]">
-                            print
-                          </span>
+                          <AppIcon name="print" className="text-[18px]" />
                         </button>
                         <button
                           type="button"
@@ -278,9 +271,7 @@ export default function ConsignmentsTable({
                               : 'text-[#565e74] hover:text-[#0070ea]'
                           }`}
                         >
-                          <span className="material-symbols-outlined text-[18px]">
-                            cell_tower
-                          </span>
+                          <AppIcon name="cell_tower" className="text-[18px]" />
                         </button>
                         <div className="relative" ref={openMenuCode === row.trackingCode ? menuRef : undefined}>
                           <button
@@ -293,9 +284,7 @@ export default function ConsignmentsTable({
                             }
                             className="p-1 text-[#565e74] hover:text-[#0b1c30] rounded hover:bg-[#e5eeff] transition-colors cursor-pointer"
                           >
-                            <span className="material-symbols-outlined text-[18px]">
-                              more_vert
-                            </span>
+                            <AppIcon name="more_vert" className="text-[18px]" />
                           </button>
 
                           {openMenuCode === row.trackingCode && (
@@ -308,9 +297,7 @@ export default function ConsignmentsTable({
                                 }}
                                 className="w-full flex items-center gap-2 px-2.5 py-1.5 text-[12px] font-medium text-[#0b1c30] hover:bg-[#eff4ff] rounded-lg cursor-pointer"
                               >
-                                <span className="material-symbols-outlined text-[15px]">
-                                  content_copy
-                                </span>
+                                <AppIcon name="content_copy" className="text-[15px]" />
                                 <span>Copy Tracking ID</span>
                               </button>
                               {row.status !== 'DELIVERED' && (
@@ -322,9 +309,7 @@ export default function ConsignmentsTable({
                                   }}
                                   className="w-full flex items-center gap-2 px-2.5 py-1.5 text-[12px] font-medium text-[#006d32] hover:bg-[#00d166]/15 rounded-lg cursor-pointer"
                                 >
-                                  <span className="material-symbols-outlined text-[15px]">
-                                    verified
-                                  </span>
+                                  <AppIcon name="verified" className="text-[15px]" />
                                   <span>Mark Delivered</span>
                                 </button>
                               )}
@@ -337,9 +322,7 @@ export default function ConsignmentsTable({
                                   }}
                                   className="w-full flex items-center gap-2 px-2.5 py-1.5 text-[12px] font-medium text-[#ba1a1a] hover:bg-[#ffdad6]/50 rounded-lg cursor-pointer"
                                 >
-                                  <span className="material-symbols-outlined text-[15px]">
-                                    assignment_return
-                                  </span>
+                                  <AppIcon name="assignment_return" className="text-[15px]" />
                                   <span>Flag Return RTO</span>
                                 </button>
                               )}
@@ -367,7 +350,7 @@ export default function ConsignmentsTable({
             onClick={onBatchPrint}
             className="h-8 px-2.5 bg-[#eff4ff] hover:bg-[#e5eeff] text-[#0b1c30] text-[12px] font-semibold rounded flex items-center gap-1 transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[15px]">print</span>
+            <AppIcon name="print" className="text-[15px]" />
             <span>{t.batchStickers}</span>
           </button>
           <button
@@ -376,13 +359,9 @@ export default function ConsignmentsTable({
             disabled={syncing}
             className="h-8 px-2.5 bg-[#eff4ff] hover:bg-[#e5eeff] text-[#0b1c30] text-[12px] font-semibold rounded flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-70"
           >
-            <span
-              className={`material-symbols-outlined text-[15px] ${
+            <AppIcon name="sync" className={`text-[15px] ${
                 syncing ? 'animate-spin text-[#0059bb]' : ''
-              }`}
-            >
-              sync
-            </span>
+              }`} />
             <span>{syncing ? t.syncing : t.syncWebhooks}</span>
           </button>
         </div>
@@ -399,7 +378,7 @@ export default function ConsignmentsTable({
               onClick={() => onPageChange(page - 1)}
               className="p-1 rounded bg-[#eff4ff] text-[#565e74] hover:text-[#0b1c30] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
             >
-              <span className="material-symbols-outlined text-[18px]">chevron_left</span>
+              <AppIcon name="chevron_left" className="text-[18px]" />
             </button>
 
             {[1, 2, 3].map((p) => {
@@ -440,7 +419,7 @@ export default function ConsignmentsTable({
               onClick={() => onPageChange(page + 1)}
               className="p-1 rounded bg-[#eff4ff] text-[#565e74] hover:text-[#0b1c30] disabled:opacity-40 transition-colors cursor-pointer disabled:cursor-not-allowed"
             >
-              <span className="material-symbols-outlined text-[18px]">chevron_right</span>
+              <AppIcon name="chevron_right" className="text-[18px]" />
             </button>
           </div>
         </div>

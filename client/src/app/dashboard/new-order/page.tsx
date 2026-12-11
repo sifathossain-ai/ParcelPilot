@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import DashboardSidebar from '@/components/dashboard/DashboardSidebar';
@@ -234,7 +235,7 @@ export default function NewOrderPage() {
                 <p className="text-[14px] text-[#565e74] mt-0.5 max-w-3xl">{t.subtitle}</p>
               </div>
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#eff4ff] border border-[#bbcbb9]/30 self-start lg:self-auto">
-                <span className="material-symbols-outlined text-[#006d32] text-[18px]">verified</span>
+                <AppIcon name="verified" className="text-[#006d32] text-[18px]" />
                 <span className="text-[13px] font-semibold">{t.courierReady}</span>
               </div>
             </div>
@@ -296,13 +297,9 @@ export default function NewOrderPage() {
                           saveState === 'saved' ? 'bg-[#005324]' : 'bg-[#006d32] hover:brightness-110'
                         }`}
                       >
-                        <span
-                          className={`material-symbols-outlined text-[20px] ${
+                        <AppIcon name={saveState === 'saving' ? 'sync' : saveState === 'saved' ? 'task_alt' : 'check_circle'} className={`text-[20px] ${
                             saveState === 'saving' ? 'animate-spin' : ''
-                          }`}
-                        >
-                          {saveState === 'saving' ? 'sync' : saveState === 'saved' ? 'task_alt' : 'check_circle'}
-                        </span>
+                          }`} />
                         <span>
                           {saveState === 'saving' ? t.saving : saveState === 'saved' ? t.saved : t.save}
                         </span>
@@ -324,9 +321,7 @@ export default function NewOrderPage() {
             toast.type === 'success' ? 'bg-[#0b1c30] text-white' : 'bg-[#ba1a1a] text-white'
           }`}
         >
-          <span className="material-symbols-outlined text-[18px]">
-            {toast.type === 'success' ? 'check_circle' : 'error'}
-          </span>
+          <AppIcon name={toast.type === 'success' ? 'check_circle' : 'error'} className="text-[18px]" />
           <span>{toast.text}</span>
         </div>
       )}

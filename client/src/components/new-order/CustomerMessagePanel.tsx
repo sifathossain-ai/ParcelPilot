@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React from 'react';
 import { NewOrderCopy, PRESET_MESSAGES, PresetKey } from '@/data/newOrderMock';
 
@@ -43,7 +44,7 @@ export default function CustomerMessagePanel({
           </h2>
         </div>
         <div className="flex items-center gap-1 text-[#565e74] text-[12px] font-medium">
-          <span className="material-symbols-outlined text-[16px]">chat</span>
+          <AppIcon name="chat" className="text-[16px]" />
           <span>{t.rawText}</span>
         </div>
       </div>
@@ -103,7 +104,7 @@ export default function CustomerMessagePanel({
           disabled={!hasText || isParsing}
           className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13px] font-semibold text-[#565e74] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/40 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[#565e74]"
         >
-          <span className="material-symbols-outlined text-[18px]">delete_sweep</span>
+          <AppIcon name="delete_sweep" className="text-[18px]" />
           <span>{t.clear}</span>
         </button>
         <button
@@ -112,11 +113,7 @@ export default function CustomerMessagePanel({
           disabled={!hasText || isParsing}
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#00d166] text-[#005324] text-[13px] font-semibold shadow-sm hover:brightness-95 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
         >
-          <span
-            className={`material-symbols-outlined text-[18px] ${isParsing ? 'animate-spin' : ''}`}
-          >
-            {isParsing ? 'sync' : 'auto_awesome'}
-          </span>
+          <AppIcon name={isParsing ? 'sync' : 'auto_awesome'} className={`text-[18px] ${isParsing ? 'animate-spin' : ''}`} />
           <span>{isParsing ? t.parsing : t.reparse}</span>
         </button>
       </div>

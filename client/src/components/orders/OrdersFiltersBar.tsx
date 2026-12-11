@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ConfidenceFilter,
@@ -164,13 +165,9 @@ export default function OrdersFiltersBar({
               }`}
             >
               {tab.icon && (
-                <span
-                  className={`material-symbols-outlined text-[15px] ${
+                <AppIcon name={tab.icon} className={`text-[15px] ${
                     isActive ? 'text-[#00d166]' : tab.iconColor
-                  }`}
-                >
-                  {tab.icon}
-                </span>
+                  }`} />
               )}
               <span>{tab.label}</span>
               <span
@@ -188,9 +185,7 @@ export default function OrdersFiltersBar({
       {/* Deep Filters Bar */}
       <div className="p-4 rounded-xl bg-white shadow-2xs border border-[#bbcbb9]/25 mb-4 flex flex-col lg:flex-row items-center justify-between gap-3">
         <div className="relative flex-1 w-full lg:max-w-md">
-          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#565e74] text-[18px] pointer-events-none">
-            search
-          </span>
+          <AppIcon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 text-[#565e74] text-[18px] pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
@@ -205,7 +200,7 @@ export default function OrdersFiltersBar({
               aria-label="Clear table search"
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#565e74] hover:text-[#0b1c30] cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[15px]">close</span>
+              <AppIcon name="close" className="text-[15px]" />
             </button>
           )}
         </div>
@@ -226,9 +221,7 @@ export default function OrdersFiltersBar({
                 </option>
               ))}
             </select>
-            <span className="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-[#565e74] pointer-events-none text-[16px]">
-              expand_more
-            </span>
+            <AppIcon name="expand_more" className="absolute right-2 top-1/2 -translate-y-1/2 text-[#565e74] pointer-events-none text-[16px]" />
           </div>
 
           {/* Date Range Picker */}
@@ -238,17 +231,13 @@ export default function OrdersFiltersBar({
               onClick={() => setDateMenuOpen((prev) => !prev)}
               className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-[#eff4ff] border border-[#bbcbb9]/40 text-[#0b1c30] font-medium text-[12px] shadow-2xs hover:bg-[#e5eeff] transition-colors cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[16px] text-[#565e74]">
-                calendar_today
-              </span>
+              <AppIcon name="calendar_today" className="text-[16px] text-[#565e74]" />
               <span>
                 {lang === 'BN'
                   ? currentDateOption.labelBn
                   : currentDateOption.label}
               </span>
-              <span className="material-symbols-outlined text-[14px] text-[#565e74]">
-                expand_more
-              </span>
+              <AppIcon name="expand_more" className="text-[14px] text-[#565e74]" />
             </button>
 
             {dateMenuOpen && (
@@ -288,9 +277,7 @@ export default function OrdersFiltersBar({
               <option value="REVIEW">{t.confidenceReview}</option>
               <option value="LOW">{t.confidenceLow}</option>
             </select>
-            <span className="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-[#565e74] pointer-events-none text-[16px]">
-              expand_more
-            </span>
+            <AppIcon name="expand_more" className="absolute right-2 top-1/2 -translate-y-1/2 text-[#565e74] pointer-events-none text-[16px]" />
           </div>
 
           {/* Reset Filters */}
@@ -300,9 +287,7 @@ export default function OrdersFiltersBar({
             title={t.resetFilters}
             className="h-9 w-9 rounded-lg bg-[#eff4ff] border border-[#bbcbb9]/40 text-[#565e74] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/40 flex items-center justify-center transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">
-              restart_alt
-            </span>
+            <AppIcon name="restart_alt" className="text-[18px]" />
           </button>
         </div>
       </div>
@@ -311,9 +296,7 @@ export default function OrdersFiltersBar({
       {selectedCount > 0 && (
         <div className="px-4 py-2 rounded-xl bg-[#0b1c30] text-white shadow-sm mb-4 flex flex-wrap items-center justify-between gap-2 border border-slate-700">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[#00d166] text-[18px]">
-              check_box
-            </span>
+            <AppIcon name="check_box" className="text-[#00d166] text-[18px]" />
             <span className="text-[12px] font-medium text-white tabular-nums">
               <span className="font-bold text-[#00d166]">
                 {selectedCount} {t.selected}
@@ -328,9 +311,7 @@ export default function OrdersFiltersBar({
               onClick={onBulkBookSteadfast}
               className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#00d166] text-[#005324] font-semibold text-[12px] shadow-2xs hover:brightness-105 transition-all cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[16px]">
-                inventory_2
-              </span>
+              <AppIcon name="inventory_2" className="text-[16px]" />
               <span>{t.bookSteadfast}</span>
             </button>
 
@@ -339,7 +320,7 @@ export default function OrdersFiltersBar({
               onClick={onBulkCancel}
               className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#ffdad6]/20 text-[#ffb4ab] hover:bg-[#ffdad6]/35 font-medium text-[12px] transition-colors cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[16px]">block</span>
+              <AppIcon name="block" className="text-[16px]" />
               <span>{t.cancelSelected}</span>
             </button>
 
@@ -349,7 +330,7 @@ export default function OrdersFiltersBar({
               title="Dismiss selection"
               className="p-1 text-[#cbdbf5] hover:text-white rounded-lg hover:bg-white/10 ml-1 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[16px]">close</span>
+              <AppIcon name="close" className="text-[16px]" />
             </button>
           </div>
         </div>

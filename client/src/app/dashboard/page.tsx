@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { getStoredUser, clearAuthSession, AuthUser } from '@/lib/auth';
@@ -32,7 +33,7 @@ export default function DashboardPage() {
   const [attentionItems, setAttentionItems] = useState<AttentionItem[]>(
     INITIAL_ATTENTION_ITEMS,
   );
-  const [totalOrdersCount, setTotalOrdersCount] = useState(148);
+  const [totalOrdersCount] = useState(148);
   const [readyToBookCount, setReadyToBookCount] = useState(24);
   const [inTransitCount, setInTransitCount] = useState(86);
   const [deliveredCount] = useState(34);
@@ -188,13 +189,11 @@ export default function DashboardPage() {
             {activeNav !== 'dashboard' && (
               <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-xs flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[#006d32]">
-                    {activeNav === 'orders'
+                  <AppIcon name={activeNav === 'orders'
                       ? 'inventory_2'
                       : activeNav === 'courier-bookings'
                         ? 'local_shipping'
-                        : 'settings'}
-                  </span>
+                        : 'settings'} className="text-[#006d32]" />
                   <span className="font-semibold text-[14px] capitalize">
                     {activeNav.replace('-', ' ')} View (Mock Preview)
                   </span>
@@ -231,9 +230,7 @@ export default function DashboardPage() {
                   onClick={handleExportCsv}
                   className="inline-flex items-center gap-2 h-10 px-4 bg-white text-[#0b1c30] font-semibold text-[13px] rounded-lg shadow-xs border border-slate-100 hover:bg-[#eff4ff] transition-all cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[18px] text-[#565e74]">
-                    download
-                  </span>
+                  <AppIcon name="download" className="text-[18px] text-[#565e74]" />
                   <span>{t.exportCsv}</span>
                 </button>
 
@@ -242,9 +239,7 @@ export default function DashboardPage() {
                   onClick={() => router.push('/dashboard/new-order')}
                   className="inline-flex items-center gap-2 h-10 px-4 bg-[#00d166] text-[#005324] font-semibold text-[13px] rounded-lg shadow-xs hover:brightness-95 transition-all cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[18px]">
-                    add_circle
-                  </span>
+                  <AppIcon name="add_circle" className="text-[18px]" />
                   <span>{t.newOrderPaste}</span>
                   <kbd className="ml-1 px-1.5 py-0.5 text-[11px] font-semibold bg-[#005324]/10 rounded">
                     ⌘N
@@ -332,9 +327,7 @@ export default function DashboardPage() {
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-5 right-5 z-50 bg-[#0b1c30] text-white px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 text-[13px] font-medium flex items-center gap-2">
-          <span className="material-symbols-outlined text-[#00d166] text-[18px]">
-            check_circle
-          </span>
+          <AppIcon name="check_circle" className="text-[#00d166] text-[18px]" />
           <span>{toastMessage}</span>
         </div>
       )}

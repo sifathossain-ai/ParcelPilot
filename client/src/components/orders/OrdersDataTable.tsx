@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   formatBdtAmount,
@@ -110,9 +111,7 @@ export default function OrdersDataTable({
     if (isEditing) {
       return (
         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#dce9ff] text-[#565e74] text-[12px] font-medium">
-          <span className="material-symbols-outlined text-[14px] animate-spin">
-            refresh
-          </span>
+          <AppIcon name="refresh" className="text-[14px] animate-spin" />
           <span>{t.table.recalculating}</span>
         </span>
       );
@@ -124,9 +123,7 @@ export default function OrdersDataTable({
           title="Verified Thana and Postal Zone"
           className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#64ff92]/45 text-[#005224] text-[12px] font-medium"
         >
-          <span className="material-symbols-outlined text-[14px] text-[#006d32]">
-            verified_user
-          </span>
+          <AppIcon name="verified_user" className="text-[14px] text-[#006d32]" />
           <span>High {order.confidence}%</span>
         </span>
       );
@@ -138,9 +135,7 @@ export default function OrdersDataTable({
           title={`Thana extracted with ${order.confidence}% confidence`}
           className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#d8e2ff] text-[#004493] text-[12px] font-medium"
         >
-          <span className="material-symbols-outlined text-[14px] text-[#0059bb]">
-            help
-          </span>
+          <AppIcon name="help" className="text-[14px] text-[#0059bb]" />
           <span>Medium {order.confidence}%</span>
         </span>
       );
@@ -151,7 +146,7 @@ export default function OrdersDataTable({
         title="Low accuracy - requires manual review"
         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#ffdad6] text-[#93000a] text-[12px] font-medium"
       >
-        <span className="material-symbols-outlined text-[14px]">warning</span>
+        <AppIcon name="warning" className="text-[14px]" />
         <span>Low {order.confidence}%</span>
       </span>
     );
@@ -168,18 +163,14 @@ export default function OrdersDataTable({
       case 'BOOKED':
         return (
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#00d166] text-[#005324] text-[11px] font-semibold tracking-wide">
-            <span className="material-symbols-outlined text-[14px]">
-              local_shipping
-            </span>
+            <AppIcon name="local_shipping" className="text-[14px]" />
             <span>BOOKED</span>
           </span>
         );
       case 'DELIVERED':
         return (
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#213145] text-[#eaf1ff] text-[11px] font-semibold tracking-wide">
-            <span className="material-symbols-outlined text-[14px]">
-              done_all
-            </span>
+            <AppIcon name="done_all" className="text-[14px]" />
             <span>DELIVERED</span>
           </span>
         );
@@ -250,9 +241,7 @@ export default function OrdersDataTable({
               <tr>
                 <td colSpan={10} className="py-12 px-4 text-center">
                   <div className="flex flex-col items-center gap-2">
-                    <span className="material-symbols-outlined text-[36px] text-[#565e74]/60">
-                      inventory_2
-                    </span>
+                    <AppIcon name="inventory_2" className="text-[36px] text-[#565e74]/60" />
                     <p className="text-[14px] font-semibold text-[#0b1c30]">
                       {t.table.emptyTitle}
                     </p>
@@ -298,9 +287,7 @@ export default function OrdersDataTable({
                       >
                         <span>{order.id}</span>
                         {!isEditing && (
-                          <span className="material-symbols-outlined text-[14px] text-[#565e74]">
-                            open_in_new
-                          </span>
+                          <AppIcon name="open_in_new" className="text-[14px] text-[#565e74]" />
                         )}
                       </button>
                       {isEditing && (
@@ -350,9 +337,7 @@ export default function OrdersDataTable({
                               title="Copy Number"
                               className="text-slate-400 hover:text-[#0b1c30] p-0.5 rounded transition-colors cursor-pointer"
                             >
-                              <span className="material-symbols-outlined text-[14px]">
-                                content_copy
-                              </span>
+                              <AppIcon name="content_copy" className="text-[14px]" />
                             </button>
                           </div>
                         </div>
@@ -459,9 +444,7 @@ export default function OrdersDataTable({
                           className="inline-flex items-center gap-1 text-[#0059bb] text-[12px] font-semibold hover:underline cursor-pointer"
                         >
                           <span>{order.trackingAwb}</span>
-                          <span className="material-symbols-outlined text-[14px]">
-                            arrow_outward
-                          </span>
+                          <AppIcon name="arrow_outward" className="text-[14px]" />
                         </button>
                       ) : isEditing || order.status === 'PENDING' ? (
                         <span className="italic text-slate-400 text-[12px]">
@@ -489,9 +472,7 @@ export default function OrdersDataTable({
                             title="Save changes"
                             className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#00d166] text-[#005324] shadow-2xs hover:brightness-95 transition-all cursor-pointer"
                           >
-                            <span className="material-symbols-outlined text-[18px]">
-                              check
-                            </span>
+                            <AppIcon name="check" className="text-[18px]" />
                           </button>
                           <button
                             type="button"
@@ -499,9 +480,7 @@ export default function OrdersDataTable({
                             title="Discard edits"
                             className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#ffdad6] text-[#93000a] shadow-2xs hover:brightness-95 transition-all cursor-pointer"
                           >
-                            <span className="material-symbols-outlined text-[18px]">
-                              close
-                            </span>
+                            <AppIcon name="close" className="text-[18px]" />
                           </button>
                         </div>
                       ) : (
@@ -515,9 +494,7 @@ export default function OrdersDataTable({
                               onClick={() => onBookOrder(order.id)}
                               className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-[#00d166] text-[#005324] font-semibold text-[12px] shadow-2xs hover:brightness-95 transition-all cursor-pointer"
                             >
-                              <span className="material-symbols-outlined text-[14px]">
-                                send
-                              </span>
+                              <AppIcon name="send" className="text-[14px]" />
                               <span>{t.table.book}</span>
                             </button>
                           )}
@@ -529,9 +506,7 @@ export default function OrdersDataTable({
                               title="Track Courier"
                               className="p-1 rounded text-[#565e74] hover:text-[#0b1c30] hover:bg-[#e5eeff] transition-colors cursor-pointer"
                             >
-                              <span className="material-symbols-outlined text-[18px]">
-                                radar
-                              </span>
+                              <AppIcon name="radar" className="text-[18px]" />
                             </button>
                           )}
 
@@ -552,9 +527,7 @@ export default function OrdersDataTable({
                               title="Invoice PDF"
                               className="p-1 rounded text-[#565e74] hover:text-[#0b1c30] hover:bg-[#e5eeff] transition-colors cursor-pointer"
                             >
-                              <span className="material-symbols-outlined text-[18px]">
-                                receipt
-                              </span>
+                              <AppIcon name="receipt" className="text-[18px]" />
                             </button>
                           )}
 
@@ -577,9 +550,7 @@ export default function OrdersDataTable({
                               title="Edit row"
                               className="p-1 rounded text-[#565e74] hover:text-[#0b1c30] hover:bg-[#e5eeff] transition-colors cursor-pointer"
                             >
-                              <span className="material-symbols-outlined text-[18px]">
-                                edit
-                              </span>
+                              <AppIcon name="edit" className="text-[18px]" />
                             </button>
                           )}
 
@@ -593,9 +564,7 @@ export default function OrdersDataTable({
                             title="More options"
                             className="p-1 rounded text-[#565e74] hover:text-[#0b1c30] hover:bg-[#e5eeff] transition-colors cursor-pointer"
                           >
-                            <span className="material-symbols-outlined text-[18px]">
-                              more_vert
-                            </span>
+                            <AppIcon name="more_vert" className="text-[18px]" />
                           </button>
 
                           {openMenuId === order.id && (
@@ -608,9 +577,7 @@ export default function OrdersDataTable({
                                 }}
                                 className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] font-medium text-[#0b1c30] hover:bg-[#eff4ff] cursor-pointer"
                               >
-                                <span className="material-symbols-outlined text-[15px]">
-                                  visibility
-                                </span>
+                                <AppIcon name="visibility" className="text-[15px]" />
                                 <span>View Details</span>
                               </button>
 
@@ -624,9 +591,7 @@ export default function OrdersDataTable({
                                     }}
                                     className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] font-medium text-[#0b1c30] hover:bg-[#eff4ff] cursor-pointer"
                                   >
-                                    <span className="material-symbols-outlined text-[15px]">
-                                      edit
-                                    </span>
+                                    <AppIcon name="edit" className="text-[15px]" />
                                     <span>Edit Order</span>
                                   </button>
                                 )}
@@ -640,9 +605,7 @@ export default function OrdersDataTable({
                                   }}
                                   className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] font-medium text-[#006d32] hover:bg-[#64ff92]/25 cursor-pointer"
                                 >
-                                  <span className="material-symbols-outlined text-[15px]">
-                                    done_all
-                                  </span>
+                                  <AppIcon name="done_all" className="text-[15px]" />
                                   <span>Mark Delivered</span>
                                 </button>
                               )}
@@ -657,9 +620,7 @@ export default function OrdersDataTable({
                                     }}
                                     className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] font-medium text-[#ba1a1a] hover:bg-[#ffdad6]/50 cursor-pointer"
                                   >
-                                    <span className="material-symbols-outlined text-[15px]">
-                                      block
-                                    </span>
+                                    <AppIcon name="block" className="text-[15px]" />
                                     <span>Cancel Order</span>
                                   </button>
                                 )}
@@ -720,9 +681,7 @@ export default function OrdersDataTable({
             aria-label="Previous page"
             className="h-8 w-8 rounded-lg flex items-center justify-center text-[#565e74] hover:bg-[#e5eeff] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">
-              chevron_left
-            </span>
+            <AppIcon name="chevron_left" className="text-[18px]" />
           </button>
 
           {pageNumbers.map((item, idx) =>
@@ -756,9 +715,7 @@ export default function OrdersDataTable({
             aria-label="Next page"
             className="h-8 w-8 rounded-lg flex items-center justify-center text-[#565e74] hover:bg-[#e5eeff] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">
-              chevron_right
-            </span>
+            <AppIcon name="chevron_right" className="text-[18px]" />
           </button>
         </div>
       </div>

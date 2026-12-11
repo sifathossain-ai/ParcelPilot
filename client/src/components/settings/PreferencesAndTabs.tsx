@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React from 'react';
 import {
   SettingsCopy,
@@ -23,9 +24,7 @@ export function RegionalPreferencesCard({
   return (
     <div className="bg-white rounded-xl p-6 shadow-xs border border-slate-100 flex flex-col gap-4">
       <div className="flex items-center gap-2">
-        <span className="material-symbols-outlined text-[#0059bb] text-[22px]">
-          tune
-        </span>
+        <AppIcon name="tune" className="text-[#0059bb] text-[22px]" />
         <h2 className="text-[18px] leading-[26px] font-semibold text-[#0b1c30]">
           {t.prefsTitle}
         </h2>
@@ -64,9 +63,7 @@ export function RegionalPreferencesCard({
               <span className="text-[14px] font-medium text-[#0b1c30]">
                 {settings.currency}
               </span>
-              <span className="material-symbols-outlined text-[#006d32] text-[18px]">
-                check_circle
-              </span>
+              <AppIcon name="check_circle" className="text-[#006d32] text-[18px]" />
             </div>
             <span className="text-[12px] text-[#565e74]">{t.currencySub}</span>
           </div>
@@ -105,9 +102,7 @@ export function ShopProfileTab({ profile, onChange }: ShopProfileTabProps) {
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-xl bg-[#dce9ff] flex items-center justify-center text-[#0059bb]">
-            <span className="material-symbols-outlined text-[24px]">
-              storefront
-            </span>
+            <AppIcon name="storefront" className="text-[24px]" />
           </div>
           <div>
             <h2 className="text-[18px] font-semibold text-[#0b1c30]">
@@ -119,7 +114,7 @@ export function ShopProfileTab({ profile, onChange }: ShopProfileTabProps) {
           </div>
         </div>
         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#00d166]/20 text-[#005324] text-[12px] font-semibold">
-          <span className="material-symbols-outlined text-[15px]">verified</span>
+          <AppIcon name="verified" className="text-[15px]" />
           {profile.kycStatus}
         </span>
       </div>
@@ -205,9 +200,7 @@ export function TeamSecurityTab({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-xl bg-[#dce9ff] flex items-center justify-center text-[#0059bb]">
-            <span className="material-symbols-outlined text-[24px]">
-              admin_panel_settings
-            </span>
+            <AppIcon name="admin_panel_settings" className="text-[24px]" />
           </div>
           <div>
             <h2 className="text-[18px] font-semibold text-[#0b1c30]">
@@ -228,9 +221,7 @@ export function TeamSecurityTab({
               : 'bg-[#eff4ff] text-[#565e74]'
           }`}
         >
-          <span className="material-symbols-outlined text-[16px]">
-            {twoFactorEnabled ? 'verified_user' : 'shield'}
-          </span>
+          <AppIcon name={twoFactorEnabled ? 'verified_user' : 'shield'} className="text-[16px]" />
           <span>2FA Protection: {twoFactorEnabled ? 'ON' : 'OFF'}</span>
         </button>
       </div>
@@ -311,13 +302,9 @@ export function SettingsTabBar({
                 : 'text-[#565e74] hover:text-[#0b1c30] hover:bg-white/60'
             }`}
           >
-            <span
-              className={`material-symbols-outlined text-[18px] ${
+            <AppIcon name={tab.icon} className={`text-[18px] ${
                 isActive ? 'text-[#0059bb]' : ''
-              }`}
-            >
-              {tab.icon}
-            </span>
+              }`} />
             <span>{tab.label}</span>
             {tab.hasDot && isActive && (
               <span className="w-1.5 h-1.5 rounded-full bg-[#00d166]" />

@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useState } from 'react';
 import {
   PICKUP_HUBS,
@@ -46,21 +47,14 @@ export default function SteadfastGatewayCard({
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-[#dce9ff] flex items-center justify-center text-[#0059bb] shrink-0 shadow-xs">
-            <span className="material-symbols-outlined text-[26px]">
-              electric_bolt
-            </span>
+            <AppIcon name="electric_bolt" className="text-[26px]" />
           </div>
           <div className="flex flex-col">
             <div className="flex items-center gap-1.5">
               <h2 className="text-[18px] leading-[26px] font-semibold text-[#0b1c30]">
                 {t.gatewayTitle}
               </h2>
-              <span
-                className="material-symbols-outlined text-[16px] text-[#0059bb]"
-                title="Certified Integration"
-              >
-                verified
-              </span>
+              <AppIcon name="verified" className="text-[16px] text-[#0059bb]" title="Certified Integration" />
             </div>
             <p className="text-[12px] text-[#565e74]">{t.gatewaySubtitle}</p>
           </div>
@@ -94,9 +88,7 @@ export default function SteadfastGatewayCard({
           </div>
 
           <div className="relative flex items-center">
-            <span className="material-symbols-outlined absolute left-3 text-[#565e74] text-[18px] pointer-events-none">
-              key
-            </span>
+            <AppIcon name="key" className="absolute left-3 text-[#565e74] text-[18px] pointer-events-none" />
             <input
               id="apiKeyInput"
               type={showApiKey ? 'text' : 'password'}
@@ -110,9 +102,7 @@ export default function SteadfastGatewayCard({
               title="Toggle visibility"
               className="absolute right-2.5 p-1 text-[#565e74] hover:text-[#0b1c30] transition-colors cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[18px]">
-                {showApiKey ? 'visibility_off' : 'visibility'}
-              </span>
+              <AppIcon name={showApiKey ? 'visibility_off' : 'visibility'} className="text-[18px]" />
             </button>
           </div>
         </div>
@@ -137,9 +127,7 @@ export default function SteadfastGatewayCard({
           </div>
 
           <div className="relative flex items-center">
-            <span className="material-symbols-outlined absolute left-3 text-[#565e74] text-[18px] pointer-events-none">
-              lock
-            </span>
+            <AppIcon name="lock" className="absolute left-3 text-[#565e74] text-[18px] pointer-events-none" />
             <input
               id="secretTokenInput"
               type={showSecret ? 'text' : 'password'}
@@ -153,9 +141,7 @@ export default function SteadfastGatewayCard({
               title="Toggle visibility"
               className="absolute right-2.5 p-1 text-[#565e74] hover:text-[#0b1c30] transition-colors cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[18px]">
-                {showSecret ? 'visibility_off' : 'visibility'}
-              </span>
+              <AppIcon name={showSecret ? 'visibility_off' : 'visibility'} className="text-[18px]" />
             </button>
           </div>
         </div>
@@ -182,9 +168,7 @@ export default function SteadfastGatewayCard({
                 </option>
               ))}
             </select>
-            <span className="material-symbols-outlined absolute right-3 top-2.5 text-[#565e74] pointer-events-none text-[20px]">
-              unfold_more
-            </span>
+            <AppIcon name="unfold_more" className="absolute right-3 top-2.5 text-[#565e74] pointer-events-none text-[20px]" />
           </div>
           <span className="text-[12px] text-[#565e74]">{t.pickupHubHint}</span>
         </div>
@@ -192,9 +176,7 @@ export default function SteadfastGatewayCard({
 
       {/* Security Callout */}
       <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#eff4ff]">
-        <span className="material-symbols-outlined text-[#006d32] text-[20px] shrink-0 mt-0.5">
-          verified_user
-        </span>
+        <AppIcon name="verified_user" className="text-[#006d32] text-[20px] shrink-0 mt-0.5" />
         <div className="flex flex-col">
           <span className="text-[13px] font-semibold text-[#0b1c30]">
             {t.aesTitle}
@@ -215,9 +197,7 @@ export default function SteadfastGatewayCard({
               : 'bg-[#dce9ff] text-[#0b1c30] hover:bg-[#e5eeff]'
           } ${connState === 'testing' ? 'opacity-75 cursor-wait' : ''}`}
         >
-          <span className="material-symbols-outlined text-[18px] text-[#0059bb]">
-            wifi_tethering
-          </span>
+          <AppIcon name="wifi_tethering" className="text-[18px] text-[#0059bb]" />
           <span>
             {connState === 'testing'
               ? t.verifyingConn
@@ -232,7 +212,7 @@ export default function SteadfastGatewayCard({
           onClick={onSave}
           className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg bg-[#00d166] text-[#005324] text-[13px] font-semibold shadow-xs hover:brightness-95 transition-all cursor-pointer"
         >
-          <span className="material-symbols-outlined text-[18px]">save</span>
+          <AppIcon name="save" className="text-[18px]" />
           <span>{t.updateCreds}</span>
         </button>
       </div>

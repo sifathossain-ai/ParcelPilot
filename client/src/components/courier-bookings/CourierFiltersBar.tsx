@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   CourierBookingsCopy,
@@ -112,9 +113,7 @@ export default function CourierFiltersBar({
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
         {/* Live Search Bar */}
         <div className="relative flex-1 max-w-lg">
-          <span className="material-symbols-outlined absolute left-3 top-2.5 text-[#565e74] text-[18px] pointer-events-none">
-            search
-          </span>
+          <AppIcon name="search" className="absolute left-3 top-2.5 text-[#565e74] text-[18px] pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
@@ -129,7 +128,7 @@ export default function CourierFiltersBar({
               aria-label="Clear search"
               className="absolute right-2.5 top-2.5 text-[#565e74] hover:text-[#0b1c30] cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[18px]">close</span>
+              <AppIcon name="close" className="text-[18px]" />
             </button>
           )}
         </div>
@@ -149,9 +148,7 @@ export default function CourierFiltersBar({
               <option value="redx">{t.partnerRedx}</option>
               <option value="paperfly">{t.partnerPaperfly}</option>
             </select>
-            <span className="material-symbols-outlined absolute right-2.5 top-2.5 text-[18px] text-[#565e74] pointer-events-none">
-              expand_more
-            </span>
+            <AppIcon name="expand_more" className="absolute right-2.5 top-2.5 text-[18px] text-[#565e74] pointer-events-none" />
           </div>
 
           {/* Date Preset Dropdown */}
@@ -161,13 +158,9 @@ export default function CourierFiltersBar({
               onClick={() => setDateMenuOpen((prev) => !prev)}
               className="h-10 px-4 bg-[#eff4ff] hover:bg-[#e5eeff] text-[#0b1c30] rounded-lg text-[14px] font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[16px] text-[#565e74]">
-                calendar_today
-              </span>
+              <AppIcon name="calendar_today" className="text-[16px] text-[#565e74]" />
               <span>{dateLabels[dateFilter]}</span>
-              <span className="material-symbols-outlined text-[16px] text-[#565e74]">
-                arrow_drop_down
-              </span>
+              <AppIcon name="arrow_drop_down" className="text-[16px] text-[#565e74]" />
             </button>
 
             {dateMenuOpen && (
@@ -200,9 +193,7 @@ export default function CourierFiltersBar({
             aria-label={t.exportCsv}
             className="h-10 w-10 flex items-center justify-center bg-[#eff4ff] hover:bg-[#e5eeff] text-[#0b1c30] rounded-lg transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px] text-[#565e74]">
-              download
-            </span>
+            <AppIcon name="download" className="text-[18px] text-[#565e74]" />
           </button>
         </div>
       </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React from 'react';
 import { formatBdtAmount, OrderRecord } from '@/data/ordersMock';
 
@@ -25,9 +26,7 @@ export default function OrderDetailsModal({
         <div className="px-5 py-4 border-b border-[#e5eeff] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-lg bg-[#eff4ff] text-[#0059bb] flex items-center justify-center">
-              <span className="material-symbols-outlined text-[20px]">
-                inventory_2
-              </span>
+              <AppIcon name="inventory_2" className="text-[20px]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -50,7 +49,7 @@ export default function OrderDetailsModal({
             aria-label="Close modal"
             className="p-1.5 rounded-lg text-[#565e74] hover:text-[#0b1c30] hover:bg-[#eff4ff] cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <AppIcon name="close" className="text-[20px]" />
           </button>
         </div>
 
@@ -70,9 +69,7 @@ export default function OrderDetailsModal({
                 className="text-[12px] text-[#0059bb] font-medium hover:underline inline-flex items-center gap-1 mt-0.5 cursor-pointer"
               >
                 <span>{order.phone}</span>
-                <span className="material-symbols-outlined text-[13px]">
-                  content_copy
-                </span>
+                <AppIcon name="content_copy" className="text-[13px]" />
               </button>
             </div>
 
@@ -149,7 +146,7 @@ export default function OrderDetailsModal({
             onClick={() => window.print()}
             className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-white border border-[#bbcbb9]/40 text-[#0b1c30] font-medium text-[12px] hover:bg-[#eff4ff] cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[16px]">print</span>
+            <AppIcon name="print" className="text-[16px]" />
             <span>Print Label</span>
           </button>
 
@@ -162,7 +159,7 @@ export default function OrderDetailsModal({
               }}
               className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#00d166] text-[#005324] font-semibold text-[12px] hover:brightness-95 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[16px]">send</span>
+              <AppIcon name="send" className="text-[16px]" />
               <span>Book Steadfast</span>
             </button>
           )}

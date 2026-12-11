@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -280,9 +281,7 @@ export default function RegisterPage() {
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2.5 group shrink-0">
             <div className="w-9 h-9 rounded-lg bg-[#006d32] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
-              <span className="material-symbols-outlined text-[22px]">
-                local_shipping
-              </span>
+              <AppIcon name="local_shipping" className="text-[22px]" />
             </div>
             <div className="flex flex-col">
               <span className="text-[18px] font-bold text-[#0b1c30] leading-none tracking-tight">
@@ -330,7 +329,7 @@ export default function RegisterPage() {
               href="/#contact"
               className="hidden sm:inline-flex items-center gap-1 text-[13px] font-semibold text-[#3c4a3d] hover:text-[#006d32] whitespace-nowrap transition-colors"
             >
-              <span className="material-symbols-outlined text-[18px]">help</span>
+              <AppIcon name="help" className="text-[18px]" />
               <span>{t.support}</span>
             </Link>
 
@@ -338,9 +337,7 @@ export default function RegisterPage() {
               href="/"
               className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0059bb] hover:text-[#0b1c30] whitespace-nowrap transition-colors"
             >
-              <span className="material-symbols-outlined text-[18px]">
-                arrow_back
-              </span>
+              <AppIcon name="arrow_back" className="text-[18px]" />
               <span className="hidden xs:inline sm:inline">{t.backHome}</span>
             </Link>
           </div>
@@ -373,9 +370,7 @@ export default function RegisterPage() {
                 role="alert"
                 className="mb-5 flex items-start gap-2.5 rounded-xl bg-[#ffdad6]/70 border border-[#ba1a1a]/30 px-3.5 py-3 text-[13px] text-[#93000a]"
               >
-                <span className="material-symbols-outlined text-[18px] text-[#ba1a1a] shrink-0 mt-0.5">
-                  error
-                </span>
+                <AppIcon name="error" className="text-[18px] text-[#ba1a1a] shrink-0 mt-0.5" />
                 <span className="leading-snug font-medium">{serverError}</span>
               </div>
             )}
@@ -395,9 +390,7 @@ export default function RegisterPage() {
                   {t.fullNameLabel}
                 </label>
                 <div className="relative flex items-center">
-                  <span className="material-symbols-outlined text-[18px] text-[#6c7b6c] absolute left-3.5 pointer-events-none">
-                    person
-                  </span>
+                  <AppIcon name="person" className="text-[18px] text-[#6c7b6c] absolute left-3.5 pointer-events-none" />
                   <input
                     id="merchant-name"
                     name="fullName"
@@ -419,7 +412,7 @@ export default function RegisterPage() {
                     id="merchant-name-error"
                     className="text-[12px] font-medium text-[#ba1a1a] flex items-center gap-1"
                   >
-                    <span className="material-symbols-outlined text-[14px]">info</span>
+                    <AppIcon name="info" className="text-[14px]" />
                     <span>{errors.fullName}</span>
                   </p>
                 )}
@@ -434,9 +427,7 @@ export default function RegisterPage() {
                   {t.shopNameLabel}
                 </label>
                 <div className="relative flex items-center">
-                  <span className="material-symbols-outlined text-[18px] text-[#6c7b6c] absolute left-3.5 pointer-events-none">
-                    storefront
-                  </span>
+                  <AppIcon name="storefront" className="text-[18px] text-[#6c7b6c] absolute left-3.5 pointer-events-none" />
                   <input
                     id="shop-name"
                     name="shopName"
@@ -458,7 +449,7 @@ export default function RegisterPage() {
                     id="shop-name-error"
                     className="text-[12px] font-medium text-[#ba1a1a] flex items-center gap-1"
                   >
-                    <span className="material-symbols-outlined text-[14px]">info</span>
+                    <AppIcon name="info" className="text-[14px]" />
                     <span>{errors.shopName}</span>
                   </p>
                 )}
@@ -473,9 +464,7 @@ export default function RegisterPage() {
                   {t.emailLabel}
                 </label>
                 <div className="relative flex items-center">
-                  <span className="material-symbols-outlined text-[18px] text-[#6c7b6c] absolute left-3.5 pointer-events-none">
-                    mail
-                  </span>
+                  <AppIcon name="mail" className="text-[18px] text-[#6c7b6c] absolute left-3.5 pointer-events-none" />
                   <input
                     id="merchant-email"
                     name="email"
@@ -498,7 +487,7 @@ export default function RegisterPage() {
                     id="merchant-email-error"
                     className="text-[12px] font-medium text-[#ba1a1a] flex items-center gap-1"
                   >
-                    <span className="material-symbols-outlined text-[14px]">info</span>
+                    <AppIcon name="info" className="text-[14px]" />
                     <span>{errors.email}</span>
                   </p>
                 )}
@@ -521,9 +510,7 @@ export default function RegisterPage() {
                   </span>
                 </div>
                 <div className="relative flex items-center">
-                  <span className="material-symbols-outlined text-[18px] text-[#6c7b6c] absolute left-3.5 pointer-events-none">
-                    lock
-                  </span>
+                  <AppIcon name="lock" className="text-[18px] text-[#6c7b6c] absolute left-3.5 pointer-events-none" />
                   <input
                     id="merchant-password"
                     name="password"
@@ -549,9 +536,7 @@ export default function RegisterPage() {
                     aria-label={showPassword ? t.hidePassword : t.showPassword}
                     className="absolute right-3 p-1 text-[#6c7b6c] hover:text-[#0b1c30] transition-colors cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[18px]">
-                      {showPassword ? 'visibility_off' : 'visibility'}
-                    </span>
+                    <AppIcon name={showPassword ? 'visibility_off' : 'visibility'} className="text-[18px]" />
                   </button>
                 </div>
 
@@ -586,9 +571,7 @@ export default function RegisterPage() {
                             met ? 'text-[#006d32] font-medium' : 'text-[#6c7b6c]'
                           }`}
                         >
-                          <span className="material-symbols-outlined text-[14px]">
-                            {met ? 'check_circle' : 'radio_button_unchecked'}
-                          </span>
+                          <AppIcon name={met ? 'check_circle' : 'radio_button_unchecked'} className="text-[14px]" />
                           <span>{label}</span>
                         </li>
                       );
@@ -598,7 +581,7 @@ export default function RegisterPage() {
 
                 {errors.password && (
                   <p className="text-[12px] font-medium text-[#ba1a1a] flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[14px]">info</span>
+                    <AppIcon name="info" className="text-[14px]" />
                     <span>{errors.password}</span>
                   </p>
                 )}
@@ -615,17 +598,13 @@ export default function RegisterPage() {
                   </label>
                   {confirmMatches && !errors.confirmPassword && (
                     <span className="text-[12px] font-medium text-[#006d32] flex items-center gap-0.5">
-                      <span className="material-symbols-outlined text-[14px]">
-                        check_circle
-                      </span>
+                      <AppIcon name="check_circle" className="text-[14px]" />
                       <span>{t.passwordsMatch}</span>
                     </span>
                   )}
                 </div>
                 <div className="relative flex items-center">
-                  <span className="material-symbols-outlined text-[18px] text-[#6c7b6c] absolute left-3.5 pointer-events-none">
-                    verified_user
-                  </span>
+                  <AppIcon name="verified_user" className="text-[18px] text-[#6c7b6c] absolute left-3.5 pointer-events-none" />
                   <input
                     id="confirm-password"
                     name="confirmPassword"
@@ -653,9 +632,7 @@ export default function RegisterPage() {
                     }
                     className="absolute right-3 p-1 text-[#6c7b6c] hover:text-[#0b1c30] transition-colors cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[18px]">
-                      {showConfirmPassword ? 'visibility_off' : 'visibility'}
-                    </span>
+                    <AppIcon name={showConfirmPassword ? 'visibility_off' : 'visibility'} className="text-[18px]" />
                   </button>
                 </div>
                 {errors.confirmPassword && (
@@ -663,7 +640,7 @@ export default function RegisterPage() {
                     id="confirm-password-error"
                     className="text-[12px] font-medium text-[#ba1a1a] flex items-center gap-1"
                   >
-                    <span className="material-symbols-outlined text-[14px]">info</span>
+                    <AppIcon name="info" className="text-[14px]" />
                     <span>{errors.confirmPassword}</span>
                   </p>
                 )}
@@ -710,7 +687,7 @@ export default function RegisterPage() {
                 </div>
                 {errors.termsAccepted && (
                   <p className="text-[12px] font-medium text-[#ba1a1a] flex items-center gap-1 pl-6">
-                    <span className="material-symbols-outlined text-[14px]">info</span>
+                    <AppIcon name="info" className="text-[14px]" />
                     <span>{errors.termsAccepted}</span>
                   </p>
                 )}
@@ -729,26 +706,20 @@ export default function RegisterPage() {
               >
                 {status === 'submitting' && (
                   <>
-                    <span className="material-symbols-outlined animate-spin text-[20px]">
-                      sync
-                    </span>
+                    <AppIcon name="sync" className="animate-spin text-[20px]" />
                     <span>{t.ctaSubmitting}</span>
                   </>
                 )}
                 {status === 'success' && (
                   <>
-                    <span className="material-symbols-outlined text-[20px]">
-                      check_circle
-                    </span>
+                    <AppIcon name="check_circle" className="text-[20px]" />
                     <span>{t.ctaSuccess}</span>
                   </>
                 )}
                 {status === 'idle' && (
                   <>
                     <span>{t.ctaIdle}</span>
-                    <span className="material-symbols-outlined text-[20px]">
-                      arrow_forward
-                    </span>
+                    <AppIcon name="arrow_forward" className="text-[20px]" />
                   </>
                 )}
               </button>
@@ -796,7 +767,7 @@ export default function RegisterPage() {
                 aria-label={t.closeModal}
                 className="p-1 rounded-lg text-[#3c4a3d] hover:bg-[#eff4ff] cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[20px]">close</span>
+                <AppIcon name="close" className="text-[20px]" />
               </button>
             </div>
             <div className="space-y-3 text-[13.5px] leading-relaxed text-[#3c4a3d] max-h-[60vh] overflow-y-auto pr-1">

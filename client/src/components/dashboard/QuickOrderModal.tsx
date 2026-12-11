@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useState } from 'react';
 import {
   AttentionItem,
@@ -39,7 +40,7 @@ export function AttentionFixModal({
             onClick={onClose}
             className="text-[#565e74] hover:text-[#0b1c30] cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <AppIcon name="close" className="text-[20px]" />
           </button>
         </div>
 
@@ -92,9 +93,7 @@ export function OrderInspectorModal({
       <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-100 p-6">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[#006d32]">
-              {mode === 'track' ? 'near_me' : 'receipt'}
-            </span>
+            <AppIcon name={mode === 'track' ? 'near_me' : 'receipt'} className="text-[#006d32]" />
             <h3 className="text-[16px] font-bold text-[#0b1c30]">
               {mode === 'track'
                 ? `Steadfast Tracking (${order.id})`
@@ -106,7 +105,7 @@ export function OrderInspectorModal({
             onClick={onClose}
             className="text-[#565e74] hover:text-[#0b1c30] cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <AppIcon name="close" className="text-[20px]" />
           </button>
         </div>
 

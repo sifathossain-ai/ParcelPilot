@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React from 'react';
 import { EntityKind, NewOrderCopy, ParsedEntity } from '@/data/newOrderMock';
 
@@ -50,7 +51,7 @@ export default function ParsedEntityHighlights({ t, sourceText, entities }: Pars
         </span>
         {visibleCount > 0 && (
           <span className="text-[12px] font-medium text-[#006d32] flex items-center gap-1">
-            <span className="material-symbols-outlined text-[16px]">check_circle</span>
+            <AppIcon name="check_circle" className="text-[16px]" />
             {visibleCount} {t.entitiesDetected}
           </span>
         )}
@@ -69,7 +70,7 @@ export default function ParsedEntityHighlights({ t, sourceText, entities }: Pars
                 title={segment.entity.kind}
                 className={`inline-flex items-center px-2 py-0.5 mx-0.5 rounded text-[13px] font-semibold border border-[#bbcbb9]/40 ${style.className}`}
               >
-                <span className="material-symbols-outlined text-[14px] mr-1">{style.icon}</span>
+                <AppIcon name={style.icon} className="text-[14px] mr-1" />
                 {segment.entity.label || segment.text}
               </span>
             );

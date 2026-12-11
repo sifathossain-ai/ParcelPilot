@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React from 'react';
 import {
   ConsignmentRecord,
@@ -47,9 +48,7 @@ export default function CourierWebhookDrawer({
         {/* Drawer Header */}
         <div className="flex items-center justify-between pb-2 border-b border-[#eff4ff]">
           <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[#0059bb] text-[20px]">
-              rss_feed
-            </span>
+            <AppIcon name="rss_feed" className="text-[#0059bb] text-[20px]" />
             <span className="text-[18px] font-semibold text-[#0b1c30] tracking-tight">
               {t.liveWebhookLog}
             </span>
@@ -79,7 +78,7 @@ export default function CourierWebhookDrawer({
             </span>
           </div>
           <div className="text-[12px] text-[#565e74] flex items-center gap-1">
-            <span className="material-symbols-outlined text-[14px]">pin_drop</span>
+            <AppIcon name="pin_drop" className="text-[14px]" />
             <span>
               {t.destinationLabel} {consignment.fullDestination}
             </span>
@@ -89,9 +88,7 @@ export default function CourierWebhookDrawer({
         {/* Carrier Info Pill */}
         <div className="flex items-center justify-between py-2 px-3 bg-white rounded-lg border border-[#eff4ff] text-[12px]">
           <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[#0059bb] text-[16px]">
-              hub
-            </span>
+            <AppIcon name="hub" className="text-[#0059bb] text-[16px]" />
             <span className="font-medium text-[#0b1c30]">{consignment.hubNode}</span>
           </div>
           <span className="font-semibold text-[#565e74] tabular-nums">
@@ -148,7 +145,7 @@ export default function CourierWebhookDrawer({
             onClick={() => onPrintLabel(consignment)}
             className="w-full h-10 px-4 bg-[#0059bb] hover:brightness-105 text-white text-[13px] font-semibold rounded-lg flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">print</span>
+            <AppIcon name="print" className="text-[18px]" />
             <span>{t.printThermalLabel}</span>
           </button>
           <div className="grid grid-cols-2 gap-2">
@@ -157,7 +154,7 @@ export default function CourierWebhookDrawer({
               onClick={() => onNotifySms(consignment)}
               className="h-9 px-3 bg-[#eff4ff] hover:bg-[#e5eeff] text-[#0b1c30] text-[12px] font-bold rounded-lg flex items-center justify-center gap-1 transition-colors cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[15px]">sms</span>
+              <AppIcon name="sms" className="text-[15px]" />
               <span>{t.notifySms}</span>
             </button>
             <button
@@ -165,7 +162,7 @@ export default function CourierWebhookDrawer({
               onClick={() => onCallRider(consignment)}
               className="h-9 px-3 bg-[#eff4ff] hover:bg-[#e5eeff] text-[#0b1c30] text-[12px] font-bold rounded-lg flex items-center justify-center gap-1 transition-colors cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[15px]">phone</span>
+              <AppIcon name="phone" className="text-[15px]" />
               <span>{t.callRider}</span>
             </button>
           </div>
@@ -200,9 +197,7 @@ export default function CourierWebhookDrawer({
         </div>
 
         <div className="p-2.5 rounded-lg bg-[#eff4ff]/80 flex items-center gap-2 text-[12px] text-[#565e74] mt-1">
-          <span className="material-symbols-outlined text-[16px] text-[#0059bb] shrink-0">
-            info
-          </span>
+          <AppIcon name="info" className="text-[16px] text-[#0059bb] shrink-0" />
           <span>{t.nextPickupNote}</span>
         </div>
       </div>
