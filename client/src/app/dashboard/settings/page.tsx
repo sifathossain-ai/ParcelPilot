@@ -133,7 +133,7 @@ export default function SettingsPage() {
 
   return (
     <div
-      className={`min-h-screen bg-[#f8f9ff] text-[#0b1c30] antialiased ${
+      className={`min-h-screen bg-slate-50/70 text-slate-900 antialiased ${
         lang === 'BN' ? 'font-bangla' : ''
       }`}
     >
@@ -162,31 +162,15 @@ export default function SettingsPage() {
         <main className="w-full pt-20 px-4 sm:px-6 lg:px-8 pb-10">
           <div className="flex flex-col gap-6 max-w-6xl mx-auto w-full">
             {/* Header Block */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pt-1">
-              <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-2 py-0.5 rounded-full bg-[#dce9ff] text-[#0059bb] text-[12px] font-semibold tracking-wider uppercase">
-                    {t.systemConfig}
-                  </span>
-                  <span className="text-[#565e74] text-[12px]">•</span>
-                  <span className="text-[#3c4a3d] text-[12px] font-medium">
-                    {t.buildVersion}
-                  </span>
-                </div>
-                <h1 className="text-[28px] sm:text-[32px] leading-[40px] font-bold tracking-tight text-[#0b1c30]">
-                  {t.title}
-                </h1>
-                <p className="text-[14px] text-[#565e74] max-w-2xl">
-                  {t.subtitle}
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2 self-start md:self-auto shrink-0">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00d166]/15 text-[#006d32] text-[12px] font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-[#00d166] animate-pulse" />
-                  {t.operational}
-                </span>
-              </div>
+            <div className="pt-1">
+              <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+                {lang === 'BN' ? 'সেটিংস' : 'Settings'}
+              </h1>
+              <p className="text-sm text-slate-500 mt-0.5">
+                {lang === 'BN'
+                  ? 'কুরিয়ার কী, স্টোর প্রোফাইল ও ডিফল্ট সেটিংস পরিচালনা করুন।'
+                  : 'Manage courier keys, store profile, and defaults.'}
+              </p>
             </div>
 
             {/* Navigation Tabs */}
@@ -236,17 +220,17 @@ export default function SettingsPage() {
               />
             )}
 
-            {/* Bottom Sticky Save Footer Bar */}
-            <div className="sticky bottom-4 z-30 bg-white/95 backdrop-blur-md rounded-xl p-4 shadow-xl border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            {/* Bottom Save Footer Bar */}
+            <div className="bg-white rounded-xl p-4 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <span
-                  className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                    hasUnsavedChanges ? 'bg-[#0059bb]' : 'bg-[#00d166]'
+                  className={`w-2 h-2 rounded-full shrink-0 ${
+                    hasUnsavedChanges ? 'bg-amber-500' : 'bg-emerald-600'
                   }`}
                 />
-                <span className="text-[14px] text-[#565e74]">
+                <span className="text-[13px] text-slate-600">
                   {hasUnsavedChanges ? t.unsavedText : t.syncedText}{' '}
-                  <span className="text-[#0b1c30] font-medium">
+                  <span className="text-slate-900 font-medium">
                     {t.gatewayTitle}
                   </span>
                 </span>
@@ -256,16 +240,16 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={handleDiscard}
-                  className="h-10 px-4 rounded-lg text-[#565e74] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/30 font-semibold text-[13px] transition-colors cursor-pointer"
+                  className="h-9 px-4 rounded-lg text-slate-600 hover:text-rose-700 hover:bg-rose-50 font-medium text-[13px] transition-colors cursor-pointer"
                 >
                   {t.discard}
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveAll}
-                  className="inline-flex items-center gap-1.5 h-10 px-5 rounded-lg bg-[#00d166] text-[#005324] font-semibold text-[13px] shadow-md hover:brightness-95 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[13px] transition-colors cursor-pointer"
                 >
-                  <AppIcon name="check" className="text-[18px]" />
+                  <AppIcon name="check" className="text-[17px]" />
                   <span>{t.save}</span>
                 </button>
               </div>
