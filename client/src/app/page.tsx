@@ -8,8 +8,18 @@ import { LANDING_COPY } from '@/data/landingTranslations';
 
 export default function LandingPage() {
   const [lang, setLang] = useState<'EN' | 'BN'>('EN');
+  const [feedbackText, setFeedbackText] = useState('');
+  const [feedbackSent, setFeedbackSent] = useState(false);
 
   const t = LANDING_COPY[lang];
+
+  const handleFeedbackSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!feedbackText.trim()) return;
+    setFeedbackText('');
+    setFeedbackSent(true);
+    window.setTimeout(() => setFeedbackSent(false), 3500);
+  };
 
   return (
     <div
@@ -673,121 +683,165 @@ export default function LandingPage() {
       </section>
 
       {/* =========================================================================
-          COMPREHENSIVE FOOTER
+          MINIMAL DARK FOOTER
           ========================================================================= */}
-      <footer className="bg-brand-bg border-t border-brand-border py-16" id="contact">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-brand-border">
-            {/* Brand Info */}
-            <div className="space-y-4 md:col-span-1">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-brand-green flex items-center justify-center text-brand-dark font-bold">
-                  <AppIcon name="local_shipping" className="text-xl" />
-                </div>
-                <span className="text-xl font-extrabold text-brand-dark tracking-tight">
-                  Parcel<span className="text-brand-green">Pilot</span>
-                </span>
-              </div>
-              <p className="text-xs text-brand-muted leading-relaxed">
-                {t.footerDesc}
-              </p>
-              <div className="flex items-center gap-3 pt-1 text-slate-500">
+      <footer className="bg-[#080d14] text-slate-300 rounded-t-[28px] sm:rounded-t-[36px] mt-auto" id="contact">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-12 pb-8">
+          {/* Top Brand Badge & Compact Feedback Input */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-9 border-b border-slate-800/80">
+            <Link
+              href="/"
+              aria-label="ParcelPilot Home"
+              className="w-11 h-11 rounded-xl bg-white text-slate-900 flex items-center justify-center shadow-sm hover:opacity-95 transition-opacity shrink-0"
+            >
+              <AppIcon name="local_shipping" className="text-[22px] text-emerald-600" />
+            </Link>
+
+            <form
+              onSubmit={handleFeedbackSubmit}
+              className="w-full sm:w-[400px] bg-slate-900/90 border border-slate-800 rounded-xl p-1.5 flex items-center gap-2 focus-within:border-slate-700 transition-colors"
+            >
+              <input
+                type="text"
+                value={feedbackText}
+                onChange={(e) => setFeedbackText(e.target.value)}
+                placeholder={
+                  feedbackSent
+                    ? lang === 'BN'
+                      ? 'ধন্যবাদ! আপনার মতামত গৃহীত হয়েছে।'
+                      : 'Thanks for your feedback!'
+                    : lang === 'BN'
+                      ? 'ফিচার সাজেশন বা মতামত লিখুন...'
+                      : 'Suggest a feature or leave feedback...'
+                }
+                aria-label="Feedback input"
+                className="flex-1 min-w-0 bg-transparent px-3 text-[13px] text-slate-200 placeholder:text-slate-500 focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="shrink-0 h-9 px-3.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-[12.5px] font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <span>{lang === 'BN' ? 'পাঠান' : 'Submit'}</span>
+                <AppIcon name="send" className="text-[13px]" />
+              </button>
+            </form>
+          </div>
+
+          {/* Middle 3 Minimal Navigation Columns */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 py-10">
+            {/* Column 1 */}
+            <div>
+              <h5 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white mb-4">
+                {lang === 'BN' ? 'প্ল্যাটফর্ম' : 'PLATFORM'}
+              </h5>
+              <ul className="space-y-2.5 text-[13px] text-slate-400">
+                <li>
+                  <a href="#features" className="hover:text-white transition-colors">
+                    {t.footerCol1L1}
+                  </a>
+                </li>
+                <li>
+                  <a href="#how-it-works" className="hover:text-white transition-colors">
+                    {t.navHowItWorks}
+                  </a>
+                </li>
+                <li>
+                  <a href="#pricing" className="hover:text-white transition-colors">
+                    {t.navPricing}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 2 */}
+            <div>
+              <h5 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white mb-4">
+                {lang === 'BN' ? 'সহায়তা ও নীতি' : 'SUPPORT & LEGAL'}
+              </h5>
+              <ul className="space-y-2.5 text-[13px] text-slate-400">
+                <li>
+                  <a href="#integration" className="hover:text-white transition-colors">
+                    {t.footerCol1L2}
+                  </a>
+                </li>
+                <li>
+                  <a href="#contact" className="hover:text-white transition-colors">
+                    {t.footerPrivacy}
+                  </a>
+                </li>
+                <li>
+                  <a href="#contact" className="hover:text-white transition-colors">
+                    {t.footerTerms}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 3 */}
+            <div>
+              <h5 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white mb-4">
+                {lang === 'BN' ? 'যোগাযোগ' : 'CONTACT & CONNECT'}
+              </h5>
+              <div className="space-y-2.5 text-[13px] text-slate-300">
                 <a
                   href="mailto:support@parcelpilot.bd"
-                  className="w-8 h-8 rounded-lg bg-white border border-brand-border flex items-center justify-center hover:text-brand-green transition-colors"
-                  aria-label="Email support"
+                  className="flex items-center gap-2 hover:text-white transition-colors"
                 >
-                  <AppIcon name="mail" className="text-base" />
+                  <AppIcon name="mail" className="text-[15px] text-emerald-400 shrink-0" />
+                  <span>support@parcelpilot.bd</span>
                 </a>
                 <a
                   href="tel:+8801700000000"
-                  className="w-8 h-8 rounded-lg bg-white border border-brand-border flex items-center justify-center hover:text-brand-green transition-colors"
-                  aria-label="Phone hotline"
+                  className="flex items-center gap-2 hover:text-white transition-colors tabular-nums"
                 >
-                  <AppIcon name="call" className="text-base" />
+                  <AppIcon name="call" className="text-[15px] text-emerald-400 shrink-0" />
+                  <span>+880 1700-000000</span>
                 </a>
-                <a
-                  href="#contact"
-                  className="w-8 h-8 rounded-lg bg-white border border-brand-border flex items-center justify-center hover:text-brand-green transition-colors"
-                  aria-label="Live chat"
-                >
-                  <AppIcon name="chat" className="text-base" />
-                </a>
-              </div>
-            </div>
 
-            {/* Links: Product */}
-            <div>
-              <h5 className="text-xs font-bold uppercase tracking-wider text-brand-dark mb-4">{t.footerCol1}</h5>
-              <ul className="space-y-2.5 text-xs font-medium text-brand-muted">
-                <li><a href="#features" className="hover:text-brand-dark transition-colors">{t.footerCol1L1}</a></li>
-                <li><a href="#integration" className="hover:text-brand-dark transition-colors">{t.footerCol1L2}</a></li>
-                <li><a href="#features" className="hover:text-brand-dark transition-colors">{t.footerCol1L3}</a></li>
-                <li><a href="#pricing" className="hover:text-brand-dark transition-colors">{t.footerCol1L4}</a></li>
-                <li><a href="#features" className="hover:text-brand-dark transition-colors">{t.footerCol1L5}</a></li>
-              </ul>
-            </div>
-
-            {/* Links: BD Ecosystem */}
-            <div>
-              <h5 className="text-xs font-bold uppercase tracking-wider text-brand-dark mb-4">{t.footerCol2}</h5>
-              <ul className="space-y-2.5 text-xs font-medium text-brand-muted">
-                <li>
-                  <a href="#integration" className="hover:text-brand-dark transition-colors flex items-center gap-1.5">
-                    Steadfast Courier
-                    <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-1.5 py-0.2 rounded">
-                      {t.footerLive}
-                    </span>
+                <div className="pt-2 flex items-center gap-2">
+                  <a
+                    href="mailto:support@parcelpilot.bd"
+                    aria-label="Email ParcelPilot"
+                    className="w-8 h-8 rounded-lg bg-slate-800/80 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+                  >
+                    <AppIcon name="mail" className="text-[14px]" />
                   </a>
-                </li>
-                <li>
-                  <a href="#integration" className="hover:text-brand-dark transition-colors flex items-center gap-1.5">
-                    Pathao Logistics
-                    <span className="bg-slate-200 text-slate-700 text-[10px] font-bold px-1.5 py-0.2 rounded">
-                      {t.footerBeta}
-                    </span>
+                  <a
+                    href="#integration"
+                    aria-label="Courier API"
+                    className="w-8 h-8 rounded-lg bg-slate-800/80 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+                  >
+                    <AppIcon name="local_shipping" className="text-[14px]" />
                   </a>
-                </li>
-                <li>
-                  <a href="#integration" className="hover:text-brand-dark transition-colors flex items-center gap-1.5">
-                    RedX Express
-                    <span className="bg-slate-200 text-slate-700 text-[10px] font-bold px-1.5 py-0.2 rounded">
-                      {t.footerBeta}
-                    </span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#integration" className="hover:text-brand-dark transition-colors">Paperfly API</a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Project & Institutional Credits */}
-            <div className="space-y-3">
-              <h5 className="text-xs font-bold uppercase tracking-wider text-brand-dark mb-2">
-                {t.footerCol3}
-              </h5>
-              <p className="text-xs text-brand-muted leading-relaxed">
-                {t.footerCol3Desc}
-              </p>
-              <div className="pt-1">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                  {t.footerLocation}
-                </span>
+                  <Link
+                    href="/dashboard"
+                    aria-label="Merchant Dashboard"
+                    className="w-8 h-8 rounded-lg bg-slate-800/80 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+                  >
+                    <AppIcon name="dashboard" className="text-[14px]" />
+                  </Link>
+                  <Link
+                    href="/dashboard/new-order"
+                    aria-label="AI Order Parser"
+                    className="w-8 h-8 rounded-lg bg-emerald-950/60 border border-emerald-500/40 hover:bg-emerald-900/60 text-emerald-400 flex items-center justify-center transition-colors"
+                  >
+                    <AppIcon name="bolt" className="text-[14px]" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Copyright Bar */}
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-medium text-brand-muted gap-4">
+          {/* Bottom Copyright Bar */}
+          <div className="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-slate-500">
             <div>
-              {t.footerCopyright}
+              {lang === 'BN'
+                ? '© ২০২৬ ParcelPilot। সর্বস্বত্ব সংরক্ষিত।'
+                : '© 2026 ParcelPilot. All rights reserved.'}
             </div>
-            <div className="flex items-center gap-6">
-              <a href="#" className="hover:text-brand-dark transition-colors">{t.footerPrivacy}</a>
-              <a href="#" className="hover:text-brand-dark transition-colors">{t.footerTerms}</a>
-              <a href="#" className="hover:text-brand-dark transition-colors">{t.footerApiTerms}</a>
+            <div>
+              Built for{' '}
+              <span className="text-emerald-400 font-medium">BD F-Commerce</span>
             </div>
           </div>
         </div>
