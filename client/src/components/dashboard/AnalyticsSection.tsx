@@ -19,6 +19,9 @@ interface AnalyticsSectionProps {
   isLiveBackend?: boolean;
 }
 
+const CALM_STATUS_COLORS = ['#1e293b', '#10b981', '#64748b', '#f43f5e'];
+const DONUT_CIRCUMFERENCE = 2 * Math.PI * 68;
+
 function buildSmoothPath(coords: { x: number; y: number }[]): string {
   if (coords.length === 0) return '';
   let d = `M ${coords[0].x} ${coords[0].y}`;
@@ -47,32 +50,36 @@ export default function AnalyticsSection({
           labelBn: 'ডেলিভার্ড',
           count: deliveredCount,
           percent: totalOrdersCount > 0 ? Math.round((deliveredCount / totalOrdersCount) * 100) : 0,
-          color: '#213145',
+          color: CALM_STATUS_COLORS[0],
         },
         {
           label: 'In Transit',
           labelBn: 'ট্রানজিটে আছে',
           count: inTransitCount,
           percent: totalOrdersCount > 0 ? Math.round((inTransitCount / totalOrdersCount) * 100) : 0,
-          color: '#00d166',
+          color: CALM_STATUS_COLORS[1],
         },
         {
           label: 'Ready to Book',
           labelBn: 'বুকিংয়ের জন্য প্রস্তুত',
           count: readyToBookCount,
           percent: totalOrdersCount > 0 ? Math.round((readyToBookCount / totalOrdersCount) * 100) : 0,
-          color: '#0070ea',
+          color: CALM_STATUS_COLORS[2],
         },
         {
           label: 'Returned / Exception',
           labelBn: 'রিটার্ন / সমস্যা',
           count: returnedCount,
           percent: totalOrdersCount > 0 ? Math.round((returnedCount / totalOrdersCount) * 100) : 0,
-          color: '#ba1a1a',
+          color: CALM_STATUS_COLORS[3],
           isError: true,
         },
       ]
-    : STATUS_BREAKDOWN_ITEMS;
+    : STATUS_BREAKDOWN_ITEMS.map((item, idx) => ({
+        ...item,
+        color: CALM_STATUS_COLORS[idx] ?? item.color,
+      }));
+
   const [range, setRange] = useState<TrendRange>('Daily');
   const currentSeries = TREND_DATA[range];
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -90,88 +97,97 @@ export default function AnalyticsSection({
 
   const tooltipLeftPercent = Math.min(82, Math.max(18, (activePoint.x / 760) * 100));
   const t = DASHBOARD_COPY[lang];
+  const deliveredRate =
+    isLiveBackend && totalOrdersCount > 0
+      ? `${Math.round((deliveredCount / totalOrdersCount) * 100)}%`
+      : '94.2%';
+
+  const donutSegments = breakdownItems.reduce<
+    { label: string; color: string; length: number; offset: number }[]
+  >((acc, item) => {
+    const prevLength = acc.reduce((sum, seg) => sum + seg.length, 0);
+    const length = (item.percent / 100) * DONUT_CIRCUMFERENCE;
+    acc.push({
+      label: item.label,
+      color: item.color,
+      length,
+      offset: -prevLength,
+    });
+    return acc;
+  }, []);
 
   return (
     <>
       {/* Top Row KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* KPI 1: Total Orders */}
-        <div className="bg-white p-4 rounded-xl shadow-xs border border-slate-100 flex flex-col justify-between">
-          <div className="flex items-start justify-between">
-            <span className="text-[12px] text-[#565e74] uppercase tracking-wider font-medium">
+        <div className="bg-white border border-slate-200/80 rounded-xl p-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-[12.5px] font-medium text-slate-500">
               {t.kpiTotal}
             </span>
-            <div className="w-8 h-8 rounded-lg bg-[#e5eeff] flex items-center justify-center text-[#0b1c30]">
-              <AppIcon name="package_2" className="text-[18px]" />
-            </div>
+            <AppIcon name="package_2" className="text-[18px] text-slate-400" />
           </div>
-          <div className="mt-4 flex items-baseline justify-between">
-            <span className="text-[32px] leading-[40px] tracking-tight font-bold text-[#0b1c30]">
+          <div className="mt-3 flex items-baseline justify-between gap-2">
+            <span className="tabular-nums text-[28px] leading-none font-semibold tracking-tight text-slate-900">
               {totalOrdersCount}
             </span>
-            <span className="inline-flex items-center gap-0.5 text-[#006d32] text-[12px] font-semibold bg-[#64ff92]/25 px-2 py-0.5 rounded-full">
-              <AppIcon name="trending_up" className="text-[14px]" />
+            <span className="text-[11.5px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
               +14%
             </span>
           </div>
         </div>
 
         {/* KPI 2: Ready to Book */}
-        <div className="bg-white p-4 rounded-xl shadow-xs border border-slate-100 flex flex-col justify-between">
-          <div className="flex items-start justify-between">
-            <span className="text-[12px] text-[#565e74] uppercase tracking-wider font-medium">
+        <div className="bg-white border border-slate-200/80 rounded-xl p-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-[12.5px] font-medium text-slate-500">
               {t.kpiReady}
             </span>
-            <div className="w-8 h-8 rounded-lg bg-[#dce9ff] flex items-center justify-center text-[#0059bb]">
-              <AppIcon name="schedule_send" className="text-[18px]" />
-            </div>
+            <AppIcon name="schedule_send" className="text-[18px] text-slate-400" />
           </div>
-          <div className="mt-4 flex items-baseline justify-between">
-            <span className="text-[32px] leading-[40px] tracking-tight font-bold text-[#0b1c30]">
+          <div className="mt-3 flex items-baseline justify-between gap-2">
+            <span className="tabular-nums text-[28px] leading-none font-semibold tracking-tight text-slate-900">
               {readyToBookCount}
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#d8e2ff] text-[#0059bb] text-[12px] font-semibold">
+            <span className="text-[11.5px] font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">
               Pending
             </span>
           </div>
         </div>
 
         {/* KPI 3: In Transit */}
-        <div className="bg-white p-4 rounded-xl shadow-xs border border-slate-100 flex flex-col justify-between">
-          <div className="flex items-start justify-between">
-            <span className="text-[12px] text-[#565e74] uppercase tracking-wider font-medium">
+        <div className="bg-white border border-slate-200/80 rounded-xl p-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-[12.5px] font-medium text-slate-500">
               {t.kpiTransit}
             </span>
-            <div className="w-8 h-8 rounded-lg bg-[#64ff92]/30 flex items-center justify-center text-[#006d32]">
-              <AppIcon name="local_shipping" className="text-[18px]" />
-            </div>
+            <AppIcon name="local_shipping" className="text-[18px] text-slate-400" />
           </div>
-          <div className="mt-4 flex items-baseline justify-between">
-            <span className="text-[32px] leading-[40px] tracking-tight font-bold text-[#0b1c30]">
+          <div className="mt-3 flex items-baseline justify-between gap-2">
+            <span className="tabular-nums text-[28px] leading-none font-semibold tracking-tight text-slate-900">
               {inTransitCount}
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#00d166]/20 text-[#006d32] text-[12px] font-bold">
+            <span className="text-[11.5px] font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">
               Steadfast
             </span>
           </div>
         </div>
 
         {/* KPI 4: Delivered */}
-        <div className="bg-white p-4 rounded-xl shadow-xs border border-slate-100 flex flex-col justify-between">
-          <div className="flex items-start justify-between">
-            <span className="text-[12px] text-[#565e74] uppercase tracking-wider font-medium">
+        <div className="bg-white border border-slate-200/80 rounded-xl p-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-[12.5px] font-medium text-slate-500">
               {t.kpiDelivered}
             </span>
-            <div className="w-8 h-8 rounded-lg bg-[#213145] flex items-center justify-center text-[#eaf1ff]">
-              <AppIcon name="done_all" className="text-[18px]" />
-            </div>
+            <AppIcon name="done_all" className="text-[18px] text-slate-400" />
           </div>
-          <div className="mt-4 flex items-baseline justify-between">
-            <span className="text-[32px] leading-[40px] tracking-tight font-bold text-[#0b1c30]">
+          <div className="mt-3 flex items-baseline justify-between gap-2">
+            <span className="tabular-nums text-[28px] leading-none font-semibold tracking-tight text-slate-900">
               {deliveredCount}
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#dce9ff] text-[#0b1c30] text-[12px] font-semibold">
-              94.2% Rate
+            <span className="tabular-nums text-[11.5px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+              {deliveredRate}
             </span>
           </div>
         </div>
@@ -180,18 +196,18 @@ export default function AnalyticsSection({
       {/* Main Analytics & Visuals Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column (2/3 width): Orders & Deliveries Trend */}
-        <div className="lg:col-span-2 bg-white p-6 rounded-xl shadow-xs border border-slate-100 flex flex-col justify-between">
+        <div className="lg:col-span-2 bg-white p-5 sm:p-6 rounded-xl border border-slate-200/80 flex flex-col justify-between">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-[18px] leading-[26px] font-semibold text-[#0b1c30]">
+              <h2 className="text-[15.5px] font-semibold text-slate-900">
                 {t.trendTitle}
               </h2>
-              <span className="text-[12px] text-[#565e74]">
+              <span className="text-[12px] text-slate-500">
                 {currentSeries.subtitle}
               </span>
             </div>
 
-            <div className="flex items-center bg-[#e5eeff] p-1 rounded-lg self-start sm:self-auto">
+            <div className="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/70 self-start sm:self-auto">
               {(['Daily', 'Weekly', 'Monthly'] as TrendRange[]).map((item) => (
                 <button
                   key={item}
@@ -200,10 +216,10 @@ export default function AnalyticsSection({
                     setRange(item);
                     setHoveredIdx(null);
                   }}
-                  className={`px-3 py-1 text-[12px] font-semibold rounded transition-all cursor-pointer ${
+                  className={`px-3 py-1 text-[12px] font-medium rounded-md transition-all cursor-pointer ${
                     range === item
-                      ? 'bg-white text-[#0b1c30] shadow-xs'
-                      : 'text-[#565e74] hover:text-[#0b1c30]'
+                      ? 'bg-white text-slate-900 shadow-2xs'
+                      : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
                   {item}
@@ -217,38 +233,38 @@ export default function AnalyticsSection({
             {/* Floating Tooltip */}
             <div
               style={{ left: `${tooltipLeftPercent}%` }}
-              className="absolute top-3 -translate-x-1/2 bg-[#213145] text-[#eaf1ff] px-3 py-1.5 rounded-lg shadow-xl text-[12px] z-10 pointer-events-none transition-all duration-150 whitespace-nowrap"
+              className="absolute top-2 -translate-x-1/2 bg-slate-900 text-white px-3 py-1.5 rounded-lg shadow-md text-[11.5px] z-10 pointer-events-none transition-all duration-150 whitespace-nowrap"
             >
-              <div className="font-bold text-[#64ff92]">
+              <div className="text-[11px] font-medium text-slate-300">
                 {activePoint.dateLabel}
               </div>
-              <div>
+              <div className="tabular-nums font-semibold">
                 {activePoint.delivered} Delivered · ৳
                 {activePoint.codTotal.toLocaleString('en-US')} COD
               </div>
-              <div className="text-[10px] text-[#bec6e0]">
+              <div className="text-[10.5px] text-slate-400">
                 Steadfast: {activePoint.onTimeRate} on-time
               </div>
             </div>
 
             <svg
-              className="w-full h-56 text-[#006d32] overflow-visible"
+              className="w-full h-56 overflow-visible"
               fill="none"
               viewBox="0 0 760 220"
               xmlns="http://www.w3.org/2000/svg"
             >
               <defs>
                 <linearGradient id="ppChartGradient" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0%" stopColor="#00D166" stopOpacity="0.32" />
-                  <stop offset="100%" stopColor="#00D166" stopOpacity="0.0" />
+                  <stop offset="0%" stopColor="#10b981" stopOpacity="0.16" />
+                  <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
                 </linearGradient>
               </defs>
 
               {/* Horizontal Grid Lines */}
-              <line stroke="#eff4ff" strokeWidth="1" x1="0" x2="760" y1="40" y2="40" />
-              <line stroke="#eff4ff" strokeWidth="1" x1="0" x2="760" y1="90" y2="90" />
-              <line stroke="#eff4ff" strokeWidth="1" x1="0" x2="760" y1="140" y2="140" />
-              <line stroke="#eff4ff" strokeWidth="1" x1="0" x2="760" y1="190" y2="190" />
+              <line stroke="#f1f5f9" strokeWidth="1" x1="0" x2="760" y1="40" y2="40" />
+              <line stroke="#f1f5f9" strokeWidth="1" x1="0" x2="760" y1="90" y2="90" />
+              <line stroke="#f1f5f9" strokeWidth="1" x1="0" x2="760" y1="140" y2="140" />
+              <line stroke="#f1f5f9" strokeWidth="1" x1="0" x2="760" y1="190" y2="190" />
 
               {/* Area Fill */}
               <path d={areaPath} fill="url(#ppChartGradient)" />
@@ -256,24 +272,24 @@ export default function AnalyticsSection({
               {/* Reference Dashed Line (Gross Bookings) */}
               <path
                 d={refLinePath}
-                stroke="#adc7ff"
+                stroke="#cbd5e1"
                 strokeDasharray="4 4"
-                strokeWidth="2"
+                strokeWidth="1.75"
               />
 
               {/* Primary Smooth Line (Deliveries) */}
               <path
                 d={mainLinePath}
-                stroke="#00D166"
+                stroke="#10b981"
                 strokeLinecap="round"
-                strokeWidth="3"
+                strokeWidth="2.25"
               />
 
               {/* Active Vertical Guide & Dot */}
               <line
-                stroke="#00D166"
+                stroke="#cbd5e1"
                 strokeDasharray="2 2"
-                strokeWidth="1.5"
+                strokeWidth="1.25"
                 x1={activePoint.x}
                 x2={activePoint.x}
                 y1="20"
@@ -282,8 +298,8 @@ export default function AnalyticsSection({
               <circle
                 cx={activePoint.x}
                 cy={activePoint.y}
-                fill="#00D166"
-                r="5.5"
+                fill="#10b981"
+                r="5"
                 stroke="#ffffff"
                 strokeWidth="2"
               />
@@ -303,13 +319,13 @@ export default function AnalyticsSection({
             </svg>
 
             {/* X Axis Labels */}
-            <div className="flex justify-between text-[12px] text-[#565e74] px-1 pt-2 font-medium">
+            <div className="flex justify-between text-[11.5px] text-slate-400 px-1 pt-2 font-medium">
               {currentSeries.xAxis.map((label, idx) => (
                 <span
                   key={label}
                   className={
                     idx === currentSeries.xAxis.length - 1
-                      ? 'font-bold text-[#0b1c30]'
+                      ? 'font-semibold text-slate-700'
                       : ''
                   }
                 >
@@ -319,34 +335,34 @@ export default function AnalyticsSection({
             </div>
           </div>
 
-          {/* Insight Footer */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#565e74] bg-[#eff4ff] px-4 py-2 rounded-lg">
+          {/* Clean Legend Footer */}
+          <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[12px] text-slate-500">
             <div className="flex items-center gap-4">
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#00d166]" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 {t.deliveredLegend}
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#adc7ff]" />
+                <span className="w-2 h-2 rounded-full bg-slate-300" />
                 {t.grossLegend}
               </span>
             </div>
-            <span className="text-[#0b1c30] font-semibold">
+            <span className="text-slate-600 font-medium">
               {currentSeries.turnaround}
             </span>
           </div>
         </div>
 
         {/* Right Column (1/3 width): Status Breakdown */}
-        <div className="bg-white p-6 rounded-xl shadow-xs border border-slate-100 flex flex-col justify-between">
+        <div className="bg-white p-5 sm:p-6 rounded-xl border border-slate-200/80 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
-              <h2 className="text-[18px] leading-[26px] font-semibold text-[#0b1c30]">
+              <h2 className="text-[15.5px] font-semibold text-slate-900">
                 {t.statusTitle}
               </h2>
-              <AppIcon name="pie_chart" className="text-[#565e74] text-[20px]" />
+              <AppIcon name="pie_chart" className="text-slate-400 text-[18px]" />
             </div>
-            <p className="text-[12px] text-[#565e74] mt-0.5">
+            <p className="text-[12px] text-slate-500 mt-0.5">
               {t.statusSubtitle}
             </p>
           </div>
@@ -360,90 +376,59 @@ export default function AnalyticsSection({
                 fill="transparent"
                 r="68"
                 stroke="#f1f5f9"
-                strokeWidth="20"
+                strokeWidth="18"
               />
-              {/* Delivered 68% */}
-              <circle
-                cx="90"
-                cy="90"
-                fill="transparent"
-                r="68"
-                stroke="#213145"
-                strokeDasharray="290.5 427.2"
-                strokeDashoffset="0"
-                strokeWidth="20"
-              />
-              {/* In Transit 22% */}
-              <circle
-                cx="90"
-                cy="90"
-                fill="transparent"
-                r="68"
-                stroke="#00D166"
-                strokeDasharray="94 427.2"
-                strokeDashoffset="-290.5"
-                strokeWidth="20"
-              />
-              {/* Ready to Book 7% */}
-              <circle
-                cx="90"
-                cy="90"
-                fill="transparent"
-                r="68"
-                stroke="#0070ea"
-                strokeDasharray="29.9 427.2"
-                strokeDashoffset="-384.5"
-                strokeWidth="20"
-              />
-              {/* Returned / Exception 3% */}
-              <circle
-                cx="90"
-                cy="90"
-                fill="transparent"
-                r="68"
-                stroke="#ba1a1a"
-                strokeDasharray="12.8 427.2"
-                strokeDashoffset="-414.4"
-                strokeWidth="20"
-              />
+              {donutSegments.map((seg) => (
+                <circle
+                  key={seg.label}
+                  cx="90"
+                  cy="90"
+                  fill="transparent"
+                  r="68"
+                  stroke={seg.color}
+                  strokeDasharray={`${seg.length.toFixed(1)} ${DONUT_CIRCUMFERENCE.toFixed(1)}`}
+                  strokeDashoffset={seg.offset.toFixed(1)}
+                  strokeWidth="18"
+                />
+              ))}
             </svg>
 
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span className="text-[24px] leading-[32px] font-bold text-[#0b1c30]">
+              <span className="tabular-nums text-[24px] leading-tight font-semibold text-slate-900">
                 {totalOrdersCount}
               </span>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#565e74]">
+              <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
                 {t.active}
               </span>
             </div>
           </div>
 
           {/* Breakdown Legend */}
-          <div className="flex flex-col gap-2 pt-2">
+          <div className="flex flex-col gap-2.5 pt-2">
             {breakdownItems.map((item) => (
               <div
                 key={item.label}
-                className="flex items-center justify-between text-[14px]"
+                className="flex items-center justify-between text-[13px]"
               >
                 <div className="flex items-center gap-2">
                   <span
-                    className="w-3 h-3 rounded"
+                    className="w-2.5 h-2.5 rounded-xs shrink-0"
                     style={{ backgroundColor: item.color }}
                   />
-                  <span className="text-[#0b1c30]">
+                  <span className="text-slate-600">
                     {lang === 'BN' ? item.labelBn : item.label}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 tabular-nums">
                   <span
-                    className={`font-semibold text-[13px] ${
-                      item.isError ? 'text-[#ba1a1a]' : 'text-[#0b1c30]'
+                    className={`font-medium text-[13px] ${
+                      item.isError && item.count > 0 ? 'text-rose-600' : 'text-slate-900'
                     }`}
                   >
                     {item.count}
                   </span>
-                  <span className="text-[12px] text-[#565e74]">
-                    ({item.percent}%)
+                  <span className="text-[12px] text-slate-400 w-9 text-right">
+                    {item.percent}%
                   </span>
                 </div>
               </div>
