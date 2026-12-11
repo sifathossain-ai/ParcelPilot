@@ -19,16 +19,30 @@ import { Order } from './orders/entities/order.entity';
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        type: 'postgres',
-        host: config.get<string>('DB_HOST', 'localhost'),
-        port: Number(config.get('DB_PORT', 5432)),
-        username: config.get<string>('DB_USERNAME', 'postgres'),
-        password: config.get<string>('DB_PASSWORD', 'postgres'),
-        database: config.get<string>('DB_DATABASE') || config.get<string>('DB_NAME', 'parcelpilot'),
-        entities: [User, Order],
-        synchronize: true, // Auto schema sync for development
-      }),
+      useFactory: (config: ConfigService) => {
+        const databaseUrl = config.get<string>('DATABASE_URL')?.trim();
+        const useSsl =
+          config.get<string>('DB_SSL') === 'true' ||
+          Boolean(databaseUrl && databaseUrl.includes('sslmode=require'));
+
+        return {
+          type: 'postgres',
+          ...(databaseUrl
+            ? { url: databaseUrl }
+            : {
+                host: config.get<string>('DB_HOST', 'localhost'),
+                port: Number(config.get('DB_PORT', 5432)),
+                username: config.get<string>('DB_USERNAME', 'postgres'),
+                password: config.get<string>('DB_PASSWORD', 'postgres'),
+                database:
+                  config.get<string>('DB_DATABASE') ||
+                  config.get<string>('DB_NAME', 'parcelpilot'),
+              }),
+          ssl: useSsl ? { rejectUnauthorized: false } : false,
+          entities: [User, Order],
+          synchronize: true, // Auto schema sync for development
+        };
+      },
     }),
     AuthModule,
     OrdersModule,
