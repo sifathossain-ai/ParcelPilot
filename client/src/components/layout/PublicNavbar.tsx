@@ -30,11 +30,11 @@ export default function PublicNavbar({
   }, []);
 
   const t = LANDING_COPY[lang];
-  const hashPrefix = variant === 'landing' ? '' : '/';
+  const isLanding = variant === 'landing';
   const backHomeLabel = lang === 'EN' ? 'Back to Home' : 'হোমে ফিরুন';
 
-  const secondaryHref = variant === 'landing' ? '/login' : '/';
-  const secondaryLabel = variant === 'landing' ? t.navLogin : backHomeLabel;
+  const secondaryHref = isLanding ? '/login' : '/';
+  const secondaryLabel = isLanding ? t.navLogin : backHomeLabel;
 
   const primaryHref = variant === 'register' ? '/login' : '/register';
   const primaryLabel = variant === 'register' ? t.navLogin : t.navGetStarted;
@@ -61,46 +61,48 @@ export default function PublicNavbar({
           </div>
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center justify-center gap-1 xl:gap-1.5">
-          <Link
-            href={`${hashPrefix}#features`}
-            className="nav-glass-item group h-10 px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-slate-600 leading-none whitespace-nowrap focus:outline-none"
-          >
-            <span>{t.navFeatures}</span>
-          </Link>
-          <Link
-            href={`${hashPrefix}#how-it-works`}
-            className="nav-glass-item group h-10 px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-slate-600 leading-none whitespace-nowrap focus:outline-none"
-          >
-            <span>{t.navHowItWorks}</span>
-          </Link>
-          <Link
-            href={`${hashPrefix}#pricing`}
-            className="nav-glass-item group h-10 px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-slate-600 leading-none whitespace-nowrap focus:outline-none"
-          >
-            <span>{t.navPricing}</span>
-            <span className="nav-free-badge inline-flex items-center h-5 px-2 rounded-full text-[10.5px] font-bold leading-none">
-              {t.navFreeTier}
-            </span>
-          </Link>
-          <Link
-            href={`${hashPrefix}#integration`}
-            className="nav-glass-item group h-10 px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-slate-600 leading-none whitespace-nowrap focus:outline-none"
-          >
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-green opacity-60"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-green"></span>
-            </span>
-            <span>{t.navSteadfast}</span>
-          </Link>
-          <Link
-            href={`${hashPrefix}#contact`}
-            className="nav-glass-item group h-10 px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-slate-600 leading-none whitespace-nowrap focus:outline-none"
-          >
-            <span>{t.navContact}</span>
-          </Link>
-        </nav>
+        {/* Desktop Navigation Links (Landing page only) */}
+        {isLanding && (
+          <nav className="hidden lg:flex items-center justify-center gap-1 xl:gap-1.5">
+            <Link
+              href="#features"
+              className="nav-glass-item group h-10 px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-slate-600 leading-none whitespace-nowrap focus:outline-none"
+            >
+              <span>{t.navFeatures}</span>
+            </Link>
+            <Link
+              href="#how-it-works"
+              className="nav-glass-item group h-10 px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-slate-600 leading-none whitespace-nowrap focus:outline-none"
+            >
+              <span>{t.navHowItWorks}</span>
+            </Link>
+            <Link
+              href="#pricing"
+              className="nav-glass-item group h-10 px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-slate-600 leading-none whitespace-nowrap focus:outline-none"
+            >
+              <span>{t.navPricing}</span>
+              <span className="nav-free-badge inline-flex items-center h-5 px-2 rounded-full text-[10.5px] font-bold leading-none">
+                {t.navFreeTier}
+              </span>
+            </Link>
+            <Link
+              href="#integration"
+              className="nav-glass-item group h-10 px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-slate-600 leading-none whitespace-nowrap focus:outline-none"
+            >
+              <span className="relative flex h-2 w-2 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-green opacity-60"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-green"></span>
+              </span>
+              <span>{t.navSteadfast}</span>
+            </Link>
+            <Link
+              href="#contact"
+              className="nav-glass-item group h-10 px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-slate-600 leading-none whitespace-nowrap focus:outline-none"
+            >
+              <span>{t.navContact}</span>
+            </Link>
+          </nav>
+        )}
 
         {/* Right Controls */}
         <div className="flex items-center gap-2.5 shrink-0">
@@ -172,50 +174,52 @@ export default function PublicNavbar({
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white/[0.99] backdrop-blur-2xl border-b border-slate-200/95 px-4 pt-3 pb-5 space-y-3 shadow-xl animate-in fade-in duration-200">
-          <nav className="flex flex-col space-y-1.5">
-            <Link
-              href={`${hashPrefix}#features`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="nav-glass-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700"
-            >
-              <span>{t.navFeatures}</span>
-            </Link>
-            <Link
-              href={`${hashPrefix}#how-it-works`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="nav-glass-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700"
-            >
-              <span>{t.navHowItWorks}</span>
-            </Link>
-            <Link
-              href={`${hashPrefix}#pricing`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="nav-glass-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700"
-            >
-              <span>{t.navPricing}</span>
-              <span className="nav-free-badge inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-none">
-                {t.navFreeTier}
-              </span>
-            </Link>
-            <Link
-              href={`${hashPrefix}#integration`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="nav-glass-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700"
-            >
-              <span className="inline-flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
-                <span>{t.navSteadfast}</span>
-              </span>
-            </Link>
-            <Link
-              href={`${hashPrefix}#contact`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="nav-glass-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700"
-            >
-              <span>{t.navContact}</span>
-            </Link>
-          </nav>
-          <div className="pt-3 flex items-center justify-between border-t border-slate-200/70">
+          {isLanding && (
+            <nav className="flex flex-col space-y-1.5">
+              <Link
+                href="#features"
+                onClick={() => setMobileMenuOpen(false)}
+                className="nav-glass-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700"
+              >
+                <span>{t.navFeatures}</span>
+              </Link>
+              <Link
+                href="#how-it-works"
+                onClick={() => setMobileMenuOpen(false)}
+                className="nav-glass-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700"
+              >
+                <span>{t.navHowItWorks}</span>
+              </Link>
+              <Link
+                href="#pricing"
+                onClick={() => setMobileMenuOpen(false)}
+                className="nav-glass-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700"
+              >
+                <span>{t.navPricing}</span>
+                <span className="nav-free-badge inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-none">
+                  {t.navFreeTier}
+                </span>
+              </Link>
+              <Link
+                href="#integration"
+                onClick={() => setMobileMenuOpen(false)}
+                className="nav-glass-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
+                  <span>{t.navSteadfast}</span>
+                </span>
+              </Link>
+              <Link
+                href="#contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="nav-glass-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700"
+              >
+                <span>{t.navContact}</span>
+              </Link>
+            </nav>
+          )}
+          <div className={`flex items-center justify-between ${isLanding ? 'pt-3 border-t border-slate-200/70' : ''}`}>
             <div
               role="group"
               aria-label="Language switcher"
