@@ -101,42 +101,42 @@ export function BookConsignmentModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b1c30]/50 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-[#bbcbb9]/40 p-6"
+        className="w-full max-w-lg rounded-2xl bg-white shadow-xl border border-slate-200/80 p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between pb-3 border-b border-[#eff4ff]">
-          <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-lg bg-[#00d166]/20 text-[#006d32] flex items-center justify-center">
-              <AppIcon name="add_task" className="text-[20px]" />
+        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+              <AppIcon name="add_task" className="text-[18px]" />
             </div>
             <div>
-              <h2 className="text-[18px] font-bold text-[#0b1c30]">
-                Book New Consignment
+              <h2 className="text-[16px] font-semibold text-slate-900">
+                Book Consignment
               </h2>
-              <p className="text-[12px] text-[#565e74]">
-                Dispatch immediately via Steadfast / Courier API
+              <p className="text-[12px] text-slate-500">
+                Dispatch parcel via courier API
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#565e74] hover:bg-[#eff4ff] cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
           >
-            <AppIcon name="close" className="text-[20px]" />
+            <AppIcon name="close" className="text-[18px]" />
           </button>
         </div>
 
         {drafts.length > 0 && (
-          <div className="mt-3 p-2.5 rounded-xl bg-[#eff4ff] border border-[#dce9ff]">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#565e74] mb-1.5">
-              Quick-fill from saved New Order drafts:
+          <div className="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500 mb-1.5">
+              Quick-fill from saved drafts:
             </p>
             <div className="flex flex-wrap gap-1.5">
               {drafts.map((d) => (
@@ -144,7 +144,7 @@ export function BookConsignmentModal({
                   key={d.id}
                   type="button"
                   onClick={() => handleApplyDraft(d)}
-                  className="px-2.5 py-1 rounded-lg bg-white border border-[#bbcbb9]/40 text-[12px] font-medium text-[#0b1c30] hover:border-[#0059bb] cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[12px] font-medium text-slate-700 hover:border-emerald-500 cursor-pointer"
                 >
                   {d.recipientName || d.id}
                 </button>
@@ -154,7 +154,7 @@ export function BookConsignmentModal({
         )}
 
         {error && (
-          <div className="mt-3 px-3 py-2 rounded-lg bg-[#ffdad6] text-[#93000a] text-[12px] font-medium">
+          <div className="mt-3 px-3 py-2 rounded-lg bg-rose-50 text-rose-700 text-[12px] font-medium border border-rose-200/60">
             {error}
           </div>
         )}
@@ -162,7 +162,7 @@ export function BookConsignmentModal({
         <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3.5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="flex flex-col gap-1">
-              <label className="text-[12px] font-semibold text-[#0b1c30]">
+              <label className="text-[12px] font-medium text-slate-700">
                 Recipient Name
               </label>
               <input
@@ -170,12 +170,12 @@ export function BookConsignmentModal({
                 value={recipientName}
                 onChange={(e) => setRecipientName(e.target.value)}
                 placeholder="e.g. Tariqul Islam"
-                className="h-10 px-3 rounded-lg bg-[#eff4ff] border border-[#bbcbb9]/40 text-[13px] text-[#0b1c30] focus:outline-none focus:bg-white focus:border-[#0059bb]"
+                className="h-9 px-3 rounded-lg bg-slate-50 border border-slate-200 text-[13px] text-slate-900 focus:outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15"
               />
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-[12px] font-semibold text-[#0b1c30]">
+              <label className="text-[12px] font-medium text-slate-700">
                 Phone Number
               </label>
               <input
@@ -184,13 +184,13 @@ export function BookConsignmentModal({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value.replace(/[^\d]/g, ''))}
                 placeholder="01712345678"
-                className="h-10 px-3 rounded-lg bg-[#eff4ff] border border-[#bbcbb9]/40 text-[13px] text-[#0b1c30] tabular-nums focus:outline-none focus:bg-white focus:border-[#0059bb]"
+                className="h-9 px-3 rounded-lg bg-slate-50 border border-slate-200 text-[13px] text-slate-900 tabular-nums focus:outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15"
               />
             </div>
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className="text-[12px] font-semibold text-[#0b1c30]">
+            <label className="text-[12px] font-medium text-slate-700">
               Delivery Area &amp; District
             </label>
             <input
@@ -198,13 +198,13 @@ export function BookConsignmentModal({
               value={destination}
               onChange={(e) => setDestination(e.target.value)}
               placeholder="e.g. Banani Road 11, Dhaka"
-              className="h-10 px-3 rounded-lg bg-[#eff4ff] border border-[#bbcbb9]/40 text-[13px] text-[#0b1c30] focus:outline-none focus:bg-white focus:border-[#0059bb]"
+              className="h-9 px-3 rounded-lg bg-slate-50 border border-slate-200 text-[13px] text-slate-900 focus:outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="flex flex-col gap-1">
-              <label className="text-[12px] font-semibold text-[#0b1c30]">
+              <label className="text-[12px] font-medium text-slate-700">
                 Courier Partner
               </label>
               <select
@@ -212,7 +212,7 @@ export function BookConsignmentModal({
                 onChange={(e) =>
                   setPartner(e.target.value as ConsignmentRecord['partner'])
                 }
-                className="h-10 px-3 rounded-lg bg-[#eff4ff] border border-[#bbcbb9]/40 text-[13px] text-[#0b1c30] focus:outline-none focus:bg-white focus:border-[#0059bb]"
+                className="h-9 px-3 rounded-lg bg-slate-50 border border-slate-200 text-[13px] text-slate-900 focus:outline-none focus:bg-white focus:border-emerald-600"
               >
                 <option value="Steadfast">Steadfast Courier</option>
                 <option value="Pathao">Pathao Logistics</option>
@@ -222,7 +222,7 @@ export function BookConsignmentModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-[12px] font-semibold text-[#0b1c30]">
+              <label className="text-[12px] font-medium text-slate-700">
                 COD Amount (৳)
               </label>
               <input
@@ -231,25 +231,25 @@ export function BookConsignmentModal({
                 value={cod}
                 onChange={(e) => setCod(e.target.value.replace(/[^\d]/g, ''))}
                 placeholder="1850"
-                className="h-10 px-3 rounded-lg bg-[#eff4ff] border border-[#bbcbb9]/40 text-[13px] font-bold text-[#0b1c30] tabular-nums focus:outline-none focus:bg-white focus:border-[#0059bb]"
+                className="h-9 px-3 rounded-lg bg-slate-50 border border-slate-200 text-[13px] font-semibold text-slate-900 tabular-nums focus:outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15"
               />
             </div>
           </div>
 
-          <div className="mt-2 pt-3 border-t border-[#eff4ff] flex items-center justify-end gap-2">
+          <div className="mt-2 pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg text-[13px] font-semibold text-[#565e74] hover:bg-[#eff4ff] cursor-pointer"
+              className="h-9 px-4 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-lg bg-[#00d166] hover:brightness-95 text-[#005324] text-[13px] font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer"
+              className="h-9 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <AppIcon name="send" className="text-[18px]" />
-              <span>Dispatch Consignment</span>
+              <AppIcon name="send" className="text-[16px]" />
+              <span>Dispatch Parcel</span>
             </button>
           </div>
         </form>
@@ -277,33 +277,33 @@ export function LabelManifestModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b1c30]/50 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl border border-[#bbcbb9]/40 p-6 max-h-[85vh] flex flex-col"
+        className="w-full max-w-2xl rounded-2xl bg-white shadow-xl border border-slate-200/80 p-6 max-h-[85vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between pb-3 border-b border-[#eff4ff]">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div>
-            <h2 className="text-[18px] font-bold text-[#0b1c30]">
+            <h2 className="text-[16px] font-semibold text-slate-900">
               {mode === 'manifest'
-                ? 'Bulk Pickup Manifest (#MF-2046)'
+                ? 'Pickup Manifest (#MF-2046)'
                 : `4x6 Thermal Stickers (${items.length})`}
             </h2>
-            <p className="text-[12px] text-[#565e74]">
-              {items.length} consignment{items.length > 1 ? 's' : ''} • Total COD{' '}
+            <p className="text-[12px] text-slate-500">
+              {items.length} parcel{items.length > 1 ? 's' : ''} • Total COD{' '}
               {formatBdt(totalCod)}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#565e74] hover:bg-[#eff4ff] cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
           >
-            <AppIcon name="close" className="text-[20px]" />
+            <AppIcon name="close" className="text-[18px]" />
           </button>
         </div>
 
@@ -313,30 +313,30 @@ export function LabelManifestModal({
               {items.map((item) => (
                 <div
                   key={item.trackingCode}
-                  className="p-4 rounded-xl border-2 border-dashed border-[#0b1c30]/30 bg-[#f8f9ff] flex flex-col gap-2"
+                  className="p-4 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 flex flex-col gap-2"
                 >
-                  <div className="flex items-center justify-between border-b border-[#bbcbb9]/40 pb-2">
-                    <span className="text-[12px] font-bold text-[#0b1c30]">
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                    <span className="text-[12px] font-semibold text-slate-900">
                       ParcelPilot × {item.partner}
                     </span>
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#0b1c30] text-white">
+                    <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-900 text-white">
                       {item.orderId}
                     </span>
                   </div>
-                  <div className="text-[16px] font-extrabold tracking-wider text-[#0059bb]">
+                  <div className="text-[15px] font-bold tracking-wider text-slate-900">
                     {item.trackingCode}
                   </div>
-                  <div className="h-6 w-full rounded bg-[repeating-linear-gradient(90deg,#0b1c30_0_2px,transparent_2px_5px)] opacity-80" />
-                  <div className="text-[12px] text-[#0b1c30] leading-snug">
-                    <p className="font-bold">{item.recipientName}</p>
-                    <p className="text-[#565e74]">{item.phone}</p>
-                    <p className="text-[#565e74]">{item.fullDestination}</p>
+                  <div className="h-6 w-full rounded bg-[repeating-linear-gradient(90deg,#0f172a_0_2px,transparent_2px_5px)] opacity-80" />
+                  <div className="text-[12px] text-slate-900 leading-snug">
+                    <p className="font-semibold">{item.recipientName}</p>
+                    <p className="text-slate-500">{item.phone}</p>
+                    <p className="text-slate-500">{item.fullDestination}</p>
                   </div>
-                  <div className="mt-1 pt-2 border-t border-[#bbcbb9]/40 flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-[#565e74]">
+                  <div className="mt-1 pt-2 border-t border-slate-200 flex items-center justify-between">
+                    <span className="text-[11px] font-medium text-slate-500">
                       CASH ON DELIVERY
                     </span>
-                    <span className="text-[15px] font-extrabold text-[#006d32] tabular-nums">
+                    <span className="text-[14px] font-bold text-emerald-700 tabular-nums">
                       {formatBdt(item.codAmount)}
                     </span>
                   </div>
@@ -344,27 +344,27 @@ export function LabelManifestModal({
               ))}
             </div>
           ) : (
-            <div className="border border-[#e5eeff] rounded-xl overflow-hidden">
+            <div className="border border-slate-200 rounded-xl overflow-hidden">
               <table className="w-full text-left text-[12px]">
-                <thead className="bg-[#eff4ff] text-[#565e74] uppercase">
+                <thead className="bg-slate-50 text-slate-500 uppercase border-b border-slate-200">
                   <tr>
-                    <th className="py-2 px-3">Tracking</th>
-                    <th className="py-2 px-3">Recipient</th>
-                    <th className="py-2 px-3">Destination</th>
-                    <th className="py-2 px-3 text-right">COD</th>
+                    <th className="py-2 px-3 font-medium">Tracking</th>
+                    <th className="py-2 px-3 font-medium">Recipient</th>
+                    <th className="py-2 px-3 font-medium">Destination</th>
+                    <th className="py-2 px-3 font-medium text-right">COD</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#eff4ff]">
+                <tbody className="divide-y divide-slate-100">
                   {items.map((item) => (
                     <tr key={item.trackingCode}>
-                      <td className="py-2 px-3 font-bold text-[#0059bb]">
+                      <td className="py-2 px-3 font-semibold text-slate-900">
                         {item.trackingCode}
                       </td>
-                      <td className="py-2 px-3 font-medium text-[#0b1c30]">
+                      <td className="py-2 px-3 font-medium text-slate-900">
                         {item.recipientName}
                       </td>
-                      <td className="py-2 px-3 text-[#565e74]">{item.destination}</td>
-                      <td className="py-2 px-3 text-right font-bold tabular-nums">
+                      <td className="py-2 px-3 text-slate-500">{item.destination}</td>
+                      <td className="py-2 px-3 text-right font-semibold tabular-nums">
                         {formatBdt(item.codAmount)}
                       </td>
                     </tr>
@@ -375,11 +375,11 @@ export function LabelManifestModal({
           )}
         </div>
 
-        <div className="pt-3 border-t border-[#eff4ff] flex items-center justify-end gap-2">
+        <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-lg text-[13px] font-semibold text-[#565e74] hover:bg-[#eff4ff] cursor-pointer"
+            className="h-9 px-4 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 cursor-pointer"
           >
             Close
           </button>
@@ -389,9 +389,9 @@ export function LabelManifestModal({
               window.print();
               onPrintDone();
             }}
-            className="px-5 py-2 rounded-lg bg-[#0059bb] hover:brightness-105 text-white text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="h-9 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <AppIcon name="print" className="text-[18px]" />
+            <AppIcon name="print" className="text-[16px]" />
             <span>{mode === 'manifest' ? 'Print Manifest' : 'Print Stickers'}</span>
           </button>
         </div>

@@ -546,7 +546,7 @@ export default function CourierBookingsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f9ff] text-[#0b1c30] antialiased">
+    <div className="min-h-screen bg-slate-50/70 text-slate-900 antialiased">
       <DashboardSidebar
         activeNav="courier-bookings"
         onSelectNav={handleNav}
@@ -572,7 +572,7 @@ export default function CourierBookingsPage() {
           onLogout={handleLogout}
         />
 
-        <main className={`w-full pt-16 ${lang === 'BN' ? 'font-bangla' : ''}`}>
+        <main className={`w-full pt-14 ${lang === 'BN' ? 'font-bangla' : ''}`}>
           <div className="px-4 sm:px-6 lg:px-8 py-6 flex flex-col w-full">
             <CourierHeaderStats
               t={t}
@@ -699,13 +699,13 @@ export default function CourierBookingsPage() {
       {toast && (
         <div
           role="status"
-          className={`fixed bottom-6 right-6 z-[60] flex items-center gap-2 px-4 py-3 rounded-xl shadow-xl text-[13px] font-semibold ${
+          className={`fixed bottom-6 right-6 z-[60] flex items-center gap-2 px-4 py-2.5 rounded-xl shadow-lg text-[13px] font-medium ${
             toast.type === 'success'
-              ? 'bg-[#0b1c30] text-white'
-              : 'bg-[#ba1a1a] text-white'
+              ? 'bg-slate-900 text-white'
+              : 'bg-rose-600 text-white'
           }`}
         >
-          <AppIcon name={toast.type === 'success' ? 'check_circle' : 'error'} className="text-[18px]" />
+          <AppIcon name={toast.type === 'success' ? 'check_circle' : 'error'} className="text-[16px]" />
           <span>{toast.text}</span>
         </div>
       )}
