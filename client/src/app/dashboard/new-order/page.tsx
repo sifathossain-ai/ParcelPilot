@@ -147,26 +147,25 @@ export default function NewOrderPage() {
     }
 
     setSaveState('saving');
-    later(() => {
-      // Keep drafts locally until the orders API is live
-      try {
-        const existing = JSON.parse(localStorage.getItem(DRAFT_ORDERS_KEY) || '[]');
-        const order = {
-          id: `PP-${Date.now().toString().slice(-6)}`,
-          ...fields,
-          codAmount: Number(fields.cod.replace(/,/g, '')),
-          rawMessage: parsedSource || message,
-          status: 'READY_TO_BOOK',
-          createdAt: new Date().toISOString(),
-        };
-        localStorage.setItem(DRAFT_ORDERS_KEY, JSON.stringify([order, ...existing]));
-      } catch {
-        // ignore storage errors in demo mode
-      }
-      setSaveState('saved');
-      showToast('success', t.savedToast);
-      later(() => setSaveState('idle'), 2200);
-    }, 800);
+    // Save locally until the orders API is live, then redirect directly to Orders
+    try {
+      const existing = JSON.parse(localStorage.getItem(DRAFT_ORDERS_KEY) || '[]');
+      const order = {
+        id: `PP-${Date.now().toString().slice(-6)}`,
+        ...fields,
+        codAmount: Number(fields.cod.replace(/,/g, '')),
+        confidence: parsed?.confidence ?? 95,
+        rawMessage: parsedSource || message,
+        status: 'READY_TO_BOOK',
+        createdAt: new Date().toISOString(),
+      };
+      localStorage.setItem(DRAFT_ORDERS_KEY, JSON.stringify([order, ...existing]));
+    } catch {
+      // ignore storage errors in demo mode
+    }
+    setSaveState('saved');
+    showToast('success', t.savedToast);
+    router.push('/dashboard/orders');
   };
 
   const handleNav = (nav: DashboardNavKey) => {
