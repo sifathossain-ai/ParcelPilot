@@ -37,18 +37,17 @@ export default function OrdersHeaderStats({
   return (
     <>
       {/* Top Action & Statistics Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
         <div className="flex flex-col gap-1">
-          <div className="flex items-center flex-wrap gap-2.5">
-            <h1 className="text-[26px] sm:text-[32px] leading-tight font-bold text-[#0b1c30] tracking-tight">
+          <div className="flex items-baseline flex-wrap gap-2.5">
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
               {t.pageTitle}
             </h1>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#e5eeff] text-[#3c4a3d] text-[12px] font-semibold tracking-wide shadow-2xs tabular-nums">
-              <span className="w-2 h-2 rounded-full bg-[#00d166]" />
+            <span className="text-sm font-normal text-slate-500 tabular-nums">
               {totalOrders} {t.totalOrdersSuffix}
             </span>
           </div>
-          <p className="text-[14px] text-[#565e74]">{t.subtitle}</p>
+          <p className="text-[13.5px] text-slate-500">{t.subtitle}</p>
         </div>
 
         {/* Quick Operations Toolbar */}
@@ -56,87 +55,84 @@ export default function OrdersHeaderStats({
           <button
             type="button"
             onClick={onExportCsv}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-white text-[#0b1c30] font-medium text-[13px] shadow-2xs border border-[#bbcbb9]/35 hover:bg-[#eff4ff] transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-[13px] transition-colors cursor-pointer"
           >
-            <AppIcon name="download" className="text-[18px] text-[#565e74]" />
+            <AppIcon name="download" className="text-[16px] text-slate-500" />
             <span>{t.exportCsv}</span>
           </button>
 
           <button
             type="button"
             onClick={onBatchPrint}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-white text-[#0b1c30] font-medium text-[13px] shadow-2xs border border-[#bbcbb9]/35 hover:bg-[#eff4ff] transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-[13px] transition-colors cursor-pointer"
           >
-            <AppIcon name="print" className="text-[18px] text-[#565e74]" />
+            <AppIcon name="print" className="text-[16px] text-slate-500" />
             <span>{t.batchPrint}</span>
           </button>
 
           <Link
             href="/dashboard/new-order"
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-[#00d166] text-[#005324] font-semibold text-[13px] shadow-2xs hover:brightness-95 transition-all"
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 font-medium text-[13px] transition-colors"
           >
-            <AppIcon name="add" className="text-[20px]" />
+            <AppIcon name="add" className="text-[18px]" />
             <span>{t.newOrder}</span>
           </Link>
         </div>
       </div>
 
       {/* Operational Metric Strips */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
         {/* Card 1: Unfulfilled */}
-        <div className="p-4 rounded-xl bg-white shadow-2xs flex items-center justify-between border border-[#bbcbb9]/30">
-          <div className="flex flex-col">
-            <span className="text-[11px] text-[#565e74] uppercase tracking-wider font-semibold">
+        <div className="p-4 rounded-xl bg-white border border-slate-200/80 flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-[12px] font-medium text-slate-500">
               {t.unfulfilled}
             </span>
-            <span className="text-[24px] leading-8 text-[#0b1c30] mt-0.5 font-bold tabular-nums">
+            <AppIcon name="local_shipping" className="text-[18px] text-slate-400" />
+          </div>
+          <div className="mt-3 flex items-baseline justify-between gap-2">
+            <span className="text-[24px] leading-none font-semibold text-slate-900 tabular-nums">
               {unfulfilledCount}
             </span>
-            <span className="text-[12px] text-[#0059bb] flex items-center gap-1 mt-0.5 font-medium">
-              <AppIcon name="bolt" className="text-[14px]" />
+            <span className="text-[11.5px] font-medium text-slate-500 tabular-nums">
               {readyToBookCount} {t.readyToBookNote}
             </span>
-          </div>
-          <div className="w-10 h-10 rounded-lg bg-[#d8e2ff]/55 flex items-center justify-center text-[#0059bb] shrink-0">
-            <AppIcon name="local_shipping" className="text-[22px]" />
           </div>
         </div>
 
         {/* Card 2: Today's COD */}
-        <div className="p-4 rounded-xl bg-white shadow-2xs flex items-center justify-between border border-[#bbcbb9]/30">
-          <div className="flex flex-col">
-            <span className="text-[11px] text-[#565e74] uppercase tracking-wider font-semibold">
+        <div className="p-4 rounded-xl bg-white border border-slate-200/80 flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-[12px] font-medium text-slate-500">
               {t.todaysCod}
             </span>
-            <span className="text-[24px] leading-8 text-[#0b1c30] mt-0.5 font-bold tabular-nums">
+            <AppIcon name="payments" className="text-[18px] text-slate-400" />
+          </div>
+          <div className="mt-3 flex items-baseline justify-between gap-2">
+            <span className="text-[24px] leading-none font-semibold text-slate-900 tabular-nums">
               ৳ {formatBdtAmount(todaysCod)}
             </span>
-            <span className="text-[12px] text-[#006d32] flex items-center gap-1 mt-0.5 font-medium">
-              <AppIcon name="trending_up" className="text-[14px]" />
+            <span className="text-[11.5px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md tabular-nums">
               +14.2%
             </span>
-          </div>
-          <div className="w-10 h-10 rounded-lg bg-[#64ff92]/40 flex items-center justify-center text-[#006d32] shrink-0">
-            <AppIcon name="payments" className="text-[22px]" />
           </div>
         </div>
 
         {/* Card 3: AI Parsing */}
-        <div className="p-4 rounded-xl bg-white shadow-2xs flex items-center justify-between border border-[#bbcbb9]/30">
-          <div className="flex flex-col">
-            <span className="text-[11px] text-[#565e74] uppercase tracking-wider font-semibold">
+        <div className="p-4 rounded-xl bg-white border border-slate-200/80 flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-[12px] font-medium text-slate-500">
               {t.aiParsing}
             </span>
-            <span className="text-[24px] leading-8 text-[#0b1c30] mt-0.5 font-bold tabular-nums">
+            <AppIcon name="auto_fix_high" className="text-[18px] text-slate-400" />
+          </div>
+          <div className="mt-3 flex items-baseline justify-between gap-2">
+            <span className="text-[24px] leading-none font-semibold text-slate-900 tabular-nums">
               {aiParsingAvg}%
             </span>
-            <span className="text-[12px] text-[#3c4a3d] flex items-center gap-1 mt-0.5">
-              <AppIcon name="verified" className="text-[14px]" />
+            <span className="text-[11.5px] font-medium text-slate-500 tabular-nums">
               {reviewCount} {t.reviewsSuffix}
             </span>
-          </div>
-          <div className="w-10 h-10 rounded-lg bg-[#dce9ff] flex items-center justify-center text-[#0b1c30] shrink-0">
-            <AppIcon name="auto_fix_high" className="text-[22px]" />
           </div>
         </div>
 
@@ -145,24 +141,25 @@ export default function OrdersHeaderStats({
           type="button"
           onClick={onSyncSteadfast}
           title="Click to sync Steadfast webhooks"
-          className="p-4 rounded-xl bg-white shadow-2xs flex items-center justify-between border border-[#bbcbb9]/30 text-left hover:border-[#006d32]/40 transition-colors cursor-pointer"
+          className="p-4 rounded-xl bg-white border border-slate-200/80 flex flex-col justify-between text-left hover:border-slate-300 transition-colors cursor-pointer"
         >
-          <div className="flex flex-col">
-            <span className="text-[11px] text-[#565e74] uppercase tracking-wider font-semibold">
+          <div className="flex items-center justify-between w-full">
+            <span className="text-[12px] font-medium text-slate-500">
               {t.steadfastSync}
             </span>
-            <span className="text-[24px] leading-8 text-[#0b1c30] mt-0.5 font-bold">
+            <AppIcon name="cloud_done" className="text-[18px] text-slate-400" />
+          </div>
+          <div className="mt-3 flex items-baseline justify-between gap-2 w-full">
+            <span className="text-[24px] leading-none font-semibold text-slate-900">
               {t.operational}
             </span>
-            <span className="text-[12px] text-[#006d32] flex items-center gap-1 mt-0.5 font-medium">
-              <AppIcon name="sync" className={`text-[14px] ${
-                  syncing ? 'animate-spin' : ''
-                }`} />
+            <span className="inline-flex items-center gap-1 text-[11.5px] font-medium text-emerald-700">
+              <AppIcon
+                name="sync"
+                className={`text-[13px] ${syncing ? 'animate-spin' : ''}`}
+              />
               {syncLabel}
             </span>
-          </div>
-          <div className="w-10 h-10 rounded-lg bg-[#e5eeff] flex items-center justify-center text-[#3c4a3d] shrink-0">
-            <AppIcon name="cloud_done" className="text-[22px]" />
           </div>
         </button>
       </div>
