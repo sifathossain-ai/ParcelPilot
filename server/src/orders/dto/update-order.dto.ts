@@ -23,6 +23,18 @@ export class UpdateOrderDto {
   district?: string;
 
   @IsOptional()
+  @IsString()
+  area?: string;
+
+  @IsOptional()
+  @IsString()
+  landmark?: string;
+
+  @IsOptional()
+  @IsString()
+  aiConfidence?: string;
+
+  @IsOptional()
   @IsNumber()
   codAmount?: number;
 
