@@ -284,7 +284,7 @@ export default function NewOrderPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f9ff] text-[#0b1c30] antialiased">
+    <div className="min-h-screen bg-slate-50/70 text-slate-900 antialiased">
       <DashboardSidebar
         activeNav="new-order"
         onSelectNav={handleNav}
@@ -313,23 +313,15 @@ export default function NewOrderPage() {
         <main className={`w-full pt-16 ${lang === 'BN' ? 'font-bangla' : ''}`}>
           <div className="px-4 sm:px-6 lg:px-8 py-6">
             {/* Page header */}
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-              <div className="flex flex-col gap-1">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#dce9ff] text-[#006d32] text-[12px] font-semibold uppercase tracking-wider">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#00d166] animate-pulse" />
-                    {t.badge}
-                  </span>
-                </div>
-                <h1 className="text-[26px] sm:text-[32px] leading-tight font-bold tracking-tight text-[#0b1c30]">
-                  {t.title}
-                </h1>
-                <p className="text-[14px] text-[#565e74] mt-0.5 max-w-3xl">{t.subtitle}</p>
-              </div>
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#eff4ff] border border-[#bbcbb9]/30 self-start lg:self-auto">
-                <AppIcon name="verified" className="text-[#006d32] text-[18px]" />
-                <span className="text-[13px] font-semibold">{t.courierReady}</span>
-              </div>
+            <div className="mb-6">
+              <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+                {lang === 'BN' ? 'নতুন অর্ডার' : 'New Order'}
+              </h1>
+              <p className="text-sm text-slate-500 mt-0.5">
+                {lang === 'BN'
+                  ? 'ডেলিভারি তথ্য অটো-ফিল করতে কাস্টমার মেসেজ পেস্ট করুন।'
+                  : 'Paste customer chat to auto-fill delivery details.'}
+              </p>
             </div>
 
             {/* Two panel workspace */}
@@ -373,11 +365,11 @@ export default function NewOrderPage() {
                     />
 
                     {/* Action dock */}
-                    <div className="bg-white rounded-xl p-4 shadow-md border border-[#bbcbb9]/20 flex items-center justify-between gap-2 flex-wrap">
+                    <div className="bg-white rounded-xl p-4 border border-slate-200/80 flex items-center justify-between gap-2 flex-wrap">
                       <button
                         type="button"
                         onClick={handleDiscard}
-                        className="px-4 py-2.5 rounded-lg text-[13px] font-semibold text-[#565e74] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/40 transition-colors cursor-pointer"
+                        className="px-4 py-2 rounded-lg text-[13px] font-medium text-slate-600 hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
                       >
                         {t.discard}
                       </button>
@@ -385,8 +377,10 @@ export default function NewOrderPage() {
                         type="button"
                         onClick={() => void handleSave()}
                         disabled={saveState === 'saving'}
-                        className={`ml-auto inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-[13px] font-semibold text-white shadow-sm transition-all cursor-pointer active:scale-95 disabled:cursor-wait ${
-                          saveState === 'saved' ? 'bg-[#005324]' : 'bg-[#006d32] hover:brightness-110'
+                        className={`ml-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[13px] font-semibold text-white transition-colors cursor-pointer disabled:cursor-wait ${
+                          saveState === 'saved'
+                            ? 'bg-emerald-700'
+                            : 'bg-emerald-600 hover:bg-emerald-700'
                         }`}
                       >
                         <AppIcon
