@@ -1,6 +1,7 @@
 'use client';
 
 import AppIcon from '@/components/ui/AppIcon';
+import PublicNavbar from '@/components/layout/PublicNavbar';
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -273,77 +274,15 @@ export default function RegisterPage() {
         lang === 'BN' ? 'font-bangla' : ''
       }`}
     >
-      {/* Fixed Header */}
-      <header className="fixed top-0 left-0 w-full z-40 bg-[#f8f9ff]/85 backdrop-blur-xl border-b border-[#bbcbb9]/25 shadow-[0_1px_8px_rgba(11,28,48,0.04)]">
-        <div className="h-16 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-9 h-9 rounded-lg bg-[#006d32] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
-              <AppIcon name="local_shipping" className="text-[22px]" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[18px] font-bold text-[#0b1c30] leading-none tracking-tight">
-                ParcelPilot
-              </span>
-              <span className="text-[12px] font-medium text-[#3c4a3d] leading-none mt-1">
-                {t.brandSubtitle}
-              </span>
-            </div>
-          </Link>
-
-          {/* Header Controls */}
-          <div className="flex items-center gap-3 sm:gap-5">
-            {/* Language Switcher */}
-            <div
-              className="inline-flex items-center bg-[#eff4ff] p-1 rounded-full border border-[#dce9ff] shrink-0"
-              role="group"
-              aria-label="Language switcher"
-            >
-              <button
-                type="button"
-                onClick={() => handleLanguageChange('EN')}
-                className={`px-2.5 py-0.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                  lang === 'EN'
-                    ? 'bg-white text-[#0b1c30] shadow-xs'
-                    : 'text-[#3c4a3d] hover:text-[#0b1c30]'
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => handleLanguageChange('BN')}
-                className={`px-2.5 py-0.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                  lang === 'BN'
-                    ? 'bg-white text-[#0b1c30] shadow-xs'
-                    : 'text-[#3c4a3d] hover:text-[#0b1c30]'
-                }`}
-              >
-                বাংলা
-              </button>
-            </div>
-
-            <Link
-              href="/#contact"
-              className="hidden sm:inline-flex items-center gap-1 text-[13px] font-semibold text-[#3c4a3d] hover:text-[#006d32] whitespace-nowrap transition-colors"
-            >
-              <AppIcon name="help" className="text-[18px]" />
-              <span>{t.support}</span>
-            </Link>
-
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0059bb] hover:text-[#0b1c30] whitespace-nowrap transition-colors"
-            >
-              <AppIcon name="arrow_back" className="text-[18px]" />
-              <span className="hidden xs:inline sm:inline">{t.backHome}</span>
-            </Link>
-          </div>
-        </div>
-      </header>
+      {/* Navigation Header */}
+      <PublicNavbar
+        lang={lang}
+        onLangChange={handleLanguageChange}
+        variant="register"
+      />
 
       {/* Main Content */}
-      <main className="w-full flex-1 flex flex-col items-center justify-center pt-24 pb-10 px-4 sm:px-6">
+      <main className="w-full flex-1 flex flex-col items-center justify-center py-10 sm:py-12 px-4 sm:px-6">
         <div className="w-full max-w-[440px] mx-auto">
           {/* Registration Card (aligned with Login card) */}
           <div className="w-full bg-white rounded-2xl shadow-[0_12px_40px_-10px_rgba(11,28,48,0.08)] border border-slate-100 p-7 sm:p-9 flex flex-col">

@@ -91,28 +91,28 @@ export const LANDING_COPY = {
       'Generate Steadfast consignment IDs and print ready thermal labels with a single click.',
     step3Foot: 'Instant API webhook',
 
-    featBadge: 'Engineered For Bangladesh Commerce',
-    featTitle: 'Everything You Need to Dispatch 500+ Parcels a Day',
+    featBadge: 'Capabilities',
+    featTitle: 'Built for daily dispatch.',
     featDesc:
-      'A high-velocity operational cockpit built for the distinct nuances of the Bangladeshi delivery ecosystem.',
-    feat1Title: 'Bangla & Banglish NLP',
+      'Parse informal chats, catch bad addresses early, and book couriers in one flow.',
+    feat1Title: 'Bangla & Banglish Parser',
     feat1Desc:
-      'Understands colloquial phrasing, regional landmarks, and Banglish spelling without requiring rigid input.',
-    feat2Title: 'Confidence Scoring',
+      'Reads informal inbox chats, local landmarks, and mixed spelling.',
+    feat2Title: 'Address Checks',
     feat2Desc:
-      'Flags missing Thanas, vague village locations, or incomplete digits before consignment dispatch.',
-    feat3Title: 'Bulk Manifest Generation',
+      'Flags missing Thanas and invalid phone digits before booking.',
+    feat3Title: 'Batch Labels',
     feat3Desc:
-      'Generate batch shipping manifests and print 4x6 thermal barcode stickers instantly for courier pickup.',
-    feat4Title: 'Direct Steadfast Sync',
+      'Print 4×6 thermal barcode stickers and pickup sheets together.',
+    feat4Title: 'Direct Steadfast Booking',
     feat4Desc:
-      'Push batch consignments directly through Steadfast official APIs with instant tracking ID generation.',
-    feat5Title: 'COD & Return Analytics',
+      'Send orders straight to Steadfast and get tracking codes back.',
+    feat5Title: 'COD & Return Tracking',
     feat5Desc:
-      'Track pending disbursements, district-wise delivery success rates, and real-time return expenses.',
-    feat6Title: 'Enterprise Security',
+      'Monitor pending payouts, delivery rates, and return costs.',
+    feat6Title: 'Encrypted Records',
     feat6Desc:
-      'Buyer delivery records and contact details protected with AES-256 encryption compliant with BD ICT norms.',
+      'Customer phone numbers and API keys stay encrypted at rest.',
 
     bannerTag: 'Get Started in Under 2 Minutes',
     bannerTitle: 'Ready to streamline your courier dispatch?',
@@ -288,28 +288,28 @@ export const LANDING_COPY = {
       'এক ক্লিকেই স্টেডফাস্ট কনসাইনমেন্ট আইডি তৈরি করুন এবং থার্মাল প্রিন্টারের জন্য লেবেল প্রিন্ট করুন।',
     step3Foot: 'তাৎক্ষণিক API ওয়েবহুক',
 
-    featBadge: 'বাংলাদেশি কমার্সের জন্য নির্মিত',
-    featTitle: 'প্রতিদিন ৫০০+ পার্সেল ডিসপ্যাচের সম্পূর্ণ সমাধান',
+    featBadge: 'কোর ফিচার',
+    featTitle: 'প্রতিদিনের ডিসপ্যাচের জন্য তৈরি।',
     featDesc:
-      'বাংলাদেশের লোকাল কুরিয়ার ও ডেলিভারি সিস্টেমের বাস্তব সমস্যা সমাধানের জন্য তৈরি আধুনিক ড্যাশবোর্ড।',
-    feat1Title: 'বাংলা ও বাংলিশ NLP',
+      'ইনবক্স চ্যাট থেকে ঠিকানা যাচাই ও কুরিয়ার বুকিং—সব এক ফ্লোতে।',
+    feat1Title: 'বাংলা ও বাংলিশ পার্সার',
     feat1Desc:
-      'ক্রেতাদের প্রচলিত বাংলা, আঞ্চলিক ভাষা এবং বাংলিশ বানান নির্ভুলভাবে বুঝতে পারে—কোনো নির্দিষ্ট ফরম্যাটের প্রয়োজন নেই।',
-    feat2Title: 'কনফিডেন্স স্কোরিং',
+      'মেসেজ থেকে নাম, ফোন, ল্যান্ডমার্ক ও ঠিকানা আলাদা করে।',
+    feat2Title: 'ঠিকানা যাচাই',
     feat2Desc:
-      'বুকিংয়ের আগেই অসম্পূর্ণ ফোন নম্বর বা অস্পষ্ট থানা শনাক্ত করে লাল সতর্কবার্তা দেখায়।',
-    feat3Title: 'বাল্ক ম্যানিফেস্ট জেনারেশন',
+      'বুকিংয়ের আগেই ভুল নম্বর বা অস্পষ্ট থানা চিহ্নিত করে।',
+    feat3Title: 'ব্যাচ লেবেল প্রিন্ট',
     feat3Desc:
-      'কুরিয়ার পিকআপের জন্য একসাথে অনেকগুলো অর্ডারের ম্যানিফেস্ট ও ৪x৬ থার্মাল বারকোড স্টিকার তৈরি করুন।',
-    feat4Title: 'ডাইরেক্ট স্টেডফাস্ট সিঙ্ক',
+      'একসাথে ৪×৬ থার্মাল স্টিকার ও পিকআপ শীট প্রিন্ট করুন।',
+    feat4Title: 'সরাসরি স্টেডফাস্ট বুকিং',
     feat4Desc:
-      'স্টেডফাস্ট অফিশিয়াল API-এর মাধ্যমে সরাসরি ব্যাচ কনসাইনমেন্ট পাঠান এবং তাৎক্ষণিক ট্র্যাকিং আইডি পান।',
-    feat5Title: 'COD ও রিটার্ন অ্যানালিটিক্স',
+      'সরাসরি স্টেডফাস্টে অর্ডার পাঠিয়ে ট্র্যাকিং কোড পান।',
+    feat5Title: 'COD ও রিটার্ন হিসাব',
     feat5Desc:
-      'বকেয়া পেমেন্ট, জেলা-ভিত্তিক ডেলিভারি সাফল্যের হার এবং রিয়েল-টাইম রিটার্ন খরচ ট্র্যাক করুন।',
-    feat6Title: 'এন্টারপ্রাইজ সিকিউরিটি',
+      'বকেয়া পেমেন্ট, ডেলিভারি রেট ও রিটার্ন খরচ ট্র্যাক করুন।',
+    feat6Title: 'সুরক্ষিত ডেটা',
     feat6Desc:
-      'ক্রেতাদের সব তথ্য ও ডেলিভারি রেকর্ড AES-256 এনক্রিপশন দিয়ে সম্পূর্ণ সুরক্ষিত রাখা হয়।',
+      'ক্রেতাদের নম্বর ও কুরিয়ার API কী এনক্রিপ্টেড থাকে।',
 
     bannerTag: '২ মিনিটের কমে শুরু করুন',
     bannerTitle: 'আপনার কুরিয়ার ডিসপ্যাচ অটোমেট করতে প্রস্তুত?',
