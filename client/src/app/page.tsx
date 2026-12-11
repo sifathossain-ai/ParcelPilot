@@ -1,15 +1,31 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import AppIcon from '@/components/ui/AppIcon';
 import PublicNavbar from '@/components/layout/PublicNavbar';
+import { getStoredUser } from '@/lib/auth';
 import { LANDING_COPY } from '@/data/landingTranslations';
 
 export default function LandingPage() {
   const [lang, setLang] = useState<'EN' | 'BN'>('EN');
   const [feedbackText, setFeedbackText] = useState('');
   const [feedbackSent, setFeedbackSent] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    const checkAuth = () => {
+      const token = localStorage.getItem('parcelpilot_token');
+      const user = getStoredUser();
+      setIsAuthenticated(Boolean(token || user));
+    };
+    const rafId = window.requestAnimationFrame(checkAuth);
+    window.addEventListener('storage', checkAuth);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('storage', checkAuth);
+    };
+  }, []);
 
   const t = LANDING_COPY[lang];
 
@@ -64,7 +80,7 @@ export default function LandingPage() {
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto pt-1">
                 <Link
-                  href="/register"
+                  href={isAuthenticated ? '/dashboard' : '/register'}
                   className="bg-brand-green hover:bg-brand-green-hover text-brand-dark font-bold text-sm px-6 py-3.5 rounded-xl shadow-md shadow-brand-green/20 transition-all flex items-center justify-center gap-2"
                 >
                   <AppIcon name="bolt" className="text-lg" />
@@ -194,7 +210,7 @@ export default function LandingPage() {
                   {/* Action & Subtle Reference */}
                   <div className="space-y-2 pt-0.5">
                     <Link
-                      href="/login"
+                      href={isAuthenticated ? '/dashboard' : '/login'}
                       className="w-full bg-brand-dark hover:bg-slate-800 text-white font-semibold text-[13px] py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors"
                     >
                       <AppIcon name="local_shipping" className="text-[16px] text-brand-green" />
@@ -465,7 +481,7 @@ export default function LandingPage() {
               </div>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                 <Link
-                  href="/register"
+                  href={isAuthenticated ? '/dashboard' : '/register'}
                   className="bg-brand-green hover:bg-brand-green-hover text-brand-dark font-bold text-sm px-7 py-3.5 rounded-xl shadow-md shadow-brand-green/20 transition-all flex items-center justify-center gap-2"
                 >
                   <span>{t.bannerCta}</span>
@@ -561,7 +577,7 @@ export default function LandingPage() {
                 </ul>
               </div>
               <Link
-                href="/register"
+                href={isAuthenticated ? '/dashboard' : '/register'}
                 className="mt-8 w-full h-10 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200/90 hover:border-slate-300 font-semibold text-[13.5px] transition-colors inline-flex items-center justify-center"
               >
                 {t.tier1Cta}
@@ -619,7 +635,7 @@ export default function LandingPage() {
                 </ul>
               </div>
               <Link
-                href="/register"
+                href={isAuthenticated ? '/dashboard' : '/register'}
                 className="mt-8 w-full h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[13.5px] shadow-xs transition-colors inline-flex items-center justify-center gap-1.5"
               >
                 <span>{t.tier2Cta}</span>
