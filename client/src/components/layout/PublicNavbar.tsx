@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import AppIcon from '@/components/ui/AppIcon';
+import { getStoredUser } from '@/lib/auth';
 import { LANDING_COPY } from '@/data/landingTranslations';
 
 interface PublicNavbarProps {
@@ -18,19 +19,32 @@ export default function PublicNavbar({
 }: PublicNavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
-    const rafId = window.requestAnimationFrame(onScroll);
+    const checkAuth = () => {
+      const token = localStorage.getItem('parcelpilot_token');
+      const user = getStoredUser();
+      setIsAuthenticated(Boolean(token || user));
+    };
+    const rafId = window.requestAnimationFrame(() => {
+      onScroll();
+      checkAuth();
+    });
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('storage', checkAuth);
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('storage', checkAuth);
     };
   }, []);
 
   const t = LANDING_COPY[lang];
   const isLanding = variant === 'landing';
+  const showDashboardOnly = isLanding && isAuthenticated;
+  const dashboardLabel = lang === 'BN' ? 'ড্যাশবোর্ড' : 'Dashboard';
   const backHomeLabel = lang === 'EN' ? 'Back to Home' : 'হোমে ফিরুন';
 
   const secondaryHref = isLanding ? '/login' : '/';
@@ -138,26 +152,38 @@ export default function PublicNavbar({
 
           <span aria-hidden="true" className="hidden lg:block h-5 w-px bg-slate-200 mx-0.5" />
 
-          <Link
-            href={secondaryHref}
-            className="nav-glass-login hidden lg:inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl text-sm font-semibold text-brand-dark leading-none whitespace-nowrap focus:outline-none"
-          >
-            {variant !== 'landing' && (
-              <AppIcon name="arrow_back" className="text-[16px]" />
-            )}
-            <span>{secondaryLabel}</span>
-          </Link>
+          {showDashboardOnly ? (
+            <Link
+              href="/dashboard"
+              className="h-10 px-4 sm:px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors leading-none whitespace-nowrap focus:outline-none"
+            >
+              <AppIcon name="dashboard" className="text-[16px] text-emerald-400" />
+              <span>{dashboardLabel}</span>
+            </Link>
+          ) : (
+            <>
+              <Link
+                href={secondaryHref}
+                className="nav-glass-login hidden lg:inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl text-sm font-semibold text-brand-dark leading-none whitespace-nowrap focus:outline-none"
+              >
+                {variant !== 'landing' && (
+                  <AppIcon name="arrow_back" className="text-[16px]" />
+                )}
+                <span>{secondaryLabel}</span>
+              </Link>
 
-          <Link
-            href={primaryHref}
-            className="nav-glass-cta group h-10 px-4 sm:px-5 rounded-xl inline-flex items-center justify-center gap-1.5 sm:gap-2 font-bold text-sm text-brand-dark leading-none whitespace-nowrap focus:outline-none"
-          >
-            <span className="relative z-10">{primaryLabel}</span>
-            <AppIcon
-              name="arrow_forward"
-              className="text-[18px] relative z-10 transition-transform duration-200 group-hover:translate-x-0.5"
-            />
-          </Link>
+              <Link
+                href={primaryHref}
+                className="nav-glass-cta group h-10 px-4 sm:px-5 rounded-xl inline-flex items-center justify-center gap-1.5 sm:gap-2 font-bold text-sm text-brand-dark leading-none whitespace-nowrap focus:outline-none"
+              >
+                <span className="relative z-10">{primaryLabel}</span>
+                <AppIcon
+                  name="arrow_forward"
+                  className="text-[18px] relative z-10 transition-transform duration-200 group-hover:translate-x-0.5"
+                />
+              </Link>
+            </>
+          )}
 
           {/* Mobile Hamburger Button */}
           <button
@@ -248,16 +274,27 @@ export default function PublicNavbar({
                 বাংলা
               </button>
             </div>
-            <Link
-              href={secondaryHref}
-              onClick={() => setMobileMenuOpen(false)}
-              className="nav-glass-login inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl text-sm font-semibold text-brand-dark leading-none"
-            >
-              {variant !== 'landing' && (
-                <AppIcon name="arrow_back" className="text-[16px]" />
-              )}
-              <span>{secondaryLabel}</span>
-            </Link>
+            {showDashboardOnly ? (
+              <Link
+                href="/dashboard"
+                onClick={() => setMobileMenuOpen(false)}
+                className="h-10 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white inline-flex items-center justify-center gap-2 text-sm font-semibold leading-none"
+              >
+                <AppIcon name="dashboard" className="text-[16px] text-emerald-400" />
+                <span>{dashboardLabel}</span>
+              </Link>
+            ) : (
+              <Link
+                href={secondaryHref}
+                onClick={() => setMobileMenuOpen(false)}
+                className="nav-glass-login inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl text-sm font-semibold text-brand-dark leading-none"
+              >
+                {variant !== 'landing' && (
+                  <AppIcon name="arrow_back" className="text-[16px]" />
+                )}
+                <span>{secondaryLabel}</span>
+              </Link>
+            )}
           </div>
         </div>
       )}
