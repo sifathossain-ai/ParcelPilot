@@ -236,7 +236,7 @@ export default function LandingPage() {
           ========================================================================= */}
       <section className="py-16 lg:py-20 bg-brand-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12 space-y-2.5">
+          <div className="max-w-2xl mb-10 space-y-2.5">
             <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
               <span className="w-4 h-[2px] bg-brand-green rounded-full" />
               <span>{t.problemBadge}</span>
@@ -244,9 +244,6 @@ export default function LandingPage() {
             <h2 className="text-2xl sm:text-3xl text-brand-dark font-bold tracking-[-0.025em] leading-tight">
               {t.problemTitle}
             </h2>
-            <p className="text-sm sm:text-[15px] text-slate-500 leading-relaxed">
-              {t.problemDesc}
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -312,19 +309,14 @@ export default function LandingPage() {
           ========================================================================= */}
       <section className="py-20 lg:py-24 bg-white border-y border-brand-border" id="how-it-works">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-12">
-            <div className="space-y-2.5">
-              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-                <span className="w-4 h-[2px] bg-brand-green rounded-full" />
-                <span>{t.howBadge}</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl text-brand-dark font-bold tracking-[-0.025em] leading-tight">
-                {t.howTitle}
-              </h2>
+          <div className="max-w-2xl mb-10 space-y-2.5">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+              <span className="w-4 h-[2px] bg-brand-green rounded-full" />
+              <span>{t.howBadge}</span>
             </div>
-            <p className="text-sm sm:text-[15px] text-slate-500 max-w-md leading-relaxed">
-              {t.howDesc}
-            </p>
+            <h2 className="text-2xl sm:text-3xl text-brand-dark font-bold tracking-[-0.025em] leading-tight">
+              {t.howTitle}
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -393,19 +385,14 @@ export default function LandingPage() {
           ========================================================================= */}
       <section className="py-20 lg:py-24 bg-brand-bg" id="features">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-12">
-            <div className="space-y-2.5">
-              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-                <span className="w-4 h-[2px] bg-brand-green rounded-full" />
-                <span>{t.featBadge}</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl text-brand-dark font-bold tracking-[-0.025em] leading-tight">
-                {t.featTitle}
-              </h2>
+          <div className="max-w-2xl mb-10 space-y-2.5">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+              <span className="w-4 h-[2px] bg-brand-green rounded-full" />
+              <span>{t.featBadge}</span>
             </div>
-            <p className="text-sm sm:text-[15px] text-slate-500 max-w-md leading-relaxed">
-              {t.featDesc}
-            </p>
+            <h2 className="text-2xl sm:text-3xl text-brand-dark font-bold tracking-[-0.025em] leading-tight">
+              {t.featTitle}
+            </h2>
           </div>
 
           <div className="rounded-2xl border border-slate-200/90 bg-slate-200/80 overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
@@ -456,7 +443,7 @@ export default function LandingPage() {
             {/* Decorative Glow */}
             <div className="absolute -right-20 -top-20 w-80 h-80 bg-brand-green/20 rounded-full blur-3xl pointer-events-none"></div>
 
-            <div className="max-w-2xl space-y-4 relative z-10">
+            <div className="max-w-2xl space-y-5 relative z-10">
               <div className="space-y-2.5">
                 <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                   <span className="w-4 h-[2px] bg-brand-green rounded-full" />
@@ -466,10 +453,7 @@ export default function LandingPage() {
                   {t.bannerTitle}
                 </h2>
               </div>
-              <p className="text-slate-300 text-sm sm:text-[15px] leading-relaxed">
-                {t.bannerDesc}
-              </p>
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                 <Link
                   href="/register"
                   className="bg-brand-green hover:bg-brand-green-hover text-brand-dark font-bold text-sm px-7 py-3.5 rounded-xl shadow-md shadow-brand-green/20 transition-all flex items-center justify-center gap-2"
@@ -511,19 +495,14 @@ export default function LandingPage() {
           ========================================================================= */}
       <section className="py-20 lg:py-24 bg-brand-bg" id="pricing">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-14">
-            <div className="space-y-2.5">
-              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-                <span className="w-4 h-[2px] bg-brand-green rounded-full" />
-                <span>{t.pricingBadge}</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl text-brand-dark font-bold tracking-[-0.025em] leading-tight">
-                {t.pricingTitle}
-              </h2>
+          <div className="max-w-2xl mb-12 space-y-2.5">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+              <span className="w-4 h-[2px] bg-brand-green rounded-full" />
+              <span>{t.pricingBadge}</span>
             </div>
-            <p className="text-sm sm:text-[15px] text-slate-500 max-w-md leading-relaxed">
-              {t.pricingDesc}
-            </p>
+            <h2 className="text-2xl sm:text-3xl text-brand-dark font-bold tracking-[-0.025em] leading-tight">
+              {t.pricingTitle}
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
