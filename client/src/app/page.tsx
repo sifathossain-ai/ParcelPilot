@@ -840,8 +840,15 @@ export default function LandingPage() {
                 : '© 2026 ParcelPilot. All rights reserved.'}
             </div>
             <div>
-              Built for{' '}
-              <span className="text-emerald-400 font-medium">BD F-Commerce</span>
+              Represented by{' '}
+              <a
+                href="https://www.softixel.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
+              >
+                Softixel
+              </a>
             </div>
           </div>
         </div>
