@@ -771,7 +771,7 @@ export default function OrdersPage() {
   }, [activeOrdersList]);
 
   return (
-    <div className="min-h-screen bg-[#f8f9ff] text-[#0b1c30] antialiased">
+    <div className="min-h-screen bg-slate-50/70 text-slate-900 antialiased">
       <DashboardSidebar
         activeNav="orders"
         onSelectNav={handleNav}
@@ -818,15 +818,15 @@ export default function OrdersPage() {
             />
 
             {isLiveBackend && !loadingOrders && statusCounts.ALL === 0 && (
-              <div className="mb-4 rounded-xl border border-[#00d166]/40 bg-[#e8f5e9]/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="text-[13px] text-[#0b1c30]">
-                  <span className="font-bold">PostgreSQL Connected:</span> Your account currently has 0 saved orders. Create a new order with Gemini AI or load sample BD consignments.
+              <div className="mb-4 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="text-[13px] text-slate-700">
+                  <span className="font-semibold text-slate-900">PostgreSQL Connected:</span> Your account currently has 0 saved orders. Create a new order with Gemini AI or load sample BD consignments.
                 </div>
                 <button
                   type="button"
                   onClick={handleSeedSampleOrders}
                   disabled={seedingDemo}
-                  className="shrink-0 px-3.5 py-2 rounded-lg bg-[#006d32] text-white text-[12px] font-semibold hover:brightness-95 transition-all cursor-pointer disabled:opacity-60"
+                  className="shrink-0 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[12px] font-medium transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {seedingDemo ? 'Loading Sample Orders...' : 'Load 5 Sample Orders'}
                 </button>
@@ -935,13 +935,14 @@ export default function OrdersPage() {
       {toast && (
         <div
           role="status"
-          className={`fixed bottom-6 right-6 z-[60] flex items-center gap-2 px-4 py-3 rounded-xl shadow-xl text-[13px] font-semibold ${
-            toast.type === 'success'
-              ? 'bg-[#0b1c30] text-white'
-              : 'bg-[#ba1a1a] text-white'
-          }`}
+          className="fixed bottom-6 right-6 z-[60] flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white border border-slate-800 shadow-lg text-[13px] font-medium"
         >
-          <AppIcon name={toast.type === 'success' ? 'check_circle' : 'error'} className="text-[18px]" />
+          <AppIcon
+            name={toast.type === 'success' ? 'check_circle' : 'error'}
+            className={`text-[18px] ${
+              toast.type === 'success' ? 'text-emerald-400' : 'text-rose-400'
+            }`}
+          />
           <span>{toast.text}</span>
         </div>
       )}
