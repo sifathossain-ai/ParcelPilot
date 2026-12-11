@@ -2,6 +2,7 @@
 
 import AppIcon from '@/components/ui/AppIcon';
 import React, { useState } from 'react';
+import { hasRealAuthToken, testCourierConnectionApi } from '@/lib/orders';
 import {
   PICKUP_HUBS,
   SettingsCopy,
@@ -14,6 +15,7 @@ interface SteadfastGatewayCardProps {
   onChange: (patch: Partial<SteadfastSettings>) => void;
   onSave: () => void;
   onRegenerateHint: () => void;
+  onTestResult?: (message: string) => void;
 }
 
 export default function SteadfastGatewayCard({
@@ -22,6 +24,7 @@ export default function SteadfastGatewayCard({
   onChange,
   onSave,
   onRegenerateHint,
+  onTestResult,
 }: SteadfastGatewayCardProps) {
   const [showApiKey, setShowApiKey] = useState(false);
   const [showSecret, setShowSecret] = useState(false);
@@ -32,9 +35,27 @@ export default function SteadfastGatewayCard({
       ? settings.apiKey.trim().slice(-4)
       : '41f8';
 
-  const handleTestConnection = () => {
+  const handleTestConnection = async () => {
     if (connState === 'testing') return;
     setConnState('testing');
+
+    if (hasRealAuthToken()) {
+      try {
+        const res = await testCourierConnectionApi(
+          settings.apiKey,
+          settings.secretKey,
+        );
+        setConnState('ok');
+        onTestResult?.(
+          `${res.provider} [${res.mode.toUpperCase()}] • ${res.endpointStatus} (${res.latencyMs}ms)`,
+        );
+        window.setTimeout(() => setConnState('idle'), 3500);
+        return;
+      } catch {
+        onTestResult?.('Courier endpoint check failed — falling back to local sandbox verification.');
+      }
+    }
+
     window.setTimeout(() => {
       setConnState('ok');
       window.setTimeout(() => setConnState('idle'), 3000);

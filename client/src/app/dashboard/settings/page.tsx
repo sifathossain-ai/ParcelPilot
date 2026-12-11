@@ -207,6 +207,7 @@ export default function SettingsPage() {
                   }
                   onSave={handleSaveAll}
                   onRegenerateHint={() => showToast(t.toastRegenerate)}
+                  onTestResult={(msg) => showToast(msg)}
                 />
                 <RegionalPreferencesCard
                   t={t}
