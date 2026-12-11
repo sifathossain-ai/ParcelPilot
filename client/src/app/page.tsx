@@ -242,66 +242,64 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
             {/* Left Column: Copy & Value Proposition (7 cols) */}
-            <div className="lg:col-span-7">
-              <div className="hero-glass-box rounded-3xl p-6 sm:p-8 lg:p-9 flex flex-col items-start gap-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50/90 border border-emerald-200 text-xs font-semibold text-emerald-800">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  {t.heroBadge}
-                </div>
+            <div className="lg:col-span-7 flex flex-col items-start gap-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-emerald-800">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                {t.heroBadge}
+              </div>
 
-                <div className="space-y-2">
-                  <h1 className="text-4xl sm:text-5xl lg:text-[52px] leading-[1.15] text-brand-dark font-extrabold tracking-tight">
-                    {t.heroTitleTop}<br />
-                    <span className="text-brand-green">{t.heroTitleAccent}</span>
-                  </h1>
-                  <p className="text-base sm:text-lg text-slate-600 font-medium font-bangla">
-                    {t.heroTaglineBn}
-                  </p>
-                </div>
-
-                <p className="text-sm sm:text-base text-brand-muted max-w-lg leading-relaxed">
-                  {t.heroDesc}
+              <div className="space-y-2.5">
+                <h1 className="text-4xl sm:text-5xl lg:text-[54px] leading-[1.12] text-brand-dark font-extrabold tracking-[-0.025em]">
+                  {t.heroTitleTop}<br />
+                  <span className="text-brand-green">{t.heroTitleAccent}</span>
+                </h1>
+                <p className="text-base sm:text-lg text-slate-600 font-medium font-bangla">
+                  {t.heroTaglineBn}
                 </p>
+              </div>
 
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto pt-1">
-                  <Link
-                    href="/register"
-                    className="bg-brand-green hover:bg-brand-green-hover text-brand-dark font-bold text-sm px-6 py-3 rounded-xl shadow-md shadow-brand-green/20 transition-all flex items-center justify-center gap-2"
-                  >
-                    <AppIcon name="bolt" className="text-lg" />
-                    <span>{t.heroCtaPrimary}</span>
-                  </Link>
-                  <a
-                    href="#how-it-works"
-                    className="bg-white/85 hover:bg-white text-brand-dark border border-brand-border font-semibold text-sm px-5 py-3 rounded-xl transition-all flex items-center justify-center gap-2 shadow-xs"
-                  >
-                    <AppIcon name="play_circle" className="text-brand-blue text-lg" />
-                    <span>{t.heroCtaSecondary}</span>
-                  </a>
-                </div>
+              <p className="text-[15px] sm:text-base text-brand-muted max-w-lg leading-relaxed">
+                {t.heroDesc}
+              </p>
 
-                <div className="pt-4 flex items-center gap-3 border-t border-brand-border/80 w-full">
-                  <div className="flex -space-x-2">
-                    <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold ring-2 ring-white">
-                      SK
-                    </div>
-                    <div className="w-8 h-8 rounded-full bg-brand-green text-brand-dark flex items-center justify-center text-xs font-bold ring-2 ring-white">
-                      FZ
-                    </div>
-                    <div className="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center text-xs font-bold ring-2 ring-white">
-                      RH
-                    </div>
-                    <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-bold ring-2 ring-white">
-                      +2k
-                    </div>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto pt-1">
+                <Link
+                  href="/register"
+                  className="bg-brand-green hover:bg-brand-green-hover text-brand-dark font-bold text-sm px-6 py-3.5 rounded-xl shadow-md shadow-brand-green/20 transition-all flex items-center justify-center gap-2"
+                >
+                  <AppIcon name="bolt" className="text-lg" />
+                  <span>{t.heroCtaPrimary}</span>
+                </Link>
+                <a
+                  href="#how-it-works"
+                  className="bg-white hover:bg-slate-50 text-brand-dark border border-slate-200 font-semibold text-sm px-5 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-xs"
+                >
+                  <AppIcon name="play_circle" className="text-brand-blue text-lg" />
+                  <span>{t.heroCtaSecondary}</span>
+                </a>
+              </div>
+
+              <div className="pt-5 mt-1 flex items-center gap-3.5 border-t border-slate-200/80 w-full max-w-md">
+                <div className="flex -space-x-2">
+                  <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold ring-2 ring-white">
+                    SK
                   </div>
-                  <p className="text-xs text-brand-muted">
-                    <span className="text-brand-dark font-semibold">{t.heroSocialCount}</span>{' '}
-                    {t.heroSocialMiddle}{' '}
-                    <span className="text-brand-dark font-semibold">{t.heroSocialAmount}</span>{' '}
-                    {t.heroSocialEnd}
-                  </p>
+                  <div className="w-8 h-8 rounded-full bg-brand-green text-brand-dark flex items-center justify-center text-xs font-bold ring-2 ring-white">
+                    FZ
+                  </div>
+                  <div className="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center text-xs font-bold ring-2 ring-white">
+                    RH
+                  </div>
+                  <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-bold ring-2 ring-white">
+                    +2k
+                  </div>
                 </div>
+                <p className="text-xs text-brand-muted">
+                  <span className="text-brand-dark font-semibold">{t.heroSocialCount}</span>{' '}
+                  {t.heroSocialMiddle}{' '}
+                  <span className="text-brand-dark font-semibold">{t.heroSocialAmount}</span>{' '}
+                  {t.heroSocialEnd}
+                </p>
               </div>
             </div>
 
