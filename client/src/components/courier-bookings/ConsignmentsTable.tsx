@@ -11,37 +11,37 @@ import {
 
 const STATUS_BADGE: Record<
   ConsignmentStatus,
-  { label: string; icon: string; className: string }
+  { label: string; dotClass: string; className: string }
 > = {
   IN_REVIEW: {
     label: 'In Review',
-    icon: 'hourglass_top',
-    className: 'bg-[#e5eeff] text-[#3f465c]',
+    dotClass: 'bg-slate-400',
+    className: 'bg-slate-100 text-slate-700',
   },
   PICKED_UP: {
     label: 'Picked Up',
-    icon: 'inventory_2',
-    className: 'bg-[#0059bb]/10 text-[#0059bb]',
+    dotClass: 'bg-sky-500',
+    className: 'bg-sky-50 text-sky-700',
   },
   IN_TRANSIT: {
     label: 'In Transit',
-    icon: 'local_shipping',
-    className: 'bg-[#0059bb]/15 text-[#0059bb]',
+    dotClass: 'bg-blue-500',
+    className: 'bg-blue-50 text-blue-700',
   },
   OUT_FOR_DELIVERY: {
     label: 'Out for Delivery',
-    icon: 'near_me',
-    className: 'bg-[#0070ea]/15 text-[#0070ea]',
+    dotClass: 'bg-amber-500',
+    className: 'bg-amber-50 text-amber-700',
   },
   DELIVERED: {
     label: 'Delivered',
-    icon: 'verified',
-    className: 'bg-[#00d166] text-[#005324]',
+    dotClass: 'bg-emerald-500',
+    className: 'bg-emerald-50 text-emerald-700',
   },
   RETURN_RTO: {
-    label: 'Return RTO',
-    icon: 'assignment_return',
-    className: 'bg-[#ffdad6] text-[#93000a]',
+    label: 'Returned',
+    dotClass: 'bg-rose-500',
+    className: 'bg-rose-50 text-rose-700',
   },
 };
 
@@ -110,44 +110,44 @@ export default function ConsignmentsTable({
   const endIdx = (page - 1) * pageSize + rows.length;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-[#bbcbb9]/20 overflow-hidden flex flex-col">
+    <div className="bg-white rounded-xl border border-slate-200/80 overflow-hidden flex flex-col">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-[#eff4ff] text-[#565e74] uppercase tracking-wider text-[11px] font-semibold">
+            <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 uppercase tracking-wider text-[11px] font-medium">
               <th className="py-3 px-4 w-10">
                 <input
                   type="checkbox"
                   aria-label="Select all consignments on page"
                   checked={allOnPageSelected}
                   onChange={onToggleSelectAllPage}
-                  className="rounded accent-[#006d32] h-4 w-4 cursor-pointer"
+                  className="rounded accent-emerald-600 h-4 w-4 cursor-pointer"
                 />
               </th>
-              <th className="py-3 px-2 font-semibold">{t.colConsignment}</th>
-              <th className="py-3 px-4 font-semibold">{t.colRecipient}</th>
-              <th className="py-3 px-2 font-semibold">{t.colPartner}</th>
-              <th className="py-3 px-4 font-semibold text-right">{t.colCod}</th>
-              <th className="py-3 px-4 font-semibold">{t.colDispatched}</th>
-              <th className="py-3 px-4 font-semibold text-center">{t.colStatus}</th>
-              <th className="py-3 px-4 font-semibold text-right">{t.colActions}</th>
+              <th className="py-3 px-2 font-medium">{t.colConsignment}</th>
+              <th className="py-3 px-4 font-medium">{t.colRecipient}</th>
+              <th className="py-3 px-2 font-medium">{t.colPartner}</th>
+              <th className="py-3 px-4 font-medium text-right">{t.colCod}</th>
+              <th className="py-3 px-4 font-medium">{t.colDispatched}</th>
+              <th className="py-3 px-4 font-medium text-center">{t.colStatus}</th>
+              <th className="py-3 px-4 font-medium text-right">{t.colActions}</th>
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-[#eff4ff] text-[14px]">
+          <tbody className="divide-y divide-slate-100 text-[13.5px]">
             {rows.length === 0 ? (
               <tr>
                 <td colSpan={8} className="py-12 px-6 text-center">
                   <div className="flex flex-col items-center gap-2">
-                    <AppIcon name="local_shipping" className="text-[36px] text-[#565e74]/60" />
-                    <p className="text-[15px] font-semibold text-[#0b1c30]">
+                    <AppIcon name="local_shipping" className="text-[32px] text-slate-300" />
+                    <p className="text-[14px] font-medium text-slate-900">
                       {t.noResultsTitle}
                     </p>
-                    <p className="text-[13px] text-[#565e74]">{t.noResultsDesc}</p>
+                    <p className="text-[13px] text-slate-500">{t.noResultsDesc}</p>
                     <button
                       type="button"
                       onClick={onResetFilters}
-                      className="mt-2 px-4 py-1.5 rounded-lg bg-[#eff4ff] hover:bg-[#e5eeff] text-[#0059bb] text-[13px] font-semibold transition-colors cursor-pointer"
+                      className="mt-2 px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-[12.5px] font-medium transition-colors cursor-pointer"
                     >
                       {t.resetFilters}
                     </button>
@@ -164,8 +164,8 @@ export default function ConsignmentsTable({
                   <tr
                     key={row.trackingCode}
                     onClick={() => onSelectActive(row)}
-                    className={`hover:bg-[#eff4ff]/60 transition-colors cursor-pointer ${
-                      isActive ? 'bg-[#eff4ff]/45' : ''
+                    className={`hover:bg-slate-50/70 transition-colors cursor-pointer ${
+                      isActive ? 'bg-emerald-50/40 border-l-2 border-l-emerald-600' : ''
                     }`}
                   >
                     <td
@@ -177,7 +177,7 @@ export default function ConsignmentsTable({
                         aria-label={`Select ${row.trackingCode}`}
                         checked={isChecked}
                         onChange={() => onToggleSelect(row.trackingCode)}
-                        className="rounded accent-[#006d32] h-4 w-4 cursor-pointer"
+                        className="rounded accent-emerald-600 h-4 w-4 cursor-pointer"
                       />
                     </td>
 
@@ -190,12 +190,12 @@ export default function ConsignmentsTable({
                             onSelectActive(row);
                             onCopyCode(row.trackingCode);
                           }}
-                          className="text-[12px] font-bold text-[#0059bb] inline-flex items-center gap-1 hover:underline text-left cursor-pointer tracking-wide"
+                          className="text-[12.5px] font-semibold text-slate-900 inline-flex items-center gap-1 hover:text-emerald-700 text-left cursor-pointer tracking-tight tabular-nums"
                         >
                           <span>{row.trackingCode}</span>
-                          <AppIcon name="open_in_new" className="text-[13px]" />
+                          <AppIcon name="open_in_new" className="text-[12px] text-slate-400" />
                         </button>
-                        <span className="text-[12px] text-[#565e74] font-medium">
+                        <span className="text-[11.5px] text-slate-400 tabular-nums">
                           {row.orderId}
                         </span>
                       </div>
@@ -203,10 +203,10 @@ export default function ConsignmentsTable({
 
                     <td className="py-3 px-4">
                       <div className="flex flex-col">
-                        <span className="font-medium text-[#0b1c30]">
+                        <span className="font-medium text-slate-900">
                           {row.recipientName}
                         </span>
-                        <span className="text-[12px] text-[#565e74]">
+                        <span className="text-[12px] text-slate-500 tabular-nums">
                           {row.phone} • {row.destination}
                         </span>
                       </div>
@@ -214,26 +214,25 @@ export default function ConsignmentsTable({
 
                     <td className="py-3 px-2">
                       <div className="flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-[#0070ea] shrink-0" />
-                        <span className="text-[12px] font-semibold text-[#0b1c30]">
+                        <span className="text-[12.5px] font-medium text-slate-700">
                           {row.partner}
                         </span>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#dce9ff] text-[#3f475c] font-semibold">
+                        <span className="text-[10.5px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-medium">
                           {row.mode}
                         </span>
                       </div>
                     </td>
 
-                    <td className="py-3 px-4 text-right font-bold text-[#0b1c30] tabular-nums whitespace-nowrap">
+                    <td className="py-3 px-4 text-right font-semibold text-slate-900 tabular-nums whitespace-nowrap">
                       {formatBdt(row.codAmount)}
                     </td>
 
                     <td className="py-3 px-4 whitespace-nowrap">
                       <div className="flex flex-col">
-                        <span className="text-[12px] font-semibold text-[#0b1c30] tabular-nums">
+                        <span className="text-[12.5px] font-medium text-slate-700 tabular-nums">
                           {row.dispatchedAt}
                         </span>
-                        <span className="text-[11px] text-[#565e74]">
+                        <span className="text-[11px] text-slate-400">
                           {row.dispatchedRelative}
                         </span>
                       </div>
@@ -241,9 +240,9 @@ export default function ConsignmentsTable({
 
                     <td className="py-3 px-4 text-center">
                       <span
-                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap ${badge.className}`}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11.5px] font-medium whitespace-nowrap ${badge.className}`}
                       >
-                        <AppIcon name={badge.icon} className="text-[13px]" />
+                        <span className={`w-1.5 h-1.5 rounded-full ${badge.dotClass}`} />
                         {badge.label}
                       </span>
                     </td>
@@ -252,26 +251,26 @@ export default function ConsignmentsTable({
                       className="py-3 px-4 text-right relative"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      <div className="flex items-center justify-end gap-1">
+                      <div className="flex items-center justify-end gap-0.5">
                         <button
                           type="button"
                           title="Print Sticker"
                           onClick={() => onPrintSingle(row)}
-                          className="p-1 text-[#565e74] hover:text-[#0b1c30] rounded hover:bg-[#e5eeff] transition-colors cursor-pointer"
+                          className="p-1.5 text-slate-400 hover:text-slate-700 rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
                         >
-                          <AppIcon name="print" className="text-[18px]" />
+                          <AppIcon name="print" className="text-[16px]" />
                         </button>
                         <button
                           type="button"
-                          title="Webhook Stream"
+                          title="Tracking Timeline"
                           onClick={() => onSelectActive(row)}
-                          className={`p-1 rounded hover:bg-[#0059bb]/10 transition-colors cursor-pointer ${
+                          className={`p-1.5 rounded-md hover:bg-slate-100 transition-colors cursor-pointer ${
                             isActive
-                              ? 'text-[#0059bb]'
-                              : 'text-[#565e74] hover:text-[#0070ea]'
+                              ? 'text-emerald-600'
+                              : 'text-slate-400 hover:text-slate-700'
                           }`}
                         >
-                          <AppIcon name="cell_tower" className="text-[18px]" />
+                          <AppIcon name="cell_tower" className="text-[16px]" />
                         </button>
                         <div className="relative" ref={openMenuCode === row.trackingCode ? menuRef : undefined}>
                           <button
@@ -282,22 +281,22 @@ export default function ConsignmentsTable({
                                 prev === row.trackingCode ? null : row.trackingCode,
                               )
                             }
-                            className="p-1 text-[#565e74] hover:text-[#0b1c30] rounded hover:bg-[#e5eeff] transition-colors cursor-pointer"
+                            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
                           >
-                            <AppIcon name="more_vert" className="text-[18px]" />
+                            <AppIcon name="more_vert" className="text-[16px]" />
                           </button>
 
                           {openMenuCode === row.trackingCode && (
-                            <div className="absolute right-0 mt-1 w-44 bg-white rounded-xl shadow-xl border border-[#bbcbb9]/40 p-1.5 z-30 text-left">
+                            <div className="absolute right-0 mt-1 w-44 bg-white rounded-xl shadow-lg border border-slate-200/80 p-1.5 z-30 text-left">
                               <button
                                 type="button"
                                 onClick={() => {
                                   onCopyCode(row.trackingCode);
                                   setOpenMenuCode(null);
                                 }}
-                                className="w-full flex items-center gap-2 px-2.5 py-1.5 text-[12px] font-medium text-[#0b1c30] hover:bg-[#eff4ff] rounded-lg cursor-pointer"
+                                className="w-full flex items-center gap-2 px-2.5 py-1.5 text-[12px] font-medium text-slate-700 hover:bg-slate-50 rounded-lg cursor-pointer"
                               >
-                                <AppIcon name="content_copy" className="text-[15px]" />
+                                <AppIcon name="content_copy" className="text-[14px] text-slate-400" />
                                 <span>Copy Tracking ID</span>
                               </button>
                               {row.status !== 'DELIVERED' && (
@@ -307,9 +306,9 @@ export default function ConsignmentsTable({
                                     onUpdateStatus(row.trackingCode, 'DELIVERED');
                                     setOpenMenuCode(null);
                                   }}
-                                  className="w-full flex items-center gap-2 px-2.5 py-1.5 text-[12px] font-medium text-[#006d32] hover:bg-[#00d166]/15 rounded-lg cursor-pointer"
+                                  className="w-full flex items-center gap-2 px-2.5 py-1.5 text-[12px] font-medium text-emerald-700 hover:bg-emerald-50 rounded-lg cursor-pointer"
                                 >
-                                  <AppIcon name="verified" className="text-[15px]" />
+                                  <AppIcon name="verified" className="text-[14px]" />
                                   <span>Mark Delivered</span>
                                 </button>
                               )}
@@ -320,9 +319,9 @@ export default function ConsignmentsTable({
                                     onUpdateStatus(row.trackingCode, 'RETURN_RTO');
                                     setOpenMenuCode(null);
                                   }}
-                                  className="w-full flex items-center gap-2 px-2.5 py-1.5 text-[12px] font-medium text-[#ba1a1a] hover:bg-[#ffdad6]/50 rounded-lg cursor-pointer"
+                                  className="w-full flex items-center gap-2 px-2.5 py-1.5 text-[12px] font-medium text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer"
                                 >
-                                  <AppIcon name="assignment_return" className="text-[15px]" />
+                                  <AppIcon name="assignment_return" className="text-[14px]" />
                                   <span>Flag Return RTO</span>
                                 </button>
                               )}
@@ -339,35 +338,35 @@ export default function ConsignmentsTable({
         </table>
       </div>
 
-      {/* Sticky Bulk Operations & Pagination Footer */}
-      <div className="p-4 bg-white border-t border-[#eff4ff] flex flex-col sm:flex-row items-center justify-between gap-4">
+      {/* Bulk Operations & Pagination Footer */}
+      <div className="px-4 py-3 bg-white border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="px-2 py-0.5 rounded bg-[#e5eeff] text-[#0b1c30] text-[12px] font-bold tabular-nums">
+          <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[12px] font-medium tabular-nums">
             {selectedCodes.length} {t.selectedSuffix}
           </span>
           <button
             type="button"
             onClick={onBatchPrint}
-            className="h-8 px-2.5 bg-[#eff4ff] hover:bg-[#e5eeff] text-[#0b1c30] text-[12px] font-semibold rounded flex items-center gap-1 transition-colors cursor-pointer"
+            className="h-8 px-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-[12px] font-medium rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <AppIcon name="print" className="text-[15px]" />
+            <AppIcon name="print" className="text-[14px] text-slate-500" />
             <span>{t.batchStickers}</span>
           </button>
           <button
             type="button"
             onClick={onSyncWebhooks}
             disabled={syncing}
-            className="h-8 px-2.5 bg-[#eff4ff] hover:bg-[#e5eeff] text-[#0b1c30] text-[12px] font-semibold rounded flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-70"
+            className="h-8 px-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-[12px] font-medium rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60"
           >
-            <AppIcon name="sync" className={`text-[15px] ${
-                syncing ? 'animate-spin text-[#0059bb]' : ''
+            <AppIcon name="sync" className={`text-[14px] text-slate-500 ${
+                syncing ? 'animate-spin text-emerald-600' : ''
               }`} />
             <span>{syncing ? t.syncing : t.syncWebhooks}</span>
           </button>
         </div>
 
         {/* Pagination */}
-        <div className="flex items-center gap-2 text-[12px] font-medium text-[#565e74]">
+        <div className="flex items-center gap-2 text-[12px] text-slate-500">
           <span className="tabular-nums">
             {t.showing} {startIdx}-{endIdx} {t.of} {totalDisplayCount} {t.consignmentsWord}
           </span>
@@ -376,9 +375,9 @@ export default function ConsignmentsTable({
               type="button"
               disabled={page <= 1}
               onClick={() => onPageChange(page - 1)}
-              className="p-1 rounded bg-[#eff4ff] text-[#565e74] hover:text-[#0b1c30] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+              className="p-1 rounded-md border border-slate-200 bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
             >
-              <AppIcon name="chevron_left" className="text-[18px]" />
+              <AppIcon name="chevron_left" className="text-[16px]" />
             </button>
 
             {[1, 2, 3].map((p) => {
@@ -389,10 +388,10 @@ export default function ConsignmentsTable({
                   key={p}
                   type="button"
                   onClick={() => onPageChange(p)}
-                  className={`w-7 h-7 rounded text-[12px] font-bold flex items-center justify-center transition-colors cursor-pointer ${
+                  className={`w-7 h-7 rounded-md text-[12px] font-medium flex items-center justify-center transition-colors cursor-pointer ${
                     isCurrent
-                      ? 'bg-[#0b1c30] text-[#f8f9ff]'
-                      : 'hover:bg-[#e5eeff] text-[#0b1c30]'
+                      ? 'bg-slate-900 text-white'
+                      : 'hover:bg-slate-100 text-slate-600'
                   }`}
                 >
                   {p}
@@ -402,11 +401,11 @@ export default function ConsignmentsTable({
 
             {displayTotalPages > 3 && (
               <>
-                <span className="px-1 text-[#565e74]">…</span>
+                <span className="px-1 text-slate-400">…</span>
                 <button
                   type="button"
                   onClick={() => onPageChange(totalPages)}
-                  className="w-7 h-7 rounded hover:bg-[#e5eeff] text-[#0b1c30] text-[12px] font-semibold flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-7 h-7 rounded-md hover:bg-slate-100 text-slate-600 text-[12px] font-medium flex items-center justify-center transition-colors cursor-pointer"
                 >
                   {displayTotalPages}
                 </button>
@@ -417,9 +416,9 @@ export default function ConsignmentsTable({
               type="button"
               disabled={page >= totalPages}
               onClick={() => onPageChange(page + 1)}
-              className="p-1 rounded bg-[#eff4ff] text-[#565e74] hover:text-[#0b1c30] disabled:opacity-40 transition-colors cursor-pointer disabled:cursor-not-allowed"
+              className="p-1 rounded-md border border-slate-200 bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-50 disabled:opacity-40 transition-colors cursor-pointer disabled:cursor-not-allowed"
             >
-              <AppIcon name="chevron_right" className="text-[18px]" />
+              <AppIcon name="chevron_right" className="text-[16px]" />
             </button>
           </div>
         </div>
