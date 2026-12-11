@@ -26,15 +26,14 @@ const COPY = {
     brandSubtitle: 'AI Logistics Dispatch',
     support: 'Support',
     backHome: 'Back to Home',
-    badge: 'Fast Setup • 100 Free Extractions',
-    title: 'Create your Merchant Account',
-    subtitle: 'Automate address extraction and Steadfast bookings seamlessly.',
+    title: 'Create account',
+    subtitle: 'Set up your merchant workspace',
     fullNameLabel: 'Full Name',
     fullNamePlaceholder: 'Tanvir Ahmed',
     shopNameLabel: 'Business Name',
-    shopNamePlaceholder: 'e.g. Dhaka Trends',
+    shopNamePlaceholder: 'Dhaka Trends',
     emailLabel: 'Work Email',
-    emailPlaceholder: 'merchant@brand.com',
+    emailPlaceholder: 'name@company.com',
     passwordLabel: 'Password',
     passwordPlaceholder: '••••••••••••',
     confirmPasswordLabel: 'Confirm Password',
@@ -76,15 +75,14 @@ const COPY = {
     brandSubtitle: 'এআই লজিস্টিকস ডিসপ্যাচ',
     support: 'সাপোর্ট',
     backHome: 'হোমে ফিরুন',
-    badge: 'দ্রুত সেটআপ • ১০০ ফ্রি এক্সট্র্যাকশন',
-    title: 'মার্চেন্ট অ্যাকাউন্ট তৈরি করুন',
-    subtitle: 'স্বয়ংক্রিয় ঠিকানা এক্সট্র্যাকশন এবং স্টেডফাস্ট বুকিং শুরু করুন সহজেই।',
+    title: 'অ্যাকাউন্ট তৈরি করুন',
+    subtitle: 'আপনার মার্চেন্ট ওয়ার্কস্পেস সেটআপ করুন',
     fullNameLabel: 'পূর্ণ নাম',
     fullNamePlaceholder: 'তানভীর আহমেদ',
     shopNameLabel: 'ব্যবসার নাম',
-    shopNamePlaceholder: 'যেমন: ঢাকা ট্রেন্ডস',
-    emailLabel: 'কাজের ইমেইল',
-    emailPlaceholder: 'merchant@brand.com',
+    shopNamePlaceholder: 'ঢাকা ট্রেন্ডস',
+    emailLabel: 'অফিসিয়াল ইমেইল',
+    emailPlaceholder: 'name@company.com',
     passwordLabel: 'পাসওয়ার্ড',
     passwordPlaceholder: '••••••••••••',
     confirmPasswordLabel: 'পাসওয়ার্ড নিশ্চিত করুন',
@@ -257,12 +255,12 @@ export default function RegisterPage() {
             : 'text-[#3c4a3d] font-medium';
 
   const inputBaseClass =
-    'w-full h-11 rounded-lg bg-[#eff4ff] border text-[#0b1c30] placeholder:text-[#6c7b6c] text-[14px] leading-5 focus:bg-white focus:outline-none focus:ring-2 transition-all';
+    'w-full h-11 rounded-xl bg-[#eff4ff] border text-[#0b1c30] placeholder:text-[#94a3b8] text-sm focus:bg-white focus:outline-none focus:ring-2 transition-all';
 
   const getInputStateClass = (field: RegistrationField) =>
     errors[field]
       ? 'border-[#ba1a1a] bg-[#fff8f7] focus:border-[#ba1a1a] focus:ring-[#ba1a1a]/20'
-      : 'border-[#dce9ff]/70 focus:border-[#0059bb] focus:ring-[#0059bb]/20';
+      : 'border-transparent focus:border-[#00d166] focus:ring-[#00d166]/30';
 
   const showPasswordChecklist = passwordFocused || values.password.length > 0;
   const confirmMatches =
@@ -346,25 +344,24 @@ export default function RegisterPage() {
 
       {/* Main Content */}
       <main className="w-full flex-1 flex flex-col items-center justify-center pt-24 pb-10 px-4 sm:px-6">
-        <div className="w-full max-w-[440px] mx-auto flex flex-col items-center">
-          {/* Hero Heading */}
-          <div className="text-center mb-6 flex flex-col items-center gap-1.5">
-            <div className="inline-flex items-center gap-2 bg-[#eff4ff] border border-[#dce9ff] px-3 py-1 rounded-full shadow-2xs mb-1">
-              <span className="w-2 h-2 rounded-full bg-[#00d166] animate-pulse" />
-              <span className="text-[12px] font-semibold tracking-[0.02em] text-[#3c4a3d]">
-                {t.badge}
-              </span>
+        <div className="w-full max-w-[440px] mx-auto">
+          {/* Registration Card (aligned with Login card) */}
+          <div className="w-full bg-white rounded-2xl shadow-[0_12px_40px_-10px_rgba(11,28,48,0.08)] border border-slate-100 p-7 sm:p-9 flex flex-col">
+            {/* Card Header */}
+            <div className="flex flex-col items-center text-center mb-6">
+              <div className="w-14 h-14 rounded-2xl bg-[#eff4ff] flex items-center justify-center text-[#006d32] mb-3 shadow-xs relative">
+                <AppIcon name="local_shipping" className="text-[32px]" />
+                <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-[#00d166] rounded-full flex items-center justify-center text-[#00210b] text-[10px] font-bold shadow-xs">
+                  <AppIcon name="bolt" className="text-[11px] font-bold" />
+                </span>
+              </div>
+              <h1 className="text-2xl sm:text-[26px] font-bold text-[#0b1c30] tracking-tight">
+                {t.title}
+              </h1>
+              <p className="text-sm text-[#475569] mt-1.5 max-w-sm">
+                {t.subtitle}
+              </p>
             </div>
-            <h1 className="text-[28px] sm:text-[32px] leading-[1.2] tracking-[-0.02em] font-bold text-[#0b1c30]">
-              {t.title}
-            </h1>
-            <p className="text-[14px] leading-5 text-[#3c4a3d] max-w-sm mt-1">
-              {t.subtitle}
-            </p>
-          </div>
-
-          {/* Registration Card */}
-          <div className="w-full bg-white rounded-2xl shadow-[0_12px_36px_-10px_rgba(11,28,48,0.10)] border border-[#bbcbb9]/35 p-6 sm:p-8 flex flex-col">
             {serverError && (
               <div
                 role="alert"
@@ -698,44 +695,44 @@ export default function RegisterPage() {
                 id="create-account-btn"
                 type="submit"
                 disabled={status !== 'idle'}
-                className={`w-full h-11 rounded-lg text-[15px] font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.99] shadow-md mt-1 cursor-pointer disabled:cursor-not-allowed ${
+                className={`w-full h-11 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.99] shadow-md mt-1 cursor-pointer disabled:cursor-not-allowed ${
                   status === 'success'
                     ? 'bg-[#006d32] text-white shadow-[#006d32]/25'
-                    : 'bg-[#00d166] hover:bg-[#00be5c] text-[#00210b] shadow-[#00d166]/25 disabled:opacity-75'
+                    : 'bg-[#00d166] hover:bg-[#00b858] text-[#00210b] shadow-emerald-500/20 disabled:opacity-75'
                 }`}
               >
                 {status === 'submitting' && (
                   <>
-                    <AppIcon name="sync" className="animate-spin text-[20px]" />
+                    <AppIcon name="sync" className="animate-spin text-[18px]" />
                     <span>{t.ctaSubmitting}</span>
                   </>
                 )}
                 {status === 'success' && (
                   <>
-                    <AppIcon name="check_circle" className="text-[20px]" />
+                    <AppIcon name="check_circle" className="text-[18px]" />
                     <span>{t.ctaSuccess}</span>
                   </>
                 )}
                 {status === 'idle' && (
                   <>
                     <span>{t.ctaIdle}</span>
-                    <AppIcon name="arrow_forward" className="text-[20px]" />
+                    <AppIcon name="arrow_forward" className="text-[18px]" />
                   </>
                 )}
               </button>
             </form>
-          </div>
 
-          {/* Bottom Sign In */}
-          <div className="mt-5 text-center flex flex-col items-center gap-2">
-            <div className="flex items-center gap-1.5 text-[14px]">
-              <span className="text-[#3c4a3d]">{t.alreadyHaveAccount}</span>
-              <Link
-                href="/login"
-                className="text-[#0059bb] hover:text-[#0b1c30] font-bold hover:underline transition-colors"
-              >
-                {t.signIn}
-              </Link>
+            {/* Bottom Sign In */}
+            <div className="mt-6 text-center pt-1">
+              <p className="text-sm text-[#475569]">
+                {t.alreadyHaveAccount}{' '}
+                <Link
+                  href="/login"
+                  className="font-semibold text-[#006d32] hover:text-[#0b1c30] underline underline-offset-4 decoration-[#00d166] transition-colors ml-1"
+                >
+                  {t.signIn}
+                </Link>
+              </p>
             </div>
           </div>
         </div>
