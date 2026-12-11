@@ -1,12 +1,23 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { LANDING_COPY } from '@/data/landingTranslations';
 
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [lang, setLang] = useState<'EN' | 'BN'>('EN');
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    const rafId = window.requestAnimationFrame(onScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
 
   const t = LANDING_COPY[lang];
 
@@ -19,10 +30,14 @@ export default function LandingPage() {
       {/* =========================================================================
           NAVIGATION HEADER
           ========================================================================= */}
-      <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-brand-border shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <header
+        className={`sticky top-0 z-50 w-full nav-elevated-glass ${
+          scrolled ? 'nav-elevated-glass-scrolled' : ''
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-4">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
+          <Link href="/" className="flex items-center gap-3 group shrink-0">
             <div className="w-10 h-10 rounded-xl bg-brand-green text-brand-dark flex items-center justify-center shadow-md shadow-brand-green/20 group-hover:scale-105 transition-transform">
               <span className="material-symbols-outlined text-2xl font-bold">local_shipping</span>
             </div>
@@ -37,37 +52,57 @@ export default function LandingPage() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-sm font-medium text-brand-muted hover:text-brand-dark transition-colors">
-              {t.navFeatures}
+          <nav className="hidden lg:flex items-center justify-center gap-1 xl:gap-1.5">
+            <a
+              href="#features"
+              className="nav-glass-item group h-10 px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-slate-600 leading-none whitespace-nowrap focus:outline-none"
+            >
+              <span>{t.navFeatures}</span>
             </a>
-            <a href="#how-it-works" className="text-sm font-medium text-brand-muted hover:text-brand-dark transition-colors">
-              {t.navHowItWorks}
+            <a
+              href="#how-it-works"
+              className="nav-glass-item group h-10 px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-slate-600 leading-none whitespace-nowrap focus:outline-none"
+            >
+              <span>{t.navHowItWorks}</span>
             </a>
-            <a href="#pricing" className="text-sm font-medium text-brand-muted hover:text-brand-dark transition-colors flex items-center gap-1.5">
-              {t.navPricing}
-              <span className="bg-blue-50 text-brand-blue text-[11px] font-semibold px-2 py-0.5 rounded-full border border-blue-200">
+            <a
+              href="#pricing"
+              className="nav-glass-item group h-10 px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-slate-600 leading-none whitespace-nowrap focus:outline-none"
+            >
+              <span>{t.navPricing}</span>
+              <span className="nav-free-badge inline-flex items-center h-5 px-2 rounded-full text-[10.5px] font-bold leading-none">
                 {t.navFreeTier}
               </span>
             </a>
-            <a href="#integration" className="text-sm font-medium text-brand-muted hover:text-brand-dark transition-colors flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
-              {t.navSteadfast}
+            <a
+              href="#integration"
+              className="nav-glass-item group h-10 px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-slate-600 leading-none whitespace-nowrap focus:outline-none"
+            >
+              <span className="relative flex h-2 w-2 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-green opacity-60"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-green"></span>
+              </span>
+              <span>{t.navSteadfast}</span>
             </a>
-            <a href="#contact" className="text-sm font-medium text-brand-muted hover:text-brand-dark transition-colors">
-              {t.navContact}
+            <a
+              href="#contact"
+              className="nav-glass-item group h-10 px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-[13.5px] font-semibold text-slate-600 leading-none whitespace-nowrap focus:outline-none"
+            >
+              <span>{t.navContact}</span>
             </a>
           </nav>
 
           {/* Right CTAs */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 shrink-0">
             {/* Language Switcher */}
-            <div className="hidden sm:flex items-center bg-slate-100 rounded-lg p-1 text-xs font-semibold text-slate-600 border border-slate-200">
+            <div className="hidden sm:inline-flex items-center h-10 p-1 rounded-xl bg-slate-100/75 backdrop-blur-md border border-slate-200/80 shadow-[inset_0_1px_2px_rgba(15,23,42,0.05)]">
               <button
                 type="button"
                 onClick={() => setLang('EN')}
-                className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
-                  lang === 'EN' ? 'bg-white text-brand-dark shadow-xs font-bold' : 'hover:text-brand-dark'
+                className={`h-8 px-3 rounded-lg inline-flex items-center justify-center text-xs font-semibold leading-none whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                  lang === 'EN'
+                    ? 'bg-white/95 text-brand-dark font-bold shadow-[0_2px_8px_-2px_rgba(15,23,42,0.12),inset_0_1px_0_#fff] ring-1 ring-slate-200/70'
+                    : 'text-slate-500 hover:text-brand-dark hover:bg-white/60'
                 }`}
               >
                 EN
@@ -75,34 +110,40 @@ export default function LandingPage() {
               <button
                 type="button"
                 onClick={() => setLang('BN')}
-                className={`px-2.5 py-1 rounded transition-colors cursor-pointer font-bangla ${
-                  lang === 'BN' ? 'bg-white text-brand-dark shadow-xs font-bold' : 'hover:text-brand-dark'
+                className={`h-8 px-3 rounded-lg inline-flex items-center justify-center text-xs font-semibold leading-none whitespace-nowrap transition-all duration-200 cursor-pointer font-bangla ${
+                  lang === 'BN'
+                    ? 'bg-white/95 text-brand-dark font-bold shadow-[0_2px_8px_-2px_rgba(15,23,42,0.12),inset_0_1px_0_#fff] ring-1 ring-slate-200/70'
+                    : 'text-slate-500 hover:text-brand-dark hover:bg-white/60'
                 }`}
               >
                 বাংলা
               </button>
             </div>
 
+            <span aria-hidden="true" className="hidden lg:block h-5 w-px bg-slate-200/90 mx-0.5" />
+
             <Link
               href="/login"
-              className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-semibold text-brand-dark hover:text-brand-blue hover:bg-slate-100 rounded-xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0"
+              className="nav-glass-login hidden lg:inline-flex items-center justify-center h-10 px-4 rounded-xl text-sm font-semibold text-brand-dark leading-none whitespace-nowrap focus:outline-none"
             >
-              {t.navLogin}
+              <span>{t.navLogin}</span>
             </Link>
 
             <Link
               href="/register"
-              className="bg-brand-green hover:bg-brand-green-hover text-brand-dark font-bold text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-md shadow-brand-green/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-1.5 sm:gap-2"
+              className="nav-glass-cta group h-10 px-4 sm:px-5 rounded-xl inline-flex items-center justify-center gap-1.5 sm:gap-2 font-bold text-sm text-brand-dark leading-none whitespace-nowrap focus:outline-none"
             >
-              <span>{t.navGetStarted}</span>
-              <span className="material-symbols-outlined text-base">arrow_forward</span>
+              <span className="relative z-10">{t.navGetStarted}</span>
+              <span className="material-symbols-outlined text-[18px] relative z-10 transition-transform duration-200 group-hover:translate-x-0.5">
+                arrow_forward
+              </span>
             </Link>
 
             {/* Mobile Hamburger Button */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none"
+              className="h-10 w-10 rounded-xl nav-glass-login inline-flex lg:hidden items-center justify-center text-slate-700 cursor-pointer focus:outline-none"
               aria-label="Toggle navigation menu"
             >
               <span className="material-symbols-outlined text-2xl">
@@ -114,55 +155,57 @@ export default function LandingPage() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-white border-b border-brand-border px-4 pt-3 pb-6 space-y-3 shadow-lg animate-in fade-in duration-200">
-            <nav className="flex flex-col space-y-2.5">
+          <div className="lg:hidden bg-white/90 backdrop-blur-xl border-b border-slate-200/80 px-4 pt-3 pb-5 space-y-3 shadow-xl animate-in fade-in duration-200">
+            <nav className="flex flex-col space-y-1.5">
               <a
                 href="#features"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-medium text-slate-700 hover:text-brand-dark py-1.5 border-b border-slate-100"
+                className="nav-glass-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700"
               >
-                {t.navFeatures}
+                <span>{t.navFeatures}</span>
               </a>
               <a
                 href="#how-it-works"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-medium text-slate-700 hover:text-brand-dark py-1.5 border-b border-slate-100"
+                className="nav-glass-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700"
               >
-                {t.navHowItWorks}
+                <span>{t.navHowItWorks}</span>
               </a>
               <a
                 href="#pricing"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-medium text-slate-700 hover:text-brand-dark py-1.5 border-b border-slate-100 flex items-center justify-between"
+                className="nav-glass-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700"
               >
                 <span>{t.navPricing}</span>
-                <span className="bg-blue-50 text-brand-blue text-[11px] font-semibold px-2 py-0.5 rounded-full border border-blue-200">
+                <span className="nav-free-badge inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-none">
                   {t.navFreeTier}
                 </span>
               </a>
               <a
                 href="#integration"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-medium text-slate-700 hover:text-brand-dark py-1.5 border-b border-slate-100 flex items-center gap-2"
+                className="nav-glass-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700"
               >
-                <span className="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
-                {t.navSteadfast}
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
+                  <span>{t.navSteadfast}</span>
+                </span>
               </a>
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-medium text-slate-700 hover:text-brand-dark py-1.5"
+                className="nav-glass-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700"
               >
-                {t.navContact}
+                <span>{t.navContact}</span>
               </a>
             </nav>
-            <div className="pt-2 flex items-center justify-between border-t border-slate-100">
-              <div className="flex items-center bg-slate-100 rounded-lg p-1 text-xs font-semibold text-slate-600 border border-slate-200">
+            <div className="pt-3 flex items-center justify-between border-t border-slate-200/70">
+              <div className="inline-flex items-center h-10 p-1 rounded-xl bg-slate-100/80 border border-slate-200/80">
                 <button
                   type="button"
                   onClick={() => setLang('EN')}
-                  className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
-                    lang === 'EN' ? 'bg-white text-brand-dark shadow-xs font-bold' : ''
+                  className={`h-8 px-3 rounded-lg inline-flex items-center justify-center text-xs font-semibold leading-none transition-all cursor-pointer ${
+                    lang === 'EN' ? 'bg-white text-brand-dark shadow-xs font-bold' : 'text-slate-600'
                   }`}
                 >
                   EN
@@ -170,8 +213,8 @@ export default function LandingPage() {
                 <button
                   type="button"
                   onClick={() => setLang('BN')}
-                  className={`px-2.5 py-1 rounded transition-colors cursor-pointer font-bangla ${
-                    lang === 'BN' ? 'bg-white text-brand-dark shadow-xs font-bold' : ''
+                  className={`h-8 px-3 rounded-lg inline-flex items-center justify-center text-xs font-semibold leading-none transition-all cursor-pointer font-bangla ${
+                    lang === 'BN' ? 'bg-white text-brand-dark shadow-xs font-bold' : 'text-slate-600'
                   }`}
                 >
                   বাংলা
@@ -179,9 +222,10 @@ export default function LandingPage() {
               </div>
               <Link
                 href="/login"
-                className="text-sm font-semibold text-brand-dark hover:text-brand-blue px-3 py-1.5 rounded-lg hover:bg-slate-100 transition-all"
+                onClick={() => setMobileMenuOpen(false)}
+                className="nav-glass-login inline-flex items-center justify-center h-10 px-4 rounded-xl text-sm font-semibold text-brand-dark leading-none"
               >
-                {t.navLogin}
+                <span>{t.navLogin}</span>
               </Link>
             </div>
           </div>
