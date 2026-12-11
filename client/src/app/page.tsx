@@ -505,138 +505,165 @@ export default function LandingPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
             {/* Free Tier */}
-            <div className="bg-white rounded-3xl p-8 border border-brand-border shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-xl font-bold text-brand-dark">{t.tier1Name}</span>
-                  <span className="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full">
+            <div className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.03)] hover:border-slate-300 transition-colors flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-[16px] font-semibold tracking-[-0.01em] text-slate-900">
+                    {t.tier1Name}
+                  </h3>
+                  <span className="text-[11px] font-medium text-slate-500 bg-slate-100/90 border border-slate-200/70 px-2.5 py-0.5 rounded-md whitespace-nowrap">
                     {t.tier1Tag}
                   </span>
                 </div>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-extrabold text-brand-dark">{t.tier1Price}</span>
-                  <span className="text-sm font-semibold text-brand-muted">{t.perMonth}</span>
+                <div className="mt-4 flex items-baseline gap-1">
+                  <span className="text-[36px] leading-none font-bold tracking-[-0.03em] text-slate-900 tabular-nums">
+                    {t.tier1Price}
+                  </span>
+                  <span className="text-[13px] font-medium text-slate-400">
+                    {t.perMonth}
+                  </span>
                 </div>
-                <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                <p className="mt-3 text-[13.5px] text-slate-500 leading-relaxed">
                   {t.tier1Desc}
                 </p>
-                <ul className="pt-5 space-y-3 text-xs sm:text-sm text-slate-700 border-t border-slate-100">
-                  <li className="flex items-center gap-2">
-                    <AppIcon name="check" className="text-brand-green text-base" />
-                    <span><strong>{t.tier1F1Bold}</strong> {t.tier1F1Rest}</span>
+                <ul className="mt-6 pt-6 border-t border-slate-100 space-y-3 text-[13.5px] text-slate-600">
+                  <li className="flex items-start gap-2.5">
+                    <AppIcon name="check" className="text-slate-400 text-[16px] mt-0.5 shrink-0" />
+                    <span>
+                      <strong className="font-semibold text-slate-800">{t.tier1F1Bold}</strong>{' '}
+                      {t.tier1F1Rest}
+                    </span>
                   </li>
-                  <li className="flex items-center gap-2">
-                    <AppIcon name="check" className="text-brand-green text-base" />
+                  <li className="flex items-start gap-2.5">
+                    <AppIcon name="check" className="text-slate-400 text-[16px] mt-0.5 shrink-0" />
                     <span>{t.tier1F2}</span>
                   </li>
-                  <li className="flex items-center gap-2">
-                    <AppIcon name="check" className="text-brand-green text-base" />
+                  <li className="flex items-start gap-2.5">
+                    <AppIcon name="check" className="text-slate-400 text-[16px] mt-0.5 shrink-0" />
                     <span>{t.tier1F3}</span>
                   </li>
-                  <li className="flex items-center gap-2">
-                    <AppIcon name="check" className="text-brand-green text-base" />
+                  <li className="flex items-start gap-2.5">
+                    <AppIcon name="check" className="text-slate-400 text-[16px] mt-0.5 shrink-0" />
                     <span>{t.tier1F4}</span>
                   </li>
                 </ul>
               </div>
               <Link
                 href="/register"
-                className="mt-8 w-full bg-slate-100 hover:bg-slate-200 text-brand-dark font-bold text-sm py-3 rounded-xl transition-colors text-center block"
+                className="mt-8 w-full h-10 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200/90 hover:border-slate-300 font-semibold text-[13.5px] transition-colors inline-flex items-center justify-center"
               >
                 {t.tier1Cta}
               </Link>
             </div>
 
             {/* Pro Tier (Popular) */}
-            <div className="bg-white rounded-3xl p-8 border-2 border-brand-green shadow-xl flex flex-col justify-between relative transform md:-translate-y-2">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-green text-brand-dark text-xs uppercase px-4 py-1 rounded-full font-black tracking-wide shadow-sm whitespace-nowrap">
-                {t.tier2Ribbon}
-              </div>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-xl font-bold text-brand-dark">{t.tier2Name}</span>
-                  <span className="bg-emerald-50 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full border border-emerald-200">
-                    {t.tier2Tag}
+            <div className="relative bg-white rounded-2xl p-6 sm:p-7 border border-emerald-600/50 ring-1 ring-emerald-600/15 shadow-[0_12px_32px_-12px_rgba(15,23,42,0.10)] flex flex-col justify-between overflow-hidden">
+              <div className="absolute inset-x-0 top-0 h-[3px] bg-emerald-600" aria-hidden="true" />
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-[16px] font-semibold tracking-[-0.01em] text-slate-900">
+                    {t.tier2Name}
+                  </h3>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded-md whitespace-nowrap">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    {t.tier2Ribbon}
                   </span>
                 </div>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-extrabold text-brand-dark">{t.tier2Price}</span>
-                  <span className="text-sm font-semibold text-brand-muted">{t.perMonth}</span>
+                <div className="mt-4 flex items-baseline gap-1">
+                  <span className="text-[36px] leading-none font-bold tracking-[-0.03em] text-slate-900 tabular-nums">
+                    {t.tier2Price}
+                  </span>
+                  <span className="text-[13px] font-medium text-slate-400">
+                    {t.perMonth}
+                  </span>
                 </div>
-                <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                <p className="mt-3 text-[13.5px] text-slate-500 leading-relaxed">
                   {t.tier2Desc}
                 </p>
-                <ul className="pt-5 space-y-3 text-xs sm:text-sm text-slate-700 border-t border-slate-100">
-                  <li className="flex items-center gap-2">
-                    <AppIcon name="check" className="text-brand-green text-base" />
-                    <span><strong>{t.tier2F1Bold}</strong> {t.tier2F1Rest}</span>
+                <ul className="mt-6 pt-6 border-t border-slate-100 space-y-3 text-[13.5px] text-slate-600">
+                  <li className="flex items-start gap-2.5">
+                    <AppIcon name="check" className="text-emerald-600 text-[16px] mt-0.5 shrink-0" />
+                    <span>
+                      <strong className="font-semibold text-slate-900">{t.tier2F1Bold}</strong>{' '}
+                      {t.tier2F1Rest}
+                    </span>
                   </li>
-                  <li className="flex items-center gap-2">
-                    <AppIcon name="check" className="text-brand-green text-base" />
+                  <li className="flex items-start gap-2.5">
+                    <AppIcon name="check" className="text-emerald-600 text-[16px] mt-0.5 shrink-0" />
                     <span>{t.tier2F2}</span>
                   </li>
-                  <li className="flex items-center gap-2">
-                    <AppIcon name="check" className="text-brand-green text-base" />
+                  <li className="flex items-start gap-2.5">
+                    <AppIcon name="check" className="text-emerald-600 text-[16px] mt-0.5 shrink-0" />
                     <span>{t.tier2F3}</span>
                   </li>
-                  <li className="flex items-center gap-2">
-                    <AppIcon name="check" className="text-brand-green text-base" />
+                  <li className="flex items-start gap-2.5">
+                    <AppIcon name="check" className="text-emerald-600 text-[16px] mt-0.5 shrink-0" />
                     <span>{t.tier2F4}</span>
                   </li>
-                  <li className="flex items-center gap-2">
-                    <AppIcon name="check" className="text-brand-green text-base" />
+                  <li className="flex items-start gap-2.5">
+                    <AppIcon name="check" className="text-emerald-600 text-[16px] mt-0.5 shrink-0" />
                     <span>{t.tier2F5}</span>
                   </li>
                 </ul>
               </div>
               <Link
                 href="/register"
-                className="mt-8 w-full bg-brand-green hover:bg-brand-green-hover text-brand-dark font-extrabold text-sm py-3 rounded-xl shadow-md shadow-brand-green/25 transition-all text-center block"
+                className="mt-8 w-full h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[13.5px] shadow-xs transition-colors inline-flex items-center justify-center gap-1.5"
               >
-                {t.tier2Cta}
+                <span>{t.tier2Cta}</span>
+                <AppIcon name="arrow_forward" className="text-[16px]" />
               </Link>
             </div>
 
             {/* Scale Tier */}
-            <div className="bg-white rounded-3xl p-8 border border-brand-border shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-xl font-bold text-brand-dark">{t.tier3Name}</span>
-                  <span className="bg-blue-50 text-brand-blue text-xs font-bold px-3 py-1 rounded-full border border-blue-200">
+            <div className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.03)] hover:border-slate-300 transition-colors flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-[16px] font-semibold tracking-[-0.01em] text-slate-900">
+                    {t.tier3Name}
+                  </h3>
+                  <span className="text-[11px] font-medium text-slate-500 bg-slate-100/90 border border-slate-200/70 px-2.5 py-0.5 rounded-md whitespace-nowrap">
                     {t.tier3Tag}
                   </span>
                 </div>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-extrabold text-brand-dark">{t.tier3Price}</span>
-                  <span className="text-sm font-semibold text-brand-muted">{t.perMonth}</span>
+                <div className="mt-4 flex items-baseline gap-1">
+                  <span className="text-[36px] leading-none font-bold tracking-[-0.03em] text-slate-900 tabular-nums">
+                    {t.tier3Price}
+                  </span>
+                  <span className="text-[13px] font-medium text-slate-400">
+                    {t.perMonth}
+                  </span>
                 </div>
-                <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                <p className="mt-3 text-[13.5px] text-slate-500 leading-relaxed">
                   {t.tier3Desc}
                 </p>
-                <ul className="pt-5 space-y-3 text-xs sm:text-sm text-slate-700 border-t border-slate-100">
-                  <li className="flex items-center gap-2">
-                    <AppIcon name="check" className="text-brand-green text-base" />
-                    <span><strong>{t.tier3F1Bold}</strong> {t.tier3F1Rest}</span>
+                <ul className="mt-6 pt-6 border-t border-slate-100 space-y-3 text-[13.5px] text-slate-600">
+                  <li className="flex items-start gap-2.5">
+                    <AppIcon name="check" className="text-slate-400 text-[16px] mt-0.5 shrink-0" />
+                    <span>
+                      <strong className="font-semibold text-slate-800">{t.tier3F1Bold}</strong>{' '}
+                      {t.tier3F1Rest}
+                    </span>
                   </li>
-                  <li className="flex items-center gap-2">
-                    <AppIcon name="check" className="text-brand-green text-base" />
+                  <li className="flex items-start gap-2.5">
+                    <AppIcon name="check" className="text-slate-400 text-[16px] mt-0.5 shrink-0" />
                     <span>{t.tier3F2}</span>
                   </li>
-                  <li className="flex items-center gap-2">
-                    <AppIcon name="check" className="text-brand-green text-base" />
+                  <li className="flex items-start gap-2.5">
+                    <AppIcon name="check" className="text-slate-400 text-[16px] mt-0.5 shrink-0" />
                     <span>{t.tier3F3}</span>
                   </li>
-                  <li className="flex items-center gap-2">
-                    <AppIcon name="check" className="text-brand-green text-base" />
+                  <li className="flex items-start gap-2.5">
+                    <AppIcon name="check" className="text-slate-400 text-[16px] mt-0.5 shrink-0" />
                     <span>{t.tier3F4}</span>
                   </li>
                 </ul>
               </div>
               <a
                 href="#contact"
-                className="mt-8 w-full bg-slate-100 hover:bg-slate-200 text-brand-dark font-bold text-sm py-3 rounded-xl transition-colors text-center block"
+                className="mt-8 w-full h-10 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200/90 hover:border-slate-300 font-semibold text-[13.5px] transition-colors inline-flex items-center justify-center"
               >
                 {t.tier3Cta}
               </a>
