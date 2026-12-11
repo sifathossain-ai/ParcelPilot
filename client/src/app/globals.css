@@ -81,3 +81,205 @@ html, body {
 .font-bangla {
   font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
 }
+
+/* Frosted Glass Navigation Pills & Buttons */
+.nav-glass-item {
+  position: relative;
+  border: 1px solid transparent;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-glass-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(241, 245, 249, 0.65) 55%,
+    rgba(224, 242, 254, 0.45) 100%
+  );
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nav-glass-item > * {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-glass-item:hover,
+.nav-glass-item:focus-visible {
+  color: var(--brand-dark);
+  background-color: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 8px 20px -8px rgba(15, 23, 42, 0.14),
+    0 0 0 1px rgba(148, 163, 184, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  transform: translateY(-1px);
+}
+
+.nav-glass-item:hover::before,
+.nav-glass-item:focus-visible::before {
+  opacity: 1;
+}
+
+.nav-glass-item:active {
+  transform: translateY(0);
+}
+
+.nav-glass-login {
+  position: relative;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-glass-login:hover,
+.nav-glass-login:focus-visible {
+  color: var(--brand-blue);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(239, 246, 255, 0.78) 100%
+  );
+  border-color: rgba(0, 112, 234, 0.28);
+  box-shadow:
+    0 8px 22px -6px rgba(0, 112, 234, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transform: translateY(-1px);
+}
+
+.nav-glass-login:active {
+  transform: translateY(0);
+}
+
+.nav-glass-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #00dc6d 0%, #00c45f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 6px 18px -4px rgba(0, 209, 102, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-glass-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.12) 45%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.nav-glass-cta:hover,
+.nav-glass-cta:focus-visible {
+  background: linear-gradient(135deg, #12e67b 0%, #00b858 100%);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 10px 26px -6px rgba(0, 209, 102, 0.48),
+    0 0 0 1px rgba(0, 209, 102, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  transform: translateY(-1px);
+}
+
+.nav-glass-cta:hover::before,
+.nav-glass-cta:focus-visible::before {
+  opacity: 1;
+}
+
+.nav-glass-cta:active {
+  transform: translateY(0);
+}
+
+/* Elevated Frosted-Glass Navbar Shell */
+.nav-elevated-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(244, 248, 253, 0.56) 100%
+  );
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.8);
+  box-shadow:
+    0 12px 32px -8px rgba(15, 23, 42, 0.11),
+    0 4px 12px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.75);
+  transition:
+    background 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-elevated-glass-scrolled {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(241, 246, 252, 0.62) 100%
+  );
+  border-bottom-color: rgba(186, 200, 218, 0.9);
+  box-shadow:
+    0 18px 40px -10px rgba(15, 23, 42, 0.16),
+    0 6px 16px -3px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Pricing "Free Tier" badge — guarantees crisp white text on hover */
+.nav-free-badge {
+  background-color: rgba(0, 112, 234, 0.1);
+  color: var(--brand-blue);
+  border: 1px solid rgba(59, 130, 246, 0.32);
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-glass-item:hover .nav-free-badge,
+.nav-glass-item:focus-visible .nav-free-badge {
+  background-color: var(--brand-blue);
+  color: #ffffff;
+  border-color: var(--brand-blue);
+  box-shadow: 0 2px 8px -2px rgba(0, 112, 234, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-elevated-glass,
+  .nav-free-badge,
+  .nav-glass-item,
+  .nav-glass-login,
+  .nav-glass-cta {
+    transition: none;
+  }
+  .nav-glass-item:hover,
+  .nav-glass-login:hover,
+  .nav-glass-cta:hover {
+    transform: none;
+  }
+}
