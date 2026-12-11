@@ -236,14 +236,17 @@ export default function LandingPage() {
           ========================================================================= */}
       <section className="py-16 lg:py-20 bg-brand-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
-            <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">
-              {t.problemBadge}
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] leading-tight text-brand-dark font-bold tracking-tight">
-              {t.problemTitle}
-            </h2>
-            <p className="text-sm sm:text-base text-brand-muted">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-12">
+            <div className="space-y-2.5">
+              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                <span className="w-4 h-[2px] bg-brand-green rounded-full" />
+                <span>{t.problemBadge}</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl text-brand-dark font-bold tracking-[-0.025em] leading-tight">
+                {t.problemTitle}
+              </h2>
+            </div>
+            <p className="text-sm sm:text-[15px] text-slate-500 max-w-md leading-relaxed">
               {t.problemDesc}
             </p>
           </div>
@@ -311,14 +314,17 @@ export default function LandingPage() {
           ========================================================================= */}
       <section className="py-20 lg:py-24 bg-white border-y border-brand-border" id="how-it-works">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-2">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-brand-green bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-              {t.howBadge}
-            </span>
-            <h2 className="text-3xl sm:text-4xl text-brand-dark font-extrabold tracking-tight">
-              {t.howTitle}
-            </h2>
-            <p className="text-base text-brand-muted">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-12">
+            <div className="space-y-2.5">
+              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                <span className="w-4 h-[2px] bg-brand-green rounded-full" />
+                <span>{t.howBadge}</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl text-brand-dark font-bold tracking-[-0.025em] leading-tight">
+                {t.howTitle}
+              </h2>
+            </div>
+            <p className="text-sm sm:text-[15px] text-slate-500 max-w-md leading-relaxed">
               {t.howDesc}
             </p>
           </div>
@@ -453,13 +459,16 @@ export default function LandingPage() {
             <div className="absolute -right-20 -top-20 w-80 h-80 bg-brand-green/20 rounded-full blur-3xl pointer-events-none"></div>
 
             <div className="max-w-2xl space-y-4 relative z-10">
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-green">
-                {t.bannerTag}
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-                {t.bannerTitle}
-              </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <div className="space-y-2.5">
+                <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                  <span className="w-4 h-[2px] bg-brand-green rounded-full" />
+                  <span>{t.bannerTag}</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-white leading-tight">
+                  {t.bannerTitle}
+                </h2>
+              </div>
+              <p className="text-slate-300 text-sm sm:text-[15px] leading-relaxed">
                 {t.bannerDesc}
               </p>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
@@ -504,14 +513,17 @@ export default function LandingPage() {
           ========================================================================= */}
       <section className="py-20 lg:py-24 bg-brand-bg" id="pricing">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-2">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-brand-green bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-              {t.pricingBadge}
-            </span>
-            <h2 className="text-3xl sm:text-4xl text-brand-dark font-extrabold tracking-tight">
-              {t.pricingTitle}
-            </h2>
-            <p className="text-base text-brand-muted">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-14">
+            <div className="space-y-2.5">
+              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                <span className="w-4 h-[2px] bg-brand-green rounded-full" />
+                <span>{t.pricingBadge}</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl text-brand-dark font-bold tracking-[-0.025em] leading-tight">
+                {t.pricingTitle}
+              </h2>
+            </div>
+            <p className="text-sm sm:text-[15px] text-slate-500 max-w-md leading-relaxed">
               {t.pricingDesc}
             </p>
           </div>
@@ -666,14 +678,17 @@ export default function LandingPage() {
             <div className="absolute -top-24 -right-24 w-80 h-80 bg-brand-green/20 rounded-full blur-3xl pointer-events-none"></div>
             <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
 
-            <div className="relative z-10 max-w-2xl space-y-6">
-              <span className="text-xs font-black uppercase tracking-widest text-brand-green">
-                {t.ctaTag}
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
-                {t.ctaTitle}
-              </h2>
-              <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
+            <div className="relative z-10 max-w-2xl space-y-5">
+              <div className="space-y-2.5">
+                <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                  <span className="w-4 h-[2px] bg-brand-green rounded-full" />
+                  <span>{t.ctaTag}</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-white leading-tight">
+                  {t.ctaTitle}
+                </h2>
+              </div>
+              <p className="text-slate-300 text-sm sm:text-[15px] leading-relaxed">
                 {t.ctaDesc}
               </p>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
