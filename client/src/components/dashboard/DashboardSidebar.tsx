@@ -53,12 +53,17 @@ export default function DashboardSidebar({
         {/* Top Brand Bar */}
         <div className="h-14 px-4 flex items-center border-b border-slate-800/80">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
-              <AppIcon name="local_shipping" className="text-[16px]" />
+            <div className="w-8 h-8 rounded-xl bg-brand-green text-brand-dark flex items-center justify-center shadow-md shadow-brand-green/20 group-hover:scale-105 transition-transform">
+              <AppIcon name="local_shipping" className="text-[18px] font-bold" />
             </div>
-            <span className="text-[16px] font-semibold text-white tracking-tight leading-none">
-              ParcelPilot
-            </span>
+            <div className="flex flex-col">
+              <span className="text-[17px] font-extrabold tracking-tight text-white leading-none font-sans">
+                Parcel<span className="text-brand-green">Pilot</span>
+              </span>
+              <span className="text-[9.5px] font-semibold tracking-wider text-slate-400 uppercase mt-0.5">
+                Logistics AI BD
+              </span>
+            </div>
           </Link>
         </div>
 

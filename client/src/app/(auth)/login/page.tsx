@@ -1,6 +1,7 @@
 'use client';
 
 import AppIcon from '@/components/ui/AppIcon';
+import PublicNavbar from '@/components/layout/PublicNavbar';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -193,81 +194,20 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f9ff] text-[#0b1c30] flex flex-col justify-between selection:bg-[#00d166] selection:text-[#00210b] font-sans relative overflow-x-hidden">
+    <div
+      className={`min-h-screen bg-[#f8f9ff] text-[#0b1c30] flex flex-col justify-between selection:bg-[#00d166] selection:text-[#00210b] font-sans relative ${
+        lang === 'BN' ? 'font-bangla' : ''
+      }`}
+    >
       {/* =========================================================================
-          FIXED TOP NAVIGATION HEADER
+          TOP NAVIGATION HEADER
           ========================================================================= */}
-      <header className="fixed top-0 left-0 w-full z-40 bg-[#f8f9ff]/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-slate-100">
-        <div className="h-16 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Brand Logo & Tagline */}
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-lg bg-[#006d32] flex items-center justify-center text-white shadow-sm transition-transform group-hover:scale-105">
-              <AppIcon name="local_shipping" className="text-[22px]" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[18px] font-bold text-[#0b1c30] leading-none tracking-tight">
-                {t.brandTitle}
-              </span>
-              <span className="text-[12px] font-medium text-[#3c4a3d] leading-none mt-1">
-                {t.brandSubtitle}
-              </span>
-            </div>
-          </Link>
-
-          {/* Right Navigation & Language Switcher */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            {/* Bilingual Switcher Pill */}
-            <div className="flex items-center bg-[#eff4ff] px-1 py-1 rounded-full border border-slate-200/50">
-              <button
-                type="button"
-                onClick={() => setLang('EN')}
-                className={`px-3 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
-                  lang === 'EN'
-                    ? 'bg-white text-[#0b1c30] shadow-xs font-bold'
-                    : 'text-[#3c4a3d] hover:text-[#0b1c30]'
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang('BN')}
-                className={`px-3 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all font-bangla ${
-                  lang === 'BN'
-                    ? 'bg-white text-[#0b1c30] shadow-xs font-bold'
-                    : 'text-[#3c4a3d] hover:text-[#0b1c30]'
-                }`}
-              >
-                বাংলা
-              </button>
-            </div>
-
-            {/* Support Link */}
-            <button
-              type="button"
-              onClick={() => alert(lang === 'EN' ? 'Need help? Contact support at support@parcelpilot.bd or call +880 9612-000000' : 'সহায়তার জন্য ইমেইল করুন: support@parcelpilot.bd অথবা কল করুন: +৮৮০ ৯৬১২-০০০০০০')}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#3c4a3d] hover:text-[#006d32] transition-colors"
-            >
-              <AppIcon name="help" className="text-[18px]" />
-              <span>{t.support}</span>
-            </button>
-
-            {/* Back to Home Link */}
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0059bb] hover:text-[#0b1c30] transition-colors"
-            >
-              <AppIcon name="arrow_back" className="text-[18px]" />
-              <span>{t.backHome}</span>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <PublicNavbar lang={lang} onLangChange={setLang} variant="login" />
 
       {/* =========================================================================
           MAIN AUTHENTICATION SECTION
           ========================================================================= */}
-      <main className="w-full flex-1 flex flex-col items-center justify-center pt-24 pb-12 px-4 sm:px-6 relative bg-[#f8f9ff]">
+      <main className="w-full flex-1 flex flex-col items-center justify-center py-10 sm:py-12 px-4 sm:px-6 relative bg-[#f8f9ff] overflow-hidden">
         {/* Ambient Logistics Glow Backdrops */}
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[480px] bg-gradient-to-b from-[#64ff92]/20 via-[#dce9ff]/40 to-transparent blur-3xl pointer-events-none rounded-full -z-10" />
         <div className="absolute -bottom-24 right-10 w-96 h-96 bg-[#d8e2ff]/30 blur-3xl pointer-events-none rounded-full -z-10" />

@@ -52,7 +52,7 @@ export default function DashboardTopbar({
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 lg:left-[260px] right-0 h-14 bg-white/95 backdrop-blur-xs border-b border-slate-200/80 z-40 px-4 sm:px-6">
+    <header className="fixed top-0 left-0 lg:left-[260px] right-0 h-14 bg-white/[0.98] backdrop-blur-2xl border-b border-slate-200/90 shadow-[0_4px_16px_-6px_rgba(15,23,42,0.05)] z-40 px-4 sm:px-6">
       <div className="h-full w-full flex items-center justify-between gap-3 sm:gap-4">
         {/* Left: Mobile Menu + Subtle Context Label */}
         <div className="flex items-center gap-2.5 shrink-0">
@@ -68,9 +68,12 @@ export default function DashboardTopbar({
           <button
             type="button"
             onClick={() => onSelectNav('dashboard')}
-            className="hidden sm:inline-flex items-center text-[13px] font-medium text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-2 text-[13px] font-semibold text-slate-600 hover:text-brand-dark transition-colors cursor-pointer"
           >
-            Merchant Portal
+            <span className="w-7 h-7 rounded-lg bg-brand-green text-brand-dark flex items-center justify-center shadow-xs">
+              <AppIcon name="local_shipping" className="text-[16px] font-bold" />
+            </span>
+            <span>Merchant Portal</span>
           </button>
         </div>
 
@@ -101,14 +104,18 @@ export default function DashboardTopbar({
         {/* Right: Language + New Order CTA + Notifications + Avatar */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           {/* Bilingual Switcher */}
-          <div className="hidden sm:flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/60">
+          <div
+            role="group"
+            aria-label="Language switcher"
+            className="hidden sm:inline-flex items-center h-9 p-1 rounded-xl bg-slate-100 border border-slate-200/90 shadow-[inset_0_1px_2px_rgba(15,23,42,0.06)]"
+          >
             <button
               type="button"
               onClick={() => onChangeLang('EN')}
-              className={`px-2.5 py-1 rounded-md text-[12px] font-medium transition-all cursor-pointer ${
+              className={`h-7 px-2.5 rounded-lg inline-flex items-center justify-center text-xs font-semibold leading-none whitespace-nowrap transition-all duration-200 cursor-pointer font-sans ${
                 lang === 'EN'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-900'
+                  ? 'bg-white text-brand-dark font-bold shadow-[0_2px_8px_-2px_rgba(15,23,42,0.12),inset_0_1px_0_#fff] ring-1 ring-slate-200/80'
+                  : 'text-slate-500 hover:text-brand-dark hover:bg-white/70'
               }`}
             >
               EN
@@ -116,10 +123,10 @@ export default function DashboardTopbar({
             <button
               type="button"
               onClick={() => onChangeLang('BN')}
-              className={`px-2.5 py-1 rounded-md text-[12px] font-medium transition-all cursor-pointer font-bangla ${
+              className={`h-7 px-2.5 rounded-lg inline-flex items-center justify-center text-xs font-semibold leading-none whitespace-nowrap transition-all duration-200 cursor-pointer font-bangla ${
                 lang === 'BN'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-900'
+                  ? 'bg-white text-brand-dark font-bold shadow-[0_2px_8px_-2px_rgba(15,23,42,0.12),inset_0_1px_0_#fff] ring-1 ring-slate-200/80'
+                  : 'text-slate-500 hover:text-brand-dark hover:bg-white/70'
               }`}
             >
               বাংলা
@@ -130,7 +137,7 @@ export default function DashboardTopbar({
           <button
             type="button"
             onClick={onOpenNewOrder}
-            className="inline-flex items-center gap-1.5 h-9 px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-[13px] rounded-lg transition-colors cursor-pointer"
+            className="nav-glass-cta h-9 px-3.5 sm:px-4 rounded-xl inline-flex items-center justify-center gap-1.5 font-bold text-[13px] text-brand-dark leading-none whitespace-nowrap cursor-pointer"
           >
             <AppIcon name="add" className="text-[16px]" />
             <span className="hidden sm:inline">{t.newOrderShort}</span>
