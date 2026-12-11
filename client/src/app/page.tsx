@@ -599,95 +599,55 @@ export default function LandingPage() {
           ========================================================================= */}
       <section className="py-20 lg:py-24 bg-brand-bg" id="features">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-brand-blue bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
-              {t.featBadge}
-            </span>
-            <h2 className="text-3xl sm:text-4xl text-brand-dark font-extrabold tracking-tight">
-              {t.featTitle}
-            </h2>
-            <p className="text-base sm:text-lg text-brand-muted">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-12">
+            <div className="space-y-2.5">
+              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                <span className="w-4 h-[2px] bg-brand-green rounded-full" />
+                <span>{t.featBadge}</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl text-brand-dark font-bold tracking-[-0.025em] leading-tight">
+                {t.featTitle}
+              </h2>
+            </div>
+            <p className="text-sm sm:text-[15px] text-slate-500 max-w-md leading-relaxed">
               {t.featDesc}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Feature 1 */}
-            <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-xs hover:border-brand-green hover:shadow-md transition-all flex flex-col justify-between h-full">
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                  <AppIcon name="translate" className="text-xl" />
+          <div className="rounded-2xl border border-slate-200/90 bg-slate-200/80 overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px">
+              {[
+                { num: '01', icon: 'translate', title: t.feat1Title, desc: t.feat1Desc },
+                { num: '02', icon: 'verified_user', title: t.feat2Title, desc: t.feat2Desc },
+                { num: '03', icon: 'receipt_long', title: t.feat3Title, desc: t.feat3Desc },
+                { num: '04', icon: 'sync_alt', title: t.feat4Title, desc: t.feat4Desc },
+                { num: '05', icon: 'query_stats', title: t.feat5Title, desc: t.feat5Desc },
+                { num: '06', icon: 'lock', title: t.feat6Title, desc: t.feat6Desc },
+              ].map((item) => (
+                <div
+                  key={item.num}
+                  className="group bg-white hover:bg-slate-50/75 transition-colors duration-200 p-6 sm:p-7 flex flex-col justify-between"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div className="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 group-hover:bg-white group-hover:border-slate-300 group-hover:text-brand-dark transition-all flex items-center justify-center shadow-2xs">
+                        <AppIcon name={item.icon} className="text-[18px]" />
+                      </div>
+                      <span className="text-[11px] font-mono font-medium text-slate-400 tabular-nums">
+                        {item.num}
+                      </span>
+                    </div>
+                    <div className="space-y-1.5">
+                      <h3 className="text-[15.5px] font-semibold tracking-[-0.01em] text-brand-dark">
+                        {item.title}
+                      </h3>
+                      <p className="text-[13.5px] text-slate-500 leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <h3 className="text-lg font-bold text-brand-dark">{t.feat1Title}</h3>
-                <p className="text-sm text-brand-muted leading-relaxed">
-                  {t.feat1Desc}
-                </p>
-              </div>
-            </div>
-
-            {/* Feature 2 */}
-            <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-xs hover:border-brand-green hover:shadow-md transition-all flex flex-col justify-between h-full">
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
-                  <AppIcon name="verified_user" className="text-xl" />
-                </div>
-                <h3 className="text-lg font-bold text-brand-dark">{t.feat2Title}</h3>
-                <p className="text-sm text-brand-muted leading-relaxed">
-                  {t.feat2Desc}
-                </p>
-              </div>
-            </div>
-
-            {/* Feature 3 */}
-            <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-xs hover:border-brand-green hover:shadow-md transition-all flex flex-col justify-between h-full">
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                  <AppIcon name="receipt_long" className="text-xl" />
-                </div>
-                <h3 className="text-lg font-bold text-brand-dark">{t.feat3Title}</h3>
-                <p className="text-sm text-brand-muted leading-relaxed">
-                  {t.feat3Desc}
-                </p>
-              </div>
-            </div>
-
-            {/* Feature 4 */}
-            <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-xs hover:border-brand-green hover:shadow-md transition-all flex flex-col justify-between h-full">
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
-                  <AppIcon name="sync_alt" className="text-xl" />
-                </div>
-                <h3 className="text-lg font-bold text-brand-dark">{t.feat4Title}</h3>
-                <p className="text-sm text-brand-muted leading-relaxed">
-                  {t.feat4Desc}
-                </p>
-              </div>
-            </div>
-
-            {/* Feature 5 */}
-            <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-xs hover:border-brand-green hover:shadow-md transition-all flex flex-col justify-between h-full">
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                  <AppIcon name="query_stats" className="text-xl" />
-                </div>
-                <h3 className="text-lg font-bold text-brand-dark">{t.feat5Title}</h3>
-                <p className="text-sm text-brand-muted leading-relaxed">
-                  {t.feat5Desc}
-                </p>
-              </div>
-            </div>
-
-            {/* Feature 6 */}
-            <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-xs hover:border-brand-green hover:shadow-md transition-all flex flex-col justify-between h-full">
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
-                  <AppIcon name="lock" className="text-xl" />
-                </div>
-                <h3 className="text-lg font-bold text-brand-dark">{t.feat6Title}</h3>
-                <p className="text-sm text-brand-muted leading-relaxed">
-                  {t.feat6Desc}
-                </p>
-              </div>
+              ))}
             </div>
           </div>
         </div>
