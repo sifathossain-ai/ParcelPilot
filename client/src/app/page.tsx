@@ -236,17 +236,15 @@ export default function LandingPage() {
           ========================================================================= */}
       <section className="py-16 lg:py-20 bg-brand-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-12">
-            <div className="space-y-2.5">
-              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-                <span className="w-4 h-[2px] bg-brand-green rounded-full" />
-                <span>{t.problemBadge}</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl text-brand-dark font-bold tracking-[-0.025em] leading-tight">
-                {t.problemTitle}
-              </h2>
+          <div className="max-w-2xl mb-12 space-y-2.5">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+              <span className="w-4 h-[2px] bg-brand-green rounded-full" />
+              <span>{t.problemBadge}</span>
             </div>
-            <p className="text-sm sm:text-[15px] text-slate-500 max-w-md leading-relaxed">
+            <h2 className="text-2xl sm:text-3xl text-brand-dark font-bold tracking-[-0.025em] leading-tight">
+              {t.problemTitle}
+            </h2>
+            <p className="text-sm sm:text-[15px] text-slate-500 leading-relaxed">
               {t.problemDesc}
             </p>
           </div>

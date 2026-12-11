@@ -51,8 +51,7 @@ export const LANDING_COPY = {
 
     problemBadge: 'Manual Bottlenecks',
     problemTitle: 'Where Manual Dispatch Breaks Down',
-    problemDesc:
-      'Copying inbox orders by hand slows fulfillment and drives up avoidable return fees.',
+    problemDesc: 'Manual inbox entry slows dispatch and increases return costs.',
     prob1Tag: 'Data Entry',
     prob1Title: '4–5 Mins Lost per Order',
     prob1Desc:
@@ -248,8 +247,7 @@ export const LANDING_COPY = {
 
     problemBadge: 'ম্যানুয়াল সীমাবদ্ধতা',
     problemTitle: 'ম্যানুয়াল ডিসপ্যাচে সময় ও লাভ যেভাবে কমে',
-    problemDesc:
-      'ইনবক্স থেকে হাতে লিখে অর্ডার এন্ট্রি ডেলিভারি ধীর করে এবং অপ্রয়োজনীয় রিটার্ন খরচ বাড়ায়।',
+    problemDesc: 'হাতে অর্ডার এন্ট্রি ডিসপ্যাচ ধীর করে ও রিটার্ন খরচ বাড়ায়।',
     prob1Tag: 'ডাটা এন্ট্রি',
     prob1Title: 'প্রতি অর্ডারে ৪–৫ মিনিট নষ্ট',
     prob1Desc:
