@@ -13,8 +13,6 @@ import {
   updateOrderApi,
 } from '@/lib/orders';
 import {
-  INITIAL_ORDERS,
-  INITIAL_ATTENTION_ITEMS,
   DASHBOARD_COPY,
   DashboardNavKey,
   ConsignmentOrder,
@@ -37,17 +35,16 @@ export default function DashboardPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const [orders, setOrders] = useState<ConsignmentOrder[]>(INITIAL_ORDERS);
-  const [attentionItems, setAttentionItems] = useState<AttentionItem[]>(
-    INITIAL_ATTENTION_ITEMS,
-  );
+  const [orders, setOrders] = useState<ConsignmentOrder[]>([]);
+  const [attentionItems, setAttentionItems] = useState<AttentionItem[]>([]);
   const [isLiveBackend, setIsLiveBackend] = useState(false);
+  const [loadingDashboard, setLoadingDashboard] = useState(true);
   const [seedingDemo, setSeedingDemo] = useState(false);
-  const [totalOrdersCount, setTotalOrdersCount] = useState(148);
-  const [readyToBookCount, setReadyToBookCount] = useState(24);
-  const [inTransitCount, setInTransitCount] = useState(86);
-  const [deliveredCount, setDeliveredCount] = useState(34);
-  const [returnedCount, setReturnedCount] = useState(4);
+  const [totalOrdersCount, setTotalOrdersCount] = useState(0);
+  const [readyToBookCount, setReadyToBookCount] = useState(0);
+  const [inTransitCount, setInTransitCount] = useState(0);
+  const [deliveredCount, setDeliveredCount] = useState(0);
+  const [returnedCount, setReturnedCount] = useState(0);
 
   const [editingAttention, setEditingAttention] =
     useState<AttentionItem | null>(null);
@@ -100,7 +97,10 @@ export default function DashboardPage() {
   }, []);
 
   const loadDashboardOrders = useCallback(async () => {
-    if (!hasRealAuthToken()) return;
+    if (!hasRealAuthToken()) {
+      setLoadingDashboard(false);
+      return;
+    }
     setIsLiveBackend(true);
     try {
       const backendOrders = await fetchOrdersApi();
@@ -109,7 +109,9 @@ export default function DashboardPage() {
         .map(mapBackendOrderToConsignmentOrder);
       applyLiveOrders(active);
     } catch {
-      // Fall back gracefully to initial mock data if server offline
+      // Leave empty state if server unreachable instead of showing fake orders
+    } finally {
+      setLoadingDashboard(false);
     }
   }, [applyLiveOrders]);
 
@@ -439,49 +441,58 @@ export default function DashboardPage() {
               </div>
             ) : (
               <>
-                {isLiveBackend && totalOrdersCount === 0 && (
-                  <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="text-[13px] text-slate-700">
-                      <span className="font-semibold text-slate-900">PostgreSQL Connected:</span> No orders saved yet. Create a parcel via Gemini AI or load 5 sample orders to explore live stats.
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleSeedSampleOrders}
-                      disabled={seedingDemo}
-                      className="shrink-0 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[12px] font-medium transition-colors cursor-pointer disabled:opacity-60"
-                    >
-                      {seedingDemo ? 'Seeding...' : 'Load 5 Sample Orders'}
-                    </button>
+                {loadingDashboard ? (
+                  <div className="bg-white rounded-xl border border-slate-200/80 p-8 flex items-center justify-center gap-3 text-[13px] text-slate-500">
+                    <div className="w-5 h-5 rounded-full border-2 border-slate-200 border-t-emerald-600 animate-spin" />
+                    <span>Loading orders from database...</span>
                   </div>
-                )}
+                ) : (
+                  <>
+                    {isLiveBackend && totalOrdersCount === 0 && (
+                      <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="text-[13px] text-slate-700">
+                          <span className="font-semibold text-slate-900">PostgreSQL Connected:</span> No orders saved yet. Create a parcel via Gemini AI or load 5 sample orders to explore live stats.
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleSeedSampleOrders}
+                          disabled={seedingDemo}
+                          className="shrink-0 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[12px] font-medium transition-colors cursor-pointer disabled:opacity-60"
+                        >
+                          {seedingDemo ? 'Seeding...' : 'Load 5 Sample Orders'}
+                        </button>
+                      </div>
+                    )}
 
-                {activeNav === 'dashboard' && (
-                  <AnalyticsSection
-                    lang={lang}
-                    totalOrdersCount={totalOrdersCount}
-                    readyToBookCount={readyToBookCount}
-                    inTransitCount={inTransitCount}
-                    deliveredCount={deliveredCount}
-                    returnedCount={returnedCount}
-                    isLiveBackend={isLiveBackend}
-                  />
-                )}
+                    {activeNav === 'dashboard' && (
+                      <AnalyticsSection
+                        lang={lang}
+                        totalOrdersCount={totalOrdersCount}
+                        readyToBookCount={readyToBookCount}
+                        inTransitCount={inTransitCount}
+                        deliveredCount={deliveredCount}
+                        returnedCount={returnedCount}
+                        orders={orders}
+                      />
+                    )}
 
-                <AttentionAndRoster
-                  lang={lang}
-                  attentionItems={attentionItems}
-                  onBatchVerify={handleBatchVerify}
-                  onResolveAttention={(item) => setEditingAttention(item)}
-                  orders={orders}
-                  totalOrdersCount={totalOrdersCount}
-                  searchQuery={searchQuery}
-                  onBookOrder={handleBookOrder}
-                  onInspectOrder={(order, mode) =>
-                    setInspectingOrder({ order, mode })
-                  }
-                  onViewAllOrders={() => router.push('/dashboard/orders')}
-                  onRefresh={loadDashboardOrders}
-                />
+                    <AttentionAndRoster
+                      lang={lang}
+                      attentionItems={attentionItems}
+                      onBatchVerify={handleBatchVerify}
+                      onResolveAttention={(item) => setEditingAttention(item)}
+                      orders={orders}
+                      totalOrdersCount={totalOrdersCount}
+                      searchQuery={searchQuery}
+                      onBookOrder={handleBookOrder}
+                      onInspectOrder={(order, mode) =>
+                        setInspectingOrder({ order, mode })
+                      }
+                      onViewAllOrders={() => router.push('/dashboard/orders')}
+                      onRefresh={loadDashboardOrders}
+                    />
+                  </>
+                )}
               </>
             )}
           </div>

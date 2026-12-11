@@ -27,14 +27,11 @@ import {
 } from '@/lib/orders';
 import { DashboardNavKey } from '@/data/dashboardMock';
 import {
-  BASELINE_COUNTS,
-  BASELINE_METRICS,
   COURIER_BOOKINGS_COPY,
   ConsignmentRecord,
   ConsignmentStatus,
   CourierPartnerKey,
   DateFilterKey,
-  INITIAL_CONSIGNMENTS,
   StatusTabKey,
   exportConsignmentsCsv,
 } from '@/data/courierBookingsMock';
@@ -56,22 +53,17 @@ export default function CourierBookingsPage() {
   const [lang, setLang] = useState<'EN' | 'BN'>('EN');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  const [consignments, setConsignments] =
-    useState<ConsignmentRecord[]>(INITIAL_CONSIGNMENTS);
+  const [consignments, setConsignments] = useState<ConsignmentRecord[]>([]);
   const [isLiveBackend, setIsLiveBackend] = useState(false);
+  const [loadingBookings, setLoadingBookings] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [partnerFilter, setPartnerFilter] =
-    useState<CourierPartnerKey>('steadfast');
-  const [dateFilter, setDateFilter] = useState<DateFilterKey>('TODAY_PRESET');
+  const [partnerFilter, setPartnerFilter] = useState<CourierPartnerKey>('all');
+  const [dateFilter, setDateFilter] = useState<DateFilterKey>('LAST_7_DAYS');
   const [statusTab, setStatusTab] = useState<StatusTabKey>('ALL');
   const [page, setPage] = useState(1);
 
-  const [activeTrackingCode, setActiveTrackingCode] = useState(
-    INITIAL_CONSIGNMENTS[0].trackingCode,
-  );
-  const [selectedCodes, setSelectedCodes] = useState<string[]>([
-    INITIAL_CONSIGNMENTS[0].trackingCode,
-  ]);
+  const [activeTrackingCode, setActiveTrackingCode] = useState('');
+  const [selectedCodes, setSelectedCodes] = useState<string[]>([]);
 
   const [syncing, setSyncing] = useState(false);
   const [bookModalOpen, setBookModalOpen] = useState(false);
@@ -125,7 +117,10 @@ export default function CourierBookingsPage() {
   }, []);
 
   const loadBookings = useCallback(async () => {
-    if (!hasRealAuthToken()) return;
+    if (!hasRealAuthToken()) {
+      setLoadingBookings(false);
+      return;
+    }
     setIsLiveBackend(true);
     try {
       const backendOrders = await fetchOrdersApi();
@@ -147,7 +142,9 @@ export default function CourierBookingsPage() {
         setSelectedCodes([]);
       }
     } catch {
-      // Keep mock fallback if offline
+      // Leave empty if server offline instead of displaying fake data
+    } finally {
+      setLoadingBookings(false);
     }
   }, [hydrateTrackingTimeline]);
 
@@ -163,47 +160,21 @@ export default function CourierBookingsPage() {
     };
   }, [loadBookings]);
 
-  // Track delta from newly booked or status-changed consignments relative to initial list
-  const extraAddedCount = consignments.length - INITIAL_CONSIGNMENTS.length;
-
-  const tabCounts = useMemo<Record<StatusTabKey, number>>(() => {
-    if (isLiveBackend) {
-      return {
-        ALL: consignments.length,
-        IN_REVIEW: consignments.filter((r) => r.status === 'IN_REVIEW').length,
-        IN_TRANSIT_GROUP: consignments.filter(
-          (r) => r.status === 'PICKED_UP' || r.status === 'IN_TRANSIT',
-        ).length,
-        OUT_FOR_DELIVERY: consignments.filter(
-          (r) => r.status === 'OUT_FOR_DELIVERY',
-        ).length,
-        DELIVERED: consignments.filter((r) => r.status === 'DELIVERED').length,
-        RETURN_RTO: consignments.filter((r) => r.status === 'RETURN_RTO').length,
-      };
-    }
-
-    const countDiff = (predicate: (r: ConsignmentRecord) => boolean) =>
-      consignments.filter(predicate).length -
-      INITIAL_CONSIGNMENTS.filter(predicate).length;
-
-    return {
-      ALL: BASELINE_COUNTS.ALL + extraAddedCount,
-      IN_REVIEW:
-        BASELINE_COUNTS.IN_REVIEW + countDiff((r) => r.status === 'IN_REVIEW'),
-      IN_TRANSIT_GROUP:
-        BASELINE_COUNTS.IN_TRANSIT_GROUP +
-        countDiff(
-          (r) => r.status === 'PICKED_UP' || r.status === 'IN_TRANSIT',
-        ),
-      OUT_FOR_DELIVERY:
-        BASELINE_COUNTS.OUT_FOR_DELIVERY +
-        countDiff((r) => r.status === 'OUT_FOR_DELIVERY'),
-      DELIVERED:
-        BASELINE_COUNTS.DELIVERED + countDiff((r) => r.status === 'DELIVERED'),
-      RETURN_RTO:
-        BASELINE_COUNTS.RETURN_RTO + countDiff((r) => r.status === 'RETURN_RTO'),
-    };
-  }, [consignments, extraAddedCount, isLiveBackend]);
+  const tabCounts = useMemo<Record<StatusTabKey, number>>(
+    () => ({
+      ALL: consignments.length,
+      IN_REVIEW: consignments.filter((r) => r.status === 'IN_REVIEW').length,
+      IN_TRANSIT_GROUP: consignments.filter(
+        (r) => r.status === 'PICKED_UP' || r.status === 'IN_TRANSIT',
+      ).length,
+      OUT_FOR_DELIVERY: consignments.filter(
+        (r) => r.status === 'OUT_FOR_DELIVERY',
+      ).length,
+      DELIVERED: consignments.filter((r) => r.status === 'DELIVERED').length,
+      RETURN_RTO: consignments.filter((r) => r.status === 'RETURN_RTO').length,
+    }),
+    [consignments],
+  );
 
   const filteredConsignments = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -266,17 +237,8 @@ export default function CourierBookingsPage() {
     safePage * PAGE_SIZE,
   );
 
-  const isDefaultScope =
-    !isLiveBackend &&
-    partnerFilter === 'steadfast' &&
-    dateFilter === 'TODAY_PRESET' &&
-    statusTab === 'ALL' &&
-    !searchQuery.trim();
-
-  const totalDisplayCount = isDefaultScope
-    ? tabCounts.ALL
-    : filteredConsignments.length;
-  const displayTotalPages = isDefaultScope ? 39 : totalPages;
+  const totalDisplayCount = filteredConsignments.length;
+  const displayTotalPages = totalPages;
 
   const activeConsignment =
     consignments.find((c) => c.trackingCode === activeTrackingCode) ||
@@ -454,7 +416,7 @@ export default function CourierBookingsPage() {
     const prefix = PARTNER_PREFIX[input.partner];
     const rand = Math.floor(90428200 + Math.random() * 8000);
     const trackingCode = `${prefix}-${rand}`;
-    const orderNum = 8493 + extraAddedCount;
+    const orderNum = 8493 + consignments.length;
 
     const created: ConsignmentRecord = {
       trackingCode,
@@ -576,23 +538,21 @@ export default function CourierBookingsPage() {
           <div className="px-4 sm:px-6 lg:px-8 py-6 flex flex-col w-full">
             <CourierHeaderStats
               t={t}
-              bookedTodayCount={
-                isLiveBackend
-                  ? consignments.length
-                  : BASELINE_METRICS.bookedToday + extraAddedCount
-              }
+              bookedTodayCount={consignments.length}
               inTransitCount={tabCounts.IN_TRANSIT_GROUP}
               deliveredCount={tabCounts.DELIVERED}
-              deliveredCodTotal={
-                isLiveBackend
-                  ? liveDeliveredCodTotal
-                  : BASELINE_METRICS.deliveredCodTotal
-              }
+              deliveredCodTotal={liveDeliveredCodTotal}
               rtoCount={tabCounts.RETURN_RTO}
               onGenerateManifest={handleGenerateManifest}
               onOpenBookModal={() => setBookModalOpen(true)}
             />
 
+            {loadingBookings ? (
+              <div className="rounded-xl bg-white border border-slate-200/80 p-8 flex items-center justify-center gap-3 text-[13px] text-slate-500">
+                <div className="w-5 h-5 rounded-full border-2 border-slate-200 border-t-emerald-600 animate-spin" />
+                <span>Loading consignments from database...</span>
+              </div>
+            ) : (
             <div className="flex flex-col xl:flex-row gap-6 items-start">
               {/* Left / Center Table Column */}
               <div className="flex-1 w-full min-w-0 flex flex-col gap-4">
@@ -676,6 +636,7 @@ export default function CourierBookingsPage() {
                 />
               ) : null}
             </div>
+            )}
           </div>
         </main>
       </div>

@@ -25,10 +25,10 @@ import {
 import { DashboardNavKey } from '@/data/dashboardMock';
 import {
   ConfidenceFilter,
+  CourierSplitItem,
   createOrdersCsv,
   DateRangePreset,
   DISTRICT_FILTERS,
-  INITIAL_ORDERS_LIST,
   ORDERS_COPY,
   OrderRecord,
   OrderStatusFilter,
@@ -61,9 +61,9 @@ export default function OrdersPage() {
   const [lang, setLang] = useState<'EN' | 'BN'>('EN');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  const [orders, setOrders] = useState<OrderRecord[]>(INITIAL_ORDERS_LIST);
+  const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [isLiveBackend, setIsLiveBackend] = useState(false);
-  const [loadingOrders, setLoadingOrders] = useState(false);
+  const [loadingOrders, setLoadingOrders] = useState(true);
   const [seedingDemo, setSeedingDemo] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<OrderStatusFilter>('ALL');
@@ -72,32 +72,15 @@ export default function OrdersPage() {
   const [confidenceFilter, setConfidenceFilter] =
     useState<ConfidenceFilter>('ALL');
 
-  const [selectedIds, setSelectedIds] = useState<string[]>([
-    '#PP-8492',
-    '#PP-8491',
-    '#PP-8490',
-  ]);
-
-  const initialEditOrder = INITIAL_ORDERS_LIST.find((o) => o.id === '#PP-8491');
-  const [editingId, setEditingId] = useState<string | null>('#PP-8491');
-  const [editDraft, setEditDraft] = useState<InlineEditDraft | null>(
-    initialEditOrder
-      ? {
-          customerName: initialEditOrder.customerName,
-          phone: initialEditOrder.phone,
-          address: initialEditOrder.address,
-          thana: initialEditOrder.thana,
-          district: initialEditOrder.district,
-          codAmount: initialEditOrder.codAmount.toFixed(2),
-        }
-      : null,
-  );
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editDraft, setEditDraft] = useState<InlineEditDraft | null>(null);
 
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [inspectOrder, setInspectOrder] = useState<OrderRecord | null>(null);
   const [syncing, setSyncing] = useState(false);
-  const [syncLabel, setSyncLabel] = useState<string>(ORDERS_COPY.EN.syncedAgo);
+  const [syncLabel, setSyncLabel] = useState<string>('Connecting...');
   const [toast, setToast] = useState<{
     type: 'success' | 'error';
     text: string;
@@ -157,6 +140,8 @@ export default function OrdersPage() {
       setUser(getStoredUser());
       if (!hasRealAuthToken()) {
         loadLocalDraftOrders();
+        setSyncLabel('Local Session');
+        setLoadingOrders(false);
         return;
       }
 
@@ -174,9 +159,10 @@ export default function OrdersPage() {
         .catch(() => {
           if (!active) return;
           loadLocalDraftOrders();
+          setSyncLabel('Offline');
           showToast(
             'error',
-            'Could not reach live backend. Showing local demo orders.',
+            'Could not reach live backend. Check your backend connection.',
           );
         })
         .finally(() => {
@@ -765,9 +751,24 @@ export default function OrdersPage() {
     [activeOrdersList],
   );
   const avgConfidenceText = useMemo(() => {
-    if (activeOrdersList.length === 0) return '95.0';
+    if (activeOrdersList.length === 0) return '0';
     const sum = activeOrdersList.reduce((acc, o) => acc + o.confidence, 0);
     return (sum / activeOrdersList.length).toFixed(1);
+  }, [activeOrdersList]);
+
+  const courierSplit = useMemo<CourierSplitItem[]>(() => {
+    const total = activeOrdersList.length;
+    const sf = activeOrdersList.filter((o) => o.courier === 'Steadfast').length;
+    const pt = activeOrdersList.filter((o) => o.courier === 'Pathao').length;
+    const rx = Math.max(0, total - sf - pt);
+    const pct = (count: number) =>
+      total > 0 ? Math.round((count / total) * 1000) / 10 : 0;
+
+    return [
+      { name: 'Steadfast Courier', count: sf, percent: pct(sf), color: '#10b981' },
+      { name: 'Pathao Logistics', count: pt, percent: pct(pt), color: '#3b82f6' },
+      { name: 'RedX / Other', count: rx, percent: pct(rx), color: '#94a3b8' },
+    ];
   }, [activeOrdersList]);
 
   return (
@@ -817,97 +818,107 @@ export default function OrdersPage() {
               onBatchPrint={handleBatchPrint}
             />
 
-            {isLiveBackend && !loadingOrders && statusCounts.ALL === 0 && (
-              <div className="mb-4 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="text-[13px] text-slate-700">
-                  <span className="font-semibold text-slate-900">PostgreSQL Connected:</span> Your account currently has 0 saved orders. Create a new order with Gemini AI or load sample BD consignments.
-                </div>
-                <button
-                  type="button"
-                  onClick={handleSeedSampleOrders}
-                  disabled={seedingDemo}
-                  className="shrink-0 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[12px] font-medium transition-colors cursor-pointer disabled:opacity-60"
-                >
-                  {seedingDemo ? 'Loading Sample Orders...' : 'Load 5 Sample Orders'}
-                </button>
+            {loadingOrders ? (
+              <div className="mb-5 rounded-xl bg-white border border-slate-200/80 p-8 flex items-center justify-center gap-3 text-[13px] text-slate-500">
+                <div className="w-5 h-5 rounded-full border-2 border-slate-200 border-t-emerald-600 animate-spin" />
+                <span>Loading orders from database...</span>
               </div>
+            ) : (
+              <>
+                {isLiveBackend && statusCounts.ALL === 0 && (
+                  <div className="mb-4 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="text-[13px] text-slate-700">
+                      <span className="font-semibold text-slate-900">PostgreSQL Connected:</span> Your account currently has 0 saved orders. Create a new order with Gemini AI or load sample BD consignments.
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleSeedSampleOrders}
+                      disabled={seedingDemo}
+                      className="shrink-0 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[12px] font-medium transition-colors cursor-pointer disabled:opacity-60"
+                    >
+                      {seedingDemo ? 'Loading Sample Orders...' : 'Load 5 Sample Orders'}
+                    </button>
+                  </div>
+                )}
+
+                <OrdersFiltersBar
+                  t={t}
+                  lang={lang}
+                  statusFilter={statusFilter}
+                  onStatusChange={(next) => {
+                    setStatusFilter(next);
+                    setPage(1);
+                  }}
+                  statusCounts={statusCounts}
+                  searchQuery={searchQuery}
+                  onSearchChange={(val) => {
+                    setSearchQuery(val);
+                    setPage(1);
+                  }}
+                  districtFilter={districtFilter}
+                  onDistrictChange={(val) => {
+                    setDistrictFilter(val);
+                    setPage(1);
+                  }}
+                  districtCounts={districtCounts}
+                  datePreset={datePreset}
+                  onDatePresetChange={(preset) => {
+                    setDatePreset(preset);
+                    setPage(1);
+                  }}
+                  confidenceFilter={confidenceFilter}
+                  onConfidenceChange={(val) => {
+                    setConfidenceFilter(val);
+                    setPage(1);
+                  }}
+                  onResetFilters={handleResetFilters}
+                  selectedCount={selectedIds.length}
+                  selectedCodTotal={selectedCodTotal}
+                  onBulkBookSteadfast={handleBulkBookSteadfast}
+                  onBulkCancel={handleBulkCancel}
+                  onClearSelection={() => setSelectedIds([])}
+                />
+
+                <OrdersDataTable
+                  t={t}
+                  orders={pagedOrders}
+                  totalFilteredCount={filteredOrders.length}
+                  selectedIds={selectedIds}
+                  onToggleSelect={handleToggleSelect}
+                  onToggleSelectAllPage={handleToggleSelectAllPage}
+                  editingId={editingId}
+                  editDraft={editDraft}
+                  onStartEdit={handleStartEdit}
+                  onChangeEditDraft={handleChangeEditDraft}
+                  onSaveEdit={handleSaveEdit}
+                  onCancelEdit={() => {
+                    setEditingId(null);
+                    setEditDraft(null);
+                  }}
+                  onBookOrder={handleBookOrder}
+                  onVerifyOrder={handleVerifyOrder}
+                  onMarkDelivered={handleMarkDelivered}
+                  onCancelOrder={handleCancelOrder}
+                  onRtoClaim={handleRtoClaim}
+                  onInspectOrder={setInspectOrder}
+                  onCopyText={handleCopyText}
+                  page={safePage}
+                  pageSize={pageSize}
+                  totalPages={totalPages}
+                  onPageChange={setPage}
+                  onPageSizeChange={(nextSize) => {
+                    setPageSize(nextSize);
+                    setPage(1);
+                  }}
+                />
+              </>
             )}
-
-            <OrdersFiltersBar
-              t={t}
-              lang={lang}
-              statusFilter={statusFilter}
-              onStatusChange={(next) => {
-                setStatusFilter(next);
-                setPage(1);
-              }}
-              statusCounts={statusCounts}
-              searchQuery={searchQuery}
-              onSearchChange={(val) => {
-                setSearchQuery(val);
-                setPage(1);
-              }}
-              districtFilter={districtFilter}
-              onDistrictChange={(val) => {
-                setDistrictFilter(val);
-                setPage(1);
-              }}
-              districtCounts={districtCounts}
-              datePreset={datePreset}
-              onDatePresetChange={(preset) => {
-                setDatePreset(preset);
-                setPage(1);
-              }}
-              confidenceFilter={confidenceFilter}
-              onConfidenceChange={(val) => {
-                setConfidenceFilter(val);
-                setPage(1);
-              }}
-              onResetFilters={handleResetFilters}
-              selectedCount={selectedIds.length}
-              selectedCodTotal={selectedCodTotal}
-              onBulkBookSteadfast={handleBulkBookSteadfast}
-              onBulkCancel={handleBulkCancel}
-              onClearSelection={() => setSelectedIds([])}
-            />
-
-            <OrdersDataTable
-              t={t}
-              orders={pagedOrders}
-              totalFilteredCount={filteredOrders.length}
-              selectedIds={selectedIds}
-              onToggleSelect={handleToggleSelect}
-              onToggleSelectAllPage={handleToggleSelectAllPage}
-              editingId={editingId}
-              editDraft={editDraft}
-              onStartEdit={handleStartEdit}
-              onChangeEditDraft={handleChangeEditDraft}
-              onSaveEdit={handleSaveEdit}
-              onCancelEdit={() => {
-                setEditingId(null);
-                setEditDraft(null);
-              }}
-              onBookOrder={handleBookOrder}
-              onVerifyOrder={handleVerifyOrder}
-              onMarkDelivered={handleMarkDelivered}
-              onCancelOrder={handleCancelOrder}
-              onRtoClaim={handleRtoClaim}
-              onInspectOrder={setInspectOrder}
-              onCopyText={handleCopyText}
-              page={safePage}
-              pageSize={pageSize}
-              totalPages={totalPages}
-              onPageChange={setPage}
-              onPageSizeChange={(nextSize) => {
-                setPageSize(nextSize);
-                setPage(1);
-              }}
-            />
 
             <OrdersInsightsStrip
               t={t}
               reviewQueueCount={reviewQueueCount}
               aiParsingAvg={avgConfidenceText}
+              courierSplit={courierSplit}
               onConfigureRouting={() =>
                 showToast('success', 'Steadfast auto-routing is active for Dhaka & Chattogram')
               }
