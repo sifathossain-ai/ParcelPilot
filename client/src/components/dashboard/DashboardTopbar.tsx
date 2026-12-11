@@ -52,80 +52,63 @@ export default function DashboardTopbar({
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 lg:left-[260px] right-0 h-16 bg-white border-b border-[#bbcbb9]/30 z-40 px-4 sm:px-6">
+    <header className="fixed top-0 left-0 lg:left-[260px] right-0 h-14 bg-white/95 backdrop-blur-xs border-b border-slate-200/80 z-40 px-4 sm:px-6">
       <div className="h-full w-full flex items-center justify-between gap-3 sm:gap-4">
-        {/* Left: Mobile Menu + Brand Mark + Breadcrumb */}
+        {/* Left: Mobile Menu + Subtle Context Label */}
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Open navigation menu"
-            className="lg:hidden p-2 -ml-1 rounded-lg text-[#0b1c30] hover:bg-[#eff4ff] transition-colors cursor-pointer"
+            className="lg:hidden p-2 -ml-1 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
           >
-            <AppIcon name="menu" className="text-[22px]" />
+            <AppIcon name="menu" className="text-[20px]" />
           </button>
 
-          <div className="hidden sm:flex items-center gap-2">
-            <div className="w-7 h-7 rounded-md bg-[#006d32] text-white flex items-center justify-center shadow-xs">
-              <AppIcon name="local_shipping" className="text-[16px]" />
-            </div>
-            <nav className="flex items-center gap-1 text-[#3c4a3d] text-[12px]">
-              <button
-                type="button"
-                onClick={() => onSelectNav('dashboard')}
-                className="text-[#3c4a3d] hover:text-[#0b1c30] transition-colors font-medium cursor-pointer"
-              >
-                Portal
-              </button>
-              <AppIcon name="chevron_right" className="text-[14px]" />
-              <button
-                type="button"
-                onClick={() => onSelectNav('orders')}
-                className="text-[#3c4a3d] hover:text-[#0b1c30] transition-colors font-medium cursor-pointer hidden md:inline"
-              >
-                Logistics Roster
-              </button>
-              <AppIcon name="chevron_right" className="text-[14px] hidden md:inline" />
-              <span className="text-[#0b1c30] font-semibold">Dhaka North Hub</span>
-            </nav>
-          </div>
+          <button
+            type="button"
+            onClick={() => onSelectNav('dashboard')}
+            className="hidden sm:inline-flex items-center text-[13px] font-medium text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
+          >
+            Merchant Portal
+          </button>
         </div>
 
         {/* Center: Search Input */}
-        <div className="flex-1 max-w-lg mx-1 sm:mx-4">
+        <div className="flex-1 max-w-md mx-1 sm:mx-4">
           <div className="relative flex items-center">
-            <AppIcon name="search" className="absolute left-3 text-[#565e74] text-[18px] pointer-events-none" />
+            <AppIcon name="search" className="absolute left-3 text-slate-400 text-[16px] pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t.searchPlaceholder}
-              className="w-full h-10 pl-9 pr-8 bg-[#eff4ff] border border-[#bbcbb9]/50 rounded-lg text-[13px] text-[#0b1c30] placeholder:text-[#565e74] focus:outline-none focus:border-[#0059bb] focus:ring-2 focus:ring-[#0059bb]/20 transition-all"
+              className="w-full h-9 pl-9 pr-8 bg-slate-50 border border-slate-200 rounded-lg text-[13px] text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 transition-all"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => onSearchChange('')}
-                className="absolute right-2.5 text-[#565e74] hover:text-[#0b1c30] cursor-pointer"
+                className="absolute right-2.5 text-slate-400 hover:text-slate-700 cursor-pointer"
                 title="Clear search"
               >
-                <AppIcon name="close" className="text-[16px]" />
+                <AppIcon name="close" className="text-[15px]" />
               </button>
             )}
           </div>
         </div>
 
         {/* Right: Language + New Order CTA + Notifications + Avatar */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           {/* Bilingual Switcher */}
-          <div className="hidden sm:flex items-center bg-[#e5eeff] p-0.5 rounded-lg border border-[#bbcbb9]/40">
+          <div className="hidden sm:flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/60">
             <button
               type="button"
               onClick={() => onChangeLang('EN')}
-              className={`px-2.5 py-1 rounded text-[12px] font-semibold transition-all cursor-pointer ${
+              className={`px-2.5 py-1 rounded-md text-[12px] font-medium transition-all cursor-pointer ${
                 lang === 'EN'
-                  ? 'bg-white text-[#0b1c30] shadow-xs'
-                  : 'text-[#565e74] hover:text-[#0b1c30]'
+                  ? 'bg-white text-slate-900 shadow-2xs'
+                  : 'text-slate-500 hover:text-slate-900'
               }`}
             >
               EN
@@ -133,10 +116,10 @@ export default function DashboardTopbar({
             <button
               type="button"
               onClick={() => onChangeLang('BN')}
-              className={`px-2.5 py-1 rounded text-[12px] font-semibold transition-all cursor-pointer font-bangla ${
+              className={`px-2.5 py-1 rounded-md text-[12px] font-medium transition-all cursor-pointer font-bangla ${
                 lang === 'BN'
-                  ? 'bg-white text-[#0b1c30] shadow-xs'
-                  : 'text-[#565e74] hover:text-[#0b1c30]'
+                  ? 'bg-white text-slate-900 shadow-2xs'
+                  : 'text-slate-500 hover:text-slate-900'
               }`}
             >
               বাংলা
@@ -147,9 +130,9 @@ export default function DashboardTopbar({
           <button
             type="button"
             onClick={onOpenNewOrder}
-            className="inline-flex items-center gap-1.5 h-10 px-3 sm:px-4 bg-[#00d166] text-[#005324] font-semibold text-[13px] rounded-lg shadow-xs hover:brightness-95 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-[13px] rounded-lg transition-colors cursor-pointer"
           >
-            <AppIcon name="add" className="text-[18px]" />
+            <AppIcon name="add" className="text-[16px]" />
             <span className="hidden sm:inline">{t.newOrderShort}</span>
           </button>
 
@@ -159,37 +142,37 @@ export default function DashboardTopbar({
               type="button"
               onClick={() => setNotifOpen((prev) => !prev)}
               aria-label="Notifications"
-              className="relative p-2 text-[#3c4a3d] hover:text-[#0b1c30] hover:bg-[#eff4ff] rounded-lg transition-colors cursor-pointer"
+              className="relative p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
             >
-              <AppIcon name="notifications" className="text-[22px]" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#00d166] rounded-full ring-2 ring-white" />
+              <AppIcon name="notifications" className="text-[20px]" />
+              <span className="absolute top-2 right-2 w-1.5 h-1.5 bg-emerald-500 rounded-full ring-2 ring-white" />
             </button>
 
             {notifOpen && (
-              <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-[#bbcbb9]/40 p-3 z-50">
+              <div className="absolute right-0 mt-2 w-76 bg-white rounded-xl shadow-lg border border-slate-200/80 p-3 z-50">
                 <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
-                  <span className="text-[13px] font-bold text-[#0b1c30]">
-                    Courier Webhook Alerts
+                  <span className="text-[13px] font-semibold text-slate-900">
+                    Notifications
                   </span>
-                  <span className="text-[11px] font-semibold text-[#006d32] bg-[#64ff92]/25 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
                     Live
                   </span>
                 </div>
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-1.5">
                   {MOCK_NOTIFICATIONS.map((item) => (
                     <div
                       key={item.id}
-                      className="p-2 rounded-lg bg-[#eff4ff]/60 hover:bg-[#eff4ff] transition-colors"
+                      className="p-2.5 rounded-lg bg-slate-50/70 hover:bg-slate-100/80 transition-colors"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[12px] font-semibold text-[#0b1c30]">
+                        <span className="text-[12px] font-medium text-slate-900">
                           {item.title}
                         </span>
-                        <span className="text-[10px] text-[#565e74]">
+                        <span className="text-[11px] text-slate-400">
                           {item.time}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#3c4a3d] mt-0.5">
+                      <p className="text-[11.5px] text-slate-500 mt-0.5">
                         {item.desc}
                       </p>
                     </div>
@@ -201,7 +184,7 @@ export default function DashboardTopbar({
 
           {/* Profile Menu */}
           <div
-            className="relative flex items-center gap-1 pl-2 border-l border-[#bbcbb9]/40"
+            className="relative flex items-center gap-1 pl-2 border-l border-slate-200"
             ref={profileRef}
           >
             <button
@@ -209,19 +192,19 @@ export default function DashboardTopbar({
               onClick={() => setProfileOpen((prev) => !prev)}
               className="flex items-center gap-1 cursor-pointer group"
             >
-              <div className="w-8 h-8 rounded-full bg-[#006d32] flex items-center justify-center text-white shadow-xs">
-                <AppIcon name="person" className="text-[18px]" />
+              <div className="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-white">
+                <AppIcon name="person" className="text-[16px]" />
               </div>
-              <AppIcon name="expand_more" className="text-[#3c4a3d] text-[18px] group-hover:text-[#0b1c30]" />
+              <AppIcon name="expand_more" className="text-slate-400 text-[16px] group-hover:text-slate-700" />
             </button>
 
             {profileOpen && (
-              <div className="absolute right-0 top-11 w-56 bg-white rounded-xl shadow-xl border border-[#bbcbb9]/40 p-2 z-50">
+              <div className="absolute right-0 top-10 w-56 bg-white rounded-xl shadow-lg border border-slate-200/80 p-1.5 z-50">
                 <div className="px-2.5 py-2 border-b border-slate-100 mb-1">
-                  <p className="text-[13px] font-bold text-[#0b1c30] truncate">
+                  <p className="text-[13px] font-semibold text-slate-900 truncate">
                     {user?.fullName || 'Sifat Hossain'}
                   </p>
-                  <p className="text-[11px] text-[#565e74] truncate">
+                  <p className="text-[11.5px] text-slate-500 truncate">
                     {user?.shopName || 'Dhaka Trends & Co.'}
                   </p>
                 </div>
@@ -231,17 +214,17 @@ export default function DashboardTopbar({
                     onSelectNav('settings');
                     setProfileOpen(false);
                   }}
-                  className="w-full flex items-center gap-2 px-2.5 py-2 text-[12px] font-medium text-[#0b1c30] hover:bg-[#eff4ff] rounded-lg cursor-pointer"
+                  className="w-full flex items-center gap-2 px-2.5 py-2 text-[12.5px] font-medium text-slate-700 hover:bg-slate-50 rounded-lg cursor-pointer"
                 >
-                  <AppIcon name="settings" className="text-[16px]" />
-                  <span>Courier & Account Settings</span>
+                  <AppIcon name="settings" className="text-[15px] text-slate-500" />
+                  <span>Settings</span>
                 </button>
                 <button
                   type="button"
                   onClick={onLogout}
-                  className="w-full flex items-center gap-2 px-2.5 py-2 text-[12px] font-medium text-[#ba1a1a] hover:bg-[#ffdad6]/50 rounded-lg cursor-pointer"
+                  className="w-full flex items-center gap-2 px-2.5 py-2 text-[12.5px] font-medium text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer"
                 >
-                  <AppIcon name="logout" className="text-[16px]" />
+                  <AppIcon name="logout" className="text-[15px]" />
                   <span>Sign Out</span>
                 </button>
               </div>
