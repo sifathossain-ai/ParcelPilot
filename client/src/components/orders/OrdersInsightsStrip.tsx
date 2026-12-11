@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React from 'react';
 import { COURIER_SPLIT_MOCK, OrdersCopy } from '@/data/ordersMock';
 
@@ -85,9 +86,7 @@ export default function OrdersInsightsStrip({
         <div className="flex flex-col">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-[#006d32] text-[18px]">
-                auto_awesome
-              </span>
+              <AppIcon name="auto_awesome" className="text-[#006d32] text-[18px]" />
               <h3 className="text-[14px] text-[#0b1c30] font-semibold">
                 {t.insights.aiQueue}
               </h3>
@@ -103,9 +102,7 @@ export default function OrdersInsightsStrip({
 
           <div className="p-2 rounded-lg bg-[#eff4ff] border border-[#bbcbb9]/30 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-[#0059bb] text-[16px]">
-                bolt
-              </span>
+              <AppIcon name="bolt" className="text-[#0059bb] text-[16px]" />
               <span className="font-medium text-[12px] text-[#0b1c30]">
                 {t.insights.batchResolve}
               </span>
@@ -141,17 +138,13 @@ export default function OrdersInsightsStrip({
             <h3 className="text-[14px] text-[#0b1c30] font-semibold">
               {t.insights.fulfillmentHub}
             </h3>
-            <span className="material-symbols-outlined text-[#565e74] text-[18px]">
-              hub
-            </span>
+            <AppIcon name="hub" className="text-[#565e74] text-[18px]" />
           </div>
 
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between p-2 rounded-lg bg-[#eff4ff]">
               <div className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[#006d32] text-[16px]">
-                  done_all
-                </span>
+                <AppIcon name="done_all" className="text-[#006d32] text-[16px]" />
                 <span className="font-medium text-[12px] text-[#0b1c30]">
                   {t.insights.bulkManifest}
                 </span>
@@ -163,9 +156,7 @@ export default function OrdersInsightsStrip({
 
             <div className="flex items-center justify-between p-2 rounded-lg bg-[#eff4ff]">
               <div className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[#0059bb] text-[16px]">
-                  schedule
-                </span>
+                <AppIcon name="schedule" className="text-[#0059bb] text-[16px]" />
                 <span className="font-medium text-[12px] text-[#0b1c30]">
                   {t.insights.pickupSlot}
                 </span>

@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import DashboardSidebar from '@/components/dashboard/DashboardSidebar';
@@ -206,6 +207,7 @@ export default function SettingsPage() {
                   }
                   onSave={handleSaveAll}
                   onRegenerateHint={() => showToast(t.toastRegenerate)}
+                  onTestResult={(msg) => showToast(msg)}
                 />
                 <RegionalPreferencesCard
                   t={t}
@@ -263,9 +265,7 @@ export default function SettingsPage() {
                   onClick={handleSaveAll}
                   className="inline-flex items-center gap-1.5 h-10 px-5 rounded-lg bg-[#00d166] text-[#005324] font-semibold text-[13px] shadow-md hover:brightness-95 transition-all cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[18px]">
-                    check
-                  </span>
+                  <AppIcon name="check" className="text-[18px]" />
                   <span>{t.save}</span>
                 </button>
               </div>
@@ -277,9 +277,7 @@ export default function SettingsPage() {
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-20 right-6 z-50 bg-[#213145] text-[#eaf1ff] px-4 py-2.5 rounded-lg shadow-xl flex items-center gap-2 text-[13px] font-medium">
-          <span className="material-symbols-outlined text-[#64ff92] text-[20px]">
-            check_circle
-          </span>
+          <AppIcon name="check_circle" className="text-[#64ff92] text-[20px]" />
           <span>{toastMessage}</span>
         </div>
       )}

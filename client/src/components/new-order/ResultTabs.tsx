@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React from 'react';
 import { NewOrderCopy } from '@/data/newOrderMock';
 
@@ -35,18 +36,18 @@ export function ResultTabs({ t, view, onChangeView, confidence }: ResultTabsProp
     <div className="bg-white rounded-xl p-2 shadow-sm border border-[#bbcbb9]/20 flex items-center justify-between flex-wrap gap-2">
       <div className="flex items-center bg-[#eff4ff] p-1 rounded-lg">
         <button type="button" onClick={() => onChangeView('result')} className={tabClass(view === 'result')}>
-          <span className="material-symbols-outlined text-[16px] text-[#006d32]">done_all</span>
+          <AppIcon name="done_all" className="text-[16px] text-[#006d32]" />
           <span>{t.extractedResult}</span>
         </button>
         <button type="button" onClick={() => onChangeView('scanning')} className={tabClass(view === 'scanning')}>
-          <span className="material-symbols-outlined text-[16px]">sensors</span>
+          <AppIcon name="sensors" className="text-[16px]" />
           <span>{t.loadingPreview}</span>
         </button>
       </div>
 
       {confidence !== null && (
         <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full ${tone}`}>
-          <span className="material-symbols-outlined text-[18px] text-[#006d32]">{icon}</span>
+          <AppIcon name={icon} className="text-[18px] text-[#006d32]" />
           <span className="text-[13px] font-bold">
             {level} {t.confidence} ({confidence}%)
           </span>
@@ -62,14 +63,12 @@ export function ScanningPreview({ t }: { t: NewOrderCopy }) {
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-[#00d166]/20 flex items-center justify-center">
-            <span className="material-symbols-outlined text-[#00d166] text-[24px] animate-spin">sync</span>
+            <AppIcon name="sync" className="text-[#00d166] text-[24px] animate-spin" />
           </div>
           <div>
             <h3 className="text-[18px] font-semibold text-[#0b1c30] flex items-center gap-2">
               <span>{t.scanningTitle}</span>
-              <span className="material-symbols-outlined text-[#00d166] text-[18px] animate-bounce">
-                auto_awesome
-              </span>
+              <AppIcon name="auto_awesome" className="text-[#00d166] text-[18px] animate-bounce" />
             </h3>
             <p className="text-[12px] text-[#565e74]">{t.scanningDesc}</p>
           </div>
@@ -94,7 +93,7 @@ export function ScanningPreview({ t }: { t: NewOrderCopy }) {
       </div>
 
       <div className="p-3 bg-[#e5eeff] rounded-lg flex items-center gap-2 text-[#565e74] text-[12px]">
-        <span className="material-symbols-outlined text-[18px] text-[#006d32]">model_training</span>
+        <AppIcon name="model_training" className="text-[18px] text-[#006d32]" />
         <span>Matched NLP intent: &quot;Delivery_Order_COD&quot; with named entity tokens detected.</span>
       </div>
     </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useState } from 'react';
 import {
   AttentionItem,
@@ -19,6 +20,7 @@ interface AttentionAndRosterProps {
   onBookOrder: (orderId: string) => void;
   onInspectOrder: (order: ConsignmentOrder, mode: 'track' | 'receipt') => void;
   onViewAllOrders: () => void;
+  onRefresh?: () => Promise<void> | void;
 }
 
 const STATUS_FILTERS: ('ALL' | OrderStatus)[] = [
@@ -40,6 +42,7 @@ export default function AttentionAndRoster({
   onBookOrder,
   onInspectOrder,
   onViewAllOrders,
+  onRefresh,
 }: AttentionAndRosterProps) {
   const [statusFilter, setStatusFilter] = useState<'ALL' | OrderStatus>('ALL');
   const [filterOpen, setFilterOpen] = useState(false);
@@ -64,12 +67,18 @@ export default function AttentionAndRoster({
     );
   });
 
-  const handleRefresh = () => {
+  const handleRefresh = async () => {
     setIsRefreshing(true);
-    setTimeout(() => {
-      setIsRefreshing(false);
+    try {
+      if (onRefresh) {
+        await onRefresh();
+      }
       setSyncText('Synchronized just now');
-    }, 550);
+    } finally {
+      setTimeout(() => {
+        setIsRefreshing(false);
+      }, 400);
+    }
   };
 
   return (
@@ -79,9 +88,7 @@ export default function AttentionAndRoster({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-[#d3e4fe] flex items-center justify-center text-[#0059bb]">
-              <span className="material-symbols-outlined text-[20px]">
-                {attentionItems.length > 0 ? 'warning' : 'verified'}
-              </span>
+              <AppIcon name={attentionItems.length > 0 ? 'warning' : 'verified'} className="text-[20px]" />
             </div>
             <h3 className="text-[16px] font-bold text-[#0b1c30]">
               {attentionItems.length > 0
@@ -145,13 +152,9 @@ export default function AttentionAndRoster({
                     onClick={() => onResolveAttention(item)}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-[#0b1c30] font-semibold text-[12px] shadow-xs hover:bg-[#dce9ff] transition-colors shrink-0 cursor-pointer"
                   >
-                    <span
-                      className={`material-symbols-outlined text-[15px] ${
+                    <AppIcon name={isError ? 'phone_in_talk' : 'edit_location'} className={`text-[15px] ${
                         isError ? 'text-[#ba1a1a]' : 'text-[#0059bb]'
-                      }`}
-                    >
-                      {isError ? 'phone_in_talk' : 'edit_location'}
-                    </span>
+                      }`} />
                     <span>{item.actionLabel}</span>
                   </button>
                 </div>
@@ -160,9 +163,7 @@ export default function AttentionAndRoster({
           </div>
         ) : (
           <div className="p-3 bg-[#64ff92]/15 rounded-lg text-[13px] text-[#005224] font-medium flex items-center gap-2">
-            <span className="material-symbols-outlined text-[18px]">
-              check_circle
-            </span>
+            <AppIcon name="check_circle" className="text-[18px]" />
             <span>
               All customer phone numbers (+880) and Thana mappings are validated for Steadfast dispatch.
             </span>
@@ -194,9 +195,7 @@ export default function AttentionAndRoster({
                   : 'bg-[#eff4ff] text-[#565e74] hover:text-[#0b1c30]'
               }`}
             >
-              <span className="material-symbols-outlined text-[18px]">
-                filter_list
-              </span>
+              <AppIcon name="filter_list" className="text-[18px]" />
               {statusFilter !== 'ALL' && <span>{statusFilter}</span>}
             </button>
 
@@ -206,13 +205,9 @@ export default function AttentionAndRoster({
               title="Refresh"
               className="p-2 rounded-lg bg-[#eff4ff] text-[#565e74] hover:text-[#0b1c30] transition-colors cursor-pointer"
             >
-              <span
-                className={`material-symbols-outlined text-[18px] ${
+              <AppIcon name="refresh" className={`text-[18px] ${
                   isRefreshing ? 'animate-spin text-[#006d32]' : ''
-                }`}
-              >
-                refresh
-              </span>
+                }`} />
             </button>
 
             {filterOpen && (
@@ -270,7 +265,7 @@ export default function AttentionAndRoster({
                       className="hover:bg-[#eff4ff]/60 transition-colors"
                     >
                       <td className="py-3 px-4 font-semibold text-[#0059bb] text-[12px] whitespace-nowrap">
-                        {order.id}
+                        {order.displayId || order.id}
                       </td>
                       <td className="py-3 px-4">
                         <div className="font-medium text-[#0b1c30]">
@@ -291,16 +286,12 @@ export default function AttentionAndRoster({
                       <td className="py-3 px-4">
                         {highConfidence ? (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#64ff92]/30 text-[#005224] text-[11px] font-bold">
-                            <span className="material-symbols-outlined text-[13px] text-[#006d32]">
-                              verified
-                            </span>
+                            <AppIcon name="verified" className="text-[13px] text-[#006d32]" />
                             {order.aiConfidence}%
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#d3e4fe] text-[#0059bb] text-[11px] font-semibold">
-                            <span className="material-symbols-outlined text-[13px] text-[#0059bb]">
-                              help
-                            </span>
+                            <AppIcon name="help" className="text-[13px] text-[#0059bb]" />
                             {order.aiConfidence}%
                           </span>
                         )}
@@ -313,9 +304,7 @@ export default function AttentionAndRoster({
                         )}
                         {order.status === 'BOOKED' && (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#00d166] text-[#005324] text-[11px] font-bold">
-                            <span className="material-symbols-outlined text-[13px]">
-                              local_shipping
-                            </span>
+                            <AppIcon name="local_shipping" className="text-[13px]" />
                             BOOKED
                           </span>
                         )}
@@ -346,9 +335,7 @@ export default function AttentionAndRoster({
                             onClick={() => onBookOrder(order.id)}
                             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#00d166] text-[#005324] font-semibold text-[12px] hover:brightness-95 transition-all cursor-pointer"
                           >
-                            <span className="material-symbols-outlined text-[15px]">
-                              local_shipping
-                            </span>
+                            <AppIcon name="local_shipping" className="text-[15px]" />
                             <span>Book</span>
                           </button>
                         )}
@@ -359,9 +346,7 @@ export default function AttentionAndRoster({
                             onClick={() => onInspectOrder(order, 'track')}
                             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#e5eeff] text-[#0b1c30] font-semibold text-[12px] hover:bg-[#dce9ff] transition-colors cursor-pointer"
                           >
-                            <span className="material-symbols-outlined text-[15px]">
-                              near_me
-                            </span>
+                            <AppIcon name="near_me" className="text-[15px]" />
                             <span>Track</span>
                           </button>
                         )}
@@ -371,9 +356,7 @@ export default function AttentionAndRoster({
                             onClick={() => onInspectOrder(order, 'receipt')}
                             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#e5eeff] text-[#0b1c30] font-semibold text-[12px] hover:bg-[#dce9ff] transition-colors cursor-pointer"
                           >
-                            <span className="material-symbols-outlined text-[15px]">
-                              receipt
-                            </span>
+                            <AppIcon name="receipt" className="text-[15px]" />
                             <span>Receipt</span>
                           </button>
                         )}
@@ -397,9 +380,7 @@ export default function AttentionAndRoster({
             className="inline-flex items-center gap-1 font-semibold text-[13px] text-[#0059bb] hover:underline cursor-pointer"
           >
             <span>{t.viewAll}</span>
-            <span className="material-symbols-outlined text-[16px]">
-              arrow_forward
-            </span>
+            <AppIcon name="arrow_forward" className="text-[16px]" />
           </button>
         </div>
       </div>

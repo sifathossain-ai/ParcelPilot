@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React from 'react';
 import {
   CourierFields,
@@ -57,7 +58,7 @@ export default function StructuredCourierForm({ t, fields, errors, onChange }: S
             </label>
             {nameOk && (
               <span className="text-[12px] font-medium text-[#006d32] flex items-center gap-0.5">
-                <span className="material-symbols-outlined text-[14px]">check</span>
+                <AppIcon name="check" className="text-[14px]" />
                 {t.validated}
               </span>
             )}
@@ -145,7 +146,7 @@ export default function StructuredCourierForm({ t, fields, errors, onChange }: S
             </label>
             {fields.landmark.trim() && (
               <span className="text-[12px] font-medium text-[#006d32] flex items-center gap-0.5">
-                <span className="material-symbols-outlined text-[14px]">check</span>
+                <AppIcon name="check" className="text-[14px]" />
                 {t.noteDetected}
               </span>
             )}
@@ -226,9 +227,7 @@ export default function StructuredCourierForm({ t, fields, errors, onChange }: S
                 </option>
               ))}
             </select>
-            <span className="material-symbols-outlined absolute right-2.5 top-2.5 text-[#565e74] pointer-events-none text-[18px]">
-              expand_more
-            </span>
+            <AppIcon name="expand_more" className="absolute right-2.5 top-2.5 text-[#565e74] pointer-events-none text-[18px]" />
           </div>
         </div>
 

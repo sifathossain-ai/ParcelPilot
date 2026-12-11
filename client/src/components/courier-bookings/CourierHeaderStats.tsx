@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React from 'react';
 import { CourierBookingsCopy, formatBdt } from '@/data/courierBookingsMock';
 
@@ -31,7 +32,7 @@ export default function CourierHeaderStats({
         <div className="flex flex-col">
           <div className="flex items-center gap-1 text-[12px] font-medium text-[#565e74]">
             <span>{t.breadcrumbParent}</span>
-            <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+            <AppIcon name="chevron_right" className="text-[14px]" />
             <span className="text-[#0b1c30] font-semibold">{t.breadcrumbCurrent}</span>
           </div>
           <h1 className="text-[28px] sm:text-[32px] leading-[1.2] tracking-[-0.02em] font-bold text-[#0b1c30] mt-1">
@@ -47,9 +48,7 @@ export default function CourierHeaderStats({
             onClick={onGenerateManifest}
             className="inline-flex items-center gap-1.5 h-10 px-4 bg-white text-[#0b1c30] text-[13px] font-semibold rounded-lg shadow-sm border border-[#bbcbb9]/30 hover:bg-[#eff4ff] transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px] text-[#565e74]">
-              description
-            </span>
+            <AppIcon name="description" className="text-[18px] text-[#565e74]" />
             <span>{t.generateManifest}</span>
           </button>
           <button
@@ -57,7 +56,7 @@ export default function CourierHeaderStats({
             onClick={onOpenBookModal}
             className="inline-flex items-center gap-1.5 h-10 px-4 bg-[#00d166] text-[#005324] text-[13px] font-semibold rounded-lg shadow-sm hover:brightness-95 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">add_task</span>
+            <AppIcon name="add_task" className="text-[18px]" />
             <span>{t.bookConsignment}</span>
           </button>
         </div>
@@ -78,7 +77,7 @@ export default function CourierHeaderStats({
               {bookedTodayCount}
             </span>
             <span className="text-[12px] font-medium text-[#006d32] inline-flex items-center">
-              <span className="material-symbols-outlined text-[14px]">arrow_upward</span>
+              <AppIcon name="arrow_upward" className="text-[14px]" />
               {t.vsYesterday}
             </span>
           </div>

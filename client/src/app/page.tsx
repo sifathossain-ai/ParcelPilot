@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import AppIcon from '@/components/ui/AppIcon';
 import { LANDING_COPY } from '@/data/landingTranslations';
 
 export default function LandingPage() {
@@ -23,9 +24,8 @@ export default function LandingPage() {
 
   return (
     <div
-      className={`bg-brand-bg text-brand-dark min-h-screen flex flex-col font-sans ${
-        lang === 'BN' ? 'font-bangla' : ''
-      }`}
+      className={`bg-brand-bg text-brand-dark min-h-screen flex flex-col font-sans ${lang === 'BN' ? 'font-bangla' : ''
+        }`}
     >
       {/* =========================================================================
           NAVIGATION HEADER
@@ -39,7 +39,7 @@ export default function LandingPage() {
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-3 group shrink-0">
             <div className="w-10 h-10 rounded-xl bg-brand-green text-brand-dark flex items-center justify-center shadow-md shadow-brand-green/20 group-hover:scale-105 transition-transform">
-              <span className="material-symbols-outlined text-2xl font-bold">local_shipping</span>
+              <AppIcon name="local_shipping" className="text-2xl font-bold" />
             </div>
             <div className="flex flex-col">
               <span className="text-xl font-extrabold tracking-tight text-brand-dark leading-none">
@@ -134,9 +134,10 @@ export default function LandingPage() {
               className="nav-glass-cta group h-10 px-4 sm:px-5 rounded-xl inline-flex items-center justify-center gap-1.5 sm:gap-2 font-bold text-sm text-brand-dark leading-none whitespace-nowrap focus:outline-none"
             >
               <span className="relative z-10">{t.navGetStarted}</span>
-              <span className="material-symbols-outlined text-[18px] relative z-10 transition-transform duration-200 group-hover:translate-x-0.5">
-                arrow_forward
-              </span>
+              <AppIcon
+                name="arrow_forward"
+                className="text-[18px] relative z-10 transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </Link>
 
             {/* Mobile Hamburger Button */}
@@ -146,9 +147,7 @@ export default function LandingPage() {
               className="h-10 w-10 rounded-xl nav-glass-login inline-flex lg:hidden items-center justify-center text-slate-700 cursor-pointer focus:outline-none"
               aria-label="Toggle navigation menu"
             >
-              <span className="material-symbols-outlined text-2xl">
-                {mobileMenuOpen ? 'close' : 'menu'}
-              </span>
+              <AppIcon name={mobileMenuOpen ? 'close' : 'menu'} className="text-2xl" />
             </button>
           </div>
         </div>
@@ -269,14 +268,14 @@ export default function LandingPage() {
                     href="/register"
                     className="bg-brand-green hover:bg-brand-green-hover text-brand-dark font-bold text-sm px-6 py-3 rounded-xl shadow-md shadow-brand-green/20 transition-all flex items-center justify-center gap-2"
                   >
-                    <span className="material-symbols-outlined text-lg">bolt</span>
+                    <AppIcon name="bolt" className="text-lg" />
                     <span>{t.heroCtaPrimary}</span>
                   </Link>
                   <a
                     href="#how-it-works"
                     className="bg-white/85 hover:bg-white text-brand-dark border border-brand-border font-semibold text-sm px-5 py-3 rounded-xl transition-all flex items-center justify-center gap-2 shadow-xs"
                   >
-                    <span className="material-symbols-outlined text-brand-blue text-lg">play_circle</span>
+                    <AppIcon name="play_circle" className="text-brand-blue text-lg" />
                     <span>{t.heroCtaSecondary}</span>
                   </a>
                 </div>
@@ -306,101 +305,111 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* Right Column: Interactive Visual Card Mockup (5 cols) */}
-            <div className="lg:col-span-5 relative w-full">
-              <div className="relative bg-white rounded-2xl p-5 shadow-xl border border-brand-border space-y-3.5">
-                {/* Header with dots and badge */}
-                <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                    <span className="text-xs font-medium text-slate-500 ml-1.5">{t.mockEngineTitle}</span>
+            {/* Right Column: Clean Order Preview Card (5 cols) */}
+            <div className="lg:col-span-5 w-full">
+              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.08)] overflow-hidden">
+                {/* Card Header */}
+                <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                    <AppIcon name="chat_bubble" className="text-[16px] text-brand-blue" />
+                    <span>{t.mockEngineTitle}</span>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>{t.mockEngineLive}
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    {t.mockEngineLive}
                   </span>
                 </div>
 
-                {/* Raw customer chat box */}
-                <div className="bg-slate-50 rounded-xl p-3 border border-slate-200">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-sm text-brand-blue">chat</span>{t.mockCustomerChat}
-                    </span>
-                    <span className="text-[11px] text-slate-500">{t.mockMessenger}</span>
-                  </div>
-                  <div className="p-2.5 bg-white rounded-lg text-xs text-slate-700 border-l-2 border-amber-400 shadow-xs leading-relaxed font-bangla">
-                    “ভাইয়া মিরপুর ১০ গোলচক্করের পেছনে রহিম বিল্ডিং ৩য় তলা ফ্ল্যাট বি-২। ফোন ০১৭৮৮৯৯১২৩৪, ক্যাশ অন ডেলিভারি ১২৫০ টাকা।”
-                  </div>
-                </div>
-
-                {/* Parsing indicator pill */}
-                <div className="flex items-center justify-center -my-1.5 relative z-10">
-                  <div className="bg-slate-900 text-white px-3 py-0.5 rounded-full shadow-sm text-[11px] font-medium flex items-center gap-1.5 border border-slate-700">
-                    <span className="material-symbols-outlined text-xs text-brand-green">sync</span>
-                    <span>{t.mockParsedIn}</span>
-                  </div>
-                </div>
-
-                {/* Verified consignment card */}
-                <div className="bg-emerald-50/60 rounded-xl p-3.5 border border-emerald-200 space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-sm text-emerald-600">verified</span>{t.mockVerified}
-                    </span>
-                    <span className="bg-white px-2 py-0.5 rounded border border-emerald-300 text-emerald-700 text-[11px] font-semibold">
-                      {t.mockConfidence}
-                    </span>
+                <div className="p-5 space-y-4">
+                  {/* Raw Customer Chat Bubble */}
+                  <div className="rounded-xl bg-slate-50 px-4 py-3 border border-slate-100">
+                    <p className="text-[13px] text-slate-700 leading-relaxed font-bangla">
+                      “মিরপুর ১০, রহিম বিল্ডিং ৩য় তলা। রহিম উদ্দিন, ০১৭৮৮৯৯১২৩৪, ১২৫০ টাকা।”
+                    </p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div className="bg-white p-2 rounded-lg border border-slate-200">
-                      <span className="text-slate-400 block text-[10px] font-semibold uppercase">{t.mockRecipientLabel}</span>
-                      <span className="text-brand-dark font-semibold truncate block">রহিম উদ্দিন (Rahim)</span>
-                    </div>
-                    <div className="bg-white p-2 rounded-lg border border-slate-200">
-                      <span className="text-slate-400 block text-[10px] font-semibold uppercase">{t.mockPhoneLabel}</span>
-                      <span className="text-emerald-700 font-semibold block">+880 1788-991234</span>
-                    </div>
-                    <div className="col-span-2 bg-white p-2 rounded-lg border border-slate-200">
-                      <span className="text-slate-400 block text-[10px] font-semibold uppercase">{t.mockAddressLabel}</span>
-                      <span className="text-slate-700 block truncate">Flat B-2, 3rd Floor, Rahim Building, Mirpur 10, Dhaka</span>
-                    </div>
-                    <div className="bg-white p-2 rounded-lg border border-slate-200">
-                      <span className="text-slate-400 block text-[10px] font-semibold uppercase">{t.mockThanaLabel}</span>
-                      <span className="text-brand-dark font-semibold block">Mirpur 10 • Dhaka</span>
-                    </div>
-                    <div className="bg-white p-2 rounded-lg border border-slate-200 flex items-center justify-between">
-                      <div>
-                        <span className="text-slate-400 block text-[10px] font-semibold uppercase">{t.mockCodLabel}</span>
-                        <span className="text-brand-dark font-bold block">৳1,250</span>
+                  {/* Subtle Transition Divider */}
+                  <div className="flex items-center gap-3 text-[11px] font-medium text-slate-400">
+                    <div className="h-px flex-1 bg-slate-100" />
+                    <span className="inline-flex items-center gap-1 text-slate-500">
+                      <AppIcon name="south" className="text-[14px] text-emerald-600" />
+                      {t.mockParsedIn}
+                    </span>
+                    <div className="h-px flex-1 bg-slate-100" />
+                  </div>
+
+                  {/* Clean Structured Summary */}
+                  <div className="rounded-xl border border-slate-200/80 divide-y divide-slate-100 text-[13px]">
+                    <div className="grid grid-cols-2 divide-x divide-slate-100">
+                      <div className="px-3.5 py-2.5">
+                        <span className="block text-[11px] font-medium text-slate-400">
+                          {t.mockRecipientLabel}
+                        </span>
+                        <span className="font-semibold text-brand-dark font-bangla">
+                          রহিম উদ্দিন
+                        </span>
                       </div>
-                      <span className="bg-blue-50 text-brand-blue text-[10px] font-semibold px-1.5 py-0.5 rounded">
-                        {t.mockInsideDhaka}
+                      <div className="px-3.5 py-2.5">
+                        <span className="block text-[11px] font-medium text-slate-400">
+                          {t.mockPhoneLabel}
+                        </span>
+                        <span className="font-semibold text-emerald-700 tabular-nums">
+                          01788-991234
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="px-3.5 py-2.5">
+                      <span className="block text-[11px] font-medium text-slate-400">
+                        {t.mockAddressLabel}
+                      </span>
+                      <span className="text-slate-700 block truncate">
+                        Floor - 3, Rahim Building, Mirpur 10, Dhaka
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 divide-x divide-slate-100">
+                      <div className="px-3.5 py-2.5">
+                        <span className="block text-[11px] font-medium text-slate-400">
+                          {t.mockThanaLabel}
+                        </span>
+                        <span className="font-medium text-brand-dark">
+                          Mirpur, Dhaka
+                        </span>
+                      </div>
+                      <div className="px-3.5 py-2.5 flex items-center justify-between">
+                        <div>
+                          <span className="block text-[11px] font-medium text-slate-400">
+                            {t.mockCodLabel}
+                          </span>
+                          <span className="font-bold text-brand-dark tabular-nums">
+                            ৳1,250
+                          </span>
+                        </div>
+                        <span className="text-[11px] font-medium text-brand-blue bg-blue-50 px-2 py-0.5 rounded">
+                          {t.mockInsideDhaka}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Action & Subtle Reference */}
+                  <div className="space-y-2 pt-0.5">
+                    <Link
+                      href="/login"
+                      className="w-full bg-brand-dark hover:bg-slate-800 text-white font-semibold text-[13px] py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors"
+                    >
+                      <AppIcon name="local_shipping" className="text-[16px] text-brand-green" />
+                      <span>{t.mockDispatchBtn}</span>
+                      <AppIcon name="arrow_forward" className="text-[15px] ml-auto text-slate-400" />
+                    </Link>
+                    <div className="flex items-center justify-between text-[11px] text-slate-400 px-1">
+                      <span>{t.mockConsignmentId}</span>
+                      <span className="text-emerald-600 font-medium">
+                        {t.mockStickerGen}
                       </span>
                     </div>
                   </div>
-
-                  <Link
-                    href="/login"
-                    className="w-full bg-brand-green hover:bg-brand-green-hover text-brand-dark font-bold text-xs py-2.5 px-3 rounded-lg flex items-center justify-center gap-1.5 shadow-xs transition-all cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-sm">local_shipping</span>
-                    <span>{t.mockDispatchBtn}</span>
-                    <span className="material-symbols-outlined text-xs ml-auto">north_east</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Floating badge */}
-              <div className="hidden sm:flex items-center gap-2.5 bg-white py-2 px-3 rounded-xl shadow-lg border border-brand-border absolute -bottom-4 -left-4 z-20">
-                <div className="w-7 h-7 rounded-lg bg-brand-green text-brand-dark flex items-center justify-center font-bold">
-                  <span className="material-symbols-outlined text-base">receipt_long</span>
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-xs font-semibold text-brand-dark">{t.mockConsignmentId}</span>
-                  <span className="text-[10px] text-emerald-600 font-medium">{t.mockStickerGen}</span>
                 </div>
               </div>
             </div>
@@ -456,7 +465,7 @@ export default function LandingPage() {
             <div className="bg-white rounded-2xl p-6 border border-brand-border shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between h-full">
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-xl">schedule</span>
+                  <AppIcon name="schedule" className="text-xl" />
                 </div>
                 <span className="text-[11px] font-bold text-rose-600 uppercase tracking-wider block">{t.prob1Tag}</span>
                 <h3 className="text-lg font-bold text-brand-dark">{t.prob1Title}</h3>
@@ -474,7 +483,7 @@ export default function LandingPage() {
             <div className="bg-white rounded-2xl p-6 border border-brand-border shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between h-full">
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-xl">sync_problem</span>
+                  <AppIcon name="sync_problem" className="text-xl" />
                 </div>
                 <span className="text-[11px] font-bold text-rose-600 uppercase tracking-wider block">{t.prob2Tag}</span>
                 <h3 className="text-lg font-bold text-brand-dark">{t.prob2Title}</h3>
@@ -492,7 +501,7 @@ export default function LandingPage() {
             <div className="bg-white rounded-2xl p-6 border border-brand-border shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between h-full">
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-xl">table_chart_view</span>
+                  <AppIcon name="table_chart_view" className="text-xl" />
                 </div>
                 <span className="text-[11px] font-bold text-rose-600 uppercase tracking-wider block">{t.prob3Tag}</span>
                 <h3 className="text-lg font-bold text-brand-dark">{t.prob3Title}</h3>
@@ -534,7 +543,7 @@ export default function LandingPage() {
                   <span className="w-8 h-8 rounded-lg bg-white border border-brand-border text-brand-dark text-sm font-bold flex items-center justify-center shadow-xs">
                     1
                   </span>
-                  <span className="material-symbols-outlined text-brand-blue text-xl">content_paste</span>
+                  <AppIcon name="content_paste" className="text-brand-blue text-xl" />
                 </div>
                 <h4 className="text-base font-bold text-brand-dark">{t.step1Title}</h4>
                 <p className="text-xs text-brand-muted leading-relaxed">
@@ -553,7 +562,7 @@ export default function LandingPage() {
                   <span className="w-8 h-8 rounded-lg bg-brand-green text-brand-dark text-sm font-bold flex items-center justify-center shadow-xs">
                     2
                   </span>
-                  <span className="material-symbols-outlined text-emerald-700 text-xl">psychology</span>
+                  <AppIcon name="psychology" className="text-emerald-700 text-xl" />
                 </div>
                 <h4 className="text-base font-bold text-brand-dark">{t.step2Title}</h4>
                 <p className="text-xs text-brand-muted leading-relaxed">
@@ -572,7 +581,7 @@ export default function LandingPage() {
                   <span className="w-8 h-8 rounded-lg bg-brand-green text-brand-dark text-sm font-bold flex items-center justify-center shadow-xs">
                     3
                   </span>
-                  <span className="material-symbols-outlined text-emerald-700 text-xl">local_shipping</span>
+                  <AppIcon name="local_shipping" className="text-emerald-700 text-xl" />
                 </div>
                 <h4 className="text-base font-bold text-brand-dark">{t.step3Title}</h4>
                 <p className="text-xs text-brand-muted leading-relaxed">
@@ -609,7 +618,7 @@ export default function LandingPage() {
             <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-xs hover:border-brand-green hover:shadow-md transition-all flex flex-col justify-between h-full">
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-xl">translate</span>
+                  <AppIcon name="translate" className="text-xl" />
                 </div>
                 <h3 className="text-lg font-bold text-brand-dark">{t.feat1Title}</h3>
                 <p className="text-sm text-brand-muted leading-relaxed">
@@ -622,7 +631,7 @@ export default function LandingPage() {
             <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-xs hover:border-brand-green hover:shadow-md transition-all flex flex-col justify-between h-full">
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
-                  <span className="material-symbols-outlined text-xl">verified_user</span>
+                  <AppIcon name="verified_user" className="text-xl" />
                 </div>
                 <h3 className="text-lg font-bold text-brand-dark">{t.feat2Title}</h3>
                 <p className="text-sm text-brand-muted leading-relaxed">
@@ -635,7 +644,7 @@ export default function LandingPage() {
             <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-xs hover:border-brand-green hover:shadow-md transition-all flex flex-col justify-between h-full">
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-xl">receipt_long</span>
+                  <AppIcon name="receipt_long" className="text-xl" />
                 </div>
                 <h3 className="text-lg font-bold text-brand-dark">{t.feat3Title}</h3>
                 <p className="text-sm text-brand-muted leading-relaxed">
@@ -648,7 +657,7 @@ export default function LandingPage() {
             <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-xs hover:border-brand-green hover:shadow-md transition-all flex flex-col justify-between h-full">
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
-                  <span className="material-symbols-outlined text-xl">sync_alt</span>
+                  <AppIcon name="sync_alt" className="text-xl" />
                 </div>
                 <h3 className="text-lg font-bold text-brand-dark">{t.feat4Title}</h3>
                 <p className="text-sm text-brand-muted leading-relaxed">
@@ -661,7 +670,7 @@ export default function LandingPage() {
             <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-xs hover:border-brand-green hover:shadow-md transition-all flex flex-col justify-between h-full">
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-xl">query_stats</span>
+                  <AppIcon name="query_stats" className="text-xl" />
                 </div>
                 <h3 className="text-lg font-bold text-brand-dark">{t.feat5Title}</h3>
                 <p className="text-sm text-brand-muted leading-relaxed">
@@ -674,7 +683,7 @@ export default function LandingPage() {
             <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-xs hover:border-brand-green hover:shadow-md transition-all flex flex-col justify-between h-full">
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
-                  <span className="material-symbols-outlined text-xl">lock</span>
+                  <AppIcon name="lock" className="text-xl" />
                 </div>
                 <h3 className="text-lg font-bold text-brand-dark">{t.feat6Title}</h3>
                 <p className="text-sm text-brand-muted leading-relaxed">
@@ -711,7 +720,7 @@ export default function LandingPage() {
                   className="bg-brand-green hover:bg-brand-green-hover text-brand-dark font-bold text-sm px-7 py-3.5 rounded-xl shadow-md shadow-brand-green/20 transition-all flex items-center justify-center gap-2"
                 >
                   <span>{t.bannerCta}</span>
-                  <span className="material-symbols-outlined text-base">arrow_forward</span>
+                  <AppIcon name="arrow_forward" className="text-base" />
                 </Link>
                 <span className="text-xs text-slate-400 sm:ml-2">
                   {t.bannerNote}
@@ -725,7 +734,7 @@ export default function LandingPage() {
                 {t.bannerPartner}
               </span>
               <div className="flex items-center justify-center gap-2 text-2xl font-bold">
-                <span className="material-symbols-outlined text-brand-green">bolt</span>
+                <AppIcon name="bolt" className="text-brand-green" />
                 <span>{t.bannerApiName}</span>
               </div>
               <p className="text-xs text-slate-300">
@@ -778,19 +787,19 @@ export default function LandingPage() {
                 </p>
                 <ul className="pt-5 space-y-3 text-xs sm:text-sm text-slate-700 border-t border-slate-100">
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-brand-green text-base">check</span>
+                    <AppIcon name="check" className="text-brand-green text-base" />
                     <span><strong>{t.tier1F1Bold}</strong> {t.tier1F1Rest}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-brand-green text-base">check</span>
+                    <AppIcon name="check" className="text-brand-green text-base" />
                     <span>{t.tier1F2}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-brand-green text-base">check</span>
+                    <AppIcon name="check" className="text-brand-green text-base" />
                     <span>{t.tier1F3}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-brand-green text-base">check</span>
+                    <AppIcon name="check" className="text-brand-green text-base" />
                     <span>{t.tier1F4}</span>
                   </li>
                 </ul>
@@ -824,23 +833,23 @@ export default function LandingPage() {
                 </p>
                 <ul className="pt-5 space-y-3 text-xs sm:text-sm text-slate-700 border-t border-slate-100">
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-brand-green text-base">check</span>
+                    <AppIcon name="check" className="text-brand-green text-base" />
                     <span><strong>{t.tier2F1Bold}</strong> {t.tier2F1Rest}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-brand-green text-base">check</span>
+                    <AppIcon name="check" className="text-brand-green text-base" />
                     <span>{t.tier2F2}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-brand-green text-base">check</span>
+                    <AppIcon name="check" className="text-brand-green text-base" />
                     <span>{t.tier2F3}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-brand-green text-base">check</span>
+                    <AppIcon name="check" className="text-brand-green text-base" />
                     <span>{t.tier2F4}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-brand-green text-base">check</span>
+                    <AppIcon name="check" className="text-brand-green text-base" />
                     <span>{t.tier2F5}</span>
                   </li>
                 </ul>
@@ -871,19 +880,19 @@ export default function LandingPage() {
                 </p>
                 <ul className="pt-5 space-y-3 text-xs sm:text-sm text-slate-700 border-t border-slate-100">
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-brand-green text-base">check</span>
+                    <AppIcon name="check" className="text-brand-green text-base" />
                     <span><strong>{t.tier3F1Bold}</strong> {t.tier3F1Rest}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-brand-green text-base">check</span>
+                    <AppIcon name="check" className="text-brand-green text-base" />
                     <span>{t.tier3F2}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-brand-green text-base">check</span>
+                    <AppIcon name="check" className="text-brand-green text-base" />
                     <span>{t.tier3F3}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-brand-green text-base">check</span>
+                    <AppIcon name="check" className="text-brand-green text-base" />
                     <span>{t.tier3F4}</span>
                   </li>
                 </ul>
@@ -925,7 +934,7 @@ export default function LandingPage() {
                   className="bg-brand-green hover:bg-brand-green-hover text-brand-dark font-black text-base px-8 py-4 rounded-xl shadow-lg shadow-brand-green/30 transition-all flex items-center justify-center gap-2"
                 >
                   <span>{t.ctaButton}</span>
-                  <span className="material-symbols-outlined text-lg">arrow_forward</span>
+                  <AppIcon name="arrow_forward" className="text-lg" />
                 </Link>
               </div>
               <p className="text-xs text-slate-400">
@@ -946,7 +955,7 @@ export default function LandingPage() {
             <div className="space-y-4 md:col-span-1">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-brand-green flex items-center justify-center text-brand-dark font-bold">
-                  <span className="material-symbols-outlined text-xl">local_shipping</span>
+                  <AppIcon name="local_shipping" className="text-xl" />
                 </div>
                 <span className="text-xl font-extrabold text-brand-dark tracking-tight">
                   Parcel<span className="text-brand-green">Pilot</span>
@@ -961,21 +970,21 @@ export default function LandingPage() {
                   className="w-8 h-8 rounded-lg bg-white border border-brand-border flex items-center justify-center hover:text-brand-green transition-colors"
                   aria-label="Email support"
                 >
-                  <span className="material-symbols-outlined text-base">mail</span>
+                  <AppIcon name="mail" className="text-base" />
                 </a>
                 <a
                   href="tel:+8801700000000"
                   className="w-8 h-8 rounded-lg bg-white border border-brand-border flex items-center justify-center hover:text-brand-green transition-colors"
                   aria-label="Phone hotline"
                 >
-                  <span className="material-symbols-outlined text-base">call</span>
+                  <AppIcon name="call" className="text-base" />
                 </a>
                 <a
                   href="#contact"
                   className="w-8 h-8 rounded-lg bg-white border border-brand-border flex items-center justify-center hover:text-brand-green transition-colors"
                   aria-label="Live chat"
                 >
-                  <span className="material-symbols-outlined text-base">chat</span>
+                  <AppIcon name="chat" className="text-base" />
                 </a>
               </div>
             </div>

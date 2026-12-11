@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -61,7 +62,7 @@ function AuthCallbackContent() {
       {status === 'success' && (
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 rounded-full bg-[#e8f5e9] text-[#006d32] flex items-center justify-center">
-            <span className="material-symbols-outlined text-3xl">check_circle</span>
+            <AppIcon name="check_circle" className="text-3xl" />
           </div>
           <h2 className="text-xl font-bold text-[#0b1c30]">Connected Successfully!</h2>
           <p className="text-sm text-slate-500">Redirecting to dashboard...</p>
@@ -71,7 +72,7 @@ function AuthCallbackContent() {
       {status === 'error' && (
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 rounded-full bg-[#fde8e8] text-[#ba1a1a] flex items-center justify-center">
-            <span className="material-symbols-outlined text-3xl">error</span>
+            <AppIcon name="error" className="text-3xl" />
           </div>
           <h2 className="text-xl font-bold text-[#ba1a1a]">Authentication Failed</h2>
           <p className="text-sm text-slate-600">{errorMessage}</p>

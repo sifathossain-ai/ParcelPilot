@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -201,7 +202,7 @@ export default function LoginPage() {
           {/* Brand Logo & Tagline */}
           <Link href="/" className="flex items-center gap-2.5 group">
             <div className="w-9 h-9 rounded-lg bg-[#006d32] flex items-center justify-center text-white shadow-sm transition-transform group-hover:scale-105">
-              <span className="material-symbols-outlined text-[22px]">local_shipping</span>
+              <AppIcon name="local_shipping" className="text-[22px]" />
             </div>
             <div className="flex flex-col">
               <span className="text-[18px] font-bold text-[#0b1c30] leading-none tracking-tight">
@@ -247,7 +248,7 @@ export default function LoginPage() {
               onClick={() => alert(lang === 'EN' ? 'Need help? Contact support at support@parcelpilot.bd or call +880 9612-000000' : 'সহায়তার জন্য ইমেইল করুন: support@parcelpilot.bd অথবা কল করুন: +৮৮০ ৯৬১২-০০০০০০')}
               className="inline-flex items-center gap-1 text-xs font-semibold text-[#3c4a3d] hover:text-[#006d32] transition-colors"
             >
-              <span className="material-symbols-outlined text-[18px]">help</span>
+              <AppIcon name="help" className="text-[18px]" />
               <span>{t.support}</span>
             </button>
 
@@ -256,7 +257,7 @@ export default function LoginPage() {
               href="/"
               className="inline-flex items-center gap-1 text-xs font-semibold text-[#0059bb] hover:text-[#0b1c30] transition-colors"
             >
-              <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+              <AppIcon name="arrow_back" className="text-[18px]" />
               <span>{t.backHome}</span>
             </Link>
           </div>
@@ -277,14 +278,9 @@ export default function LoginPage() {
             {/* Brand Icon Header */}
             <div className="flex flex-col items-center text-center mb-6">
               <div className="w-14 h-14 rounded-2xl bg-[#eff4ff] flex items-center justify-center text-[#006d32] mb-3 shadow-xs relative group">
-                <span
-                  className="material-symbols-outlined text-[32px]"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                >
-                  local_shipping
-                </span>
+                <AppIcon name="local_shipping" className="text-[32px]" />
                 <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-[#00d166] rounded-full flex items-center justify-center text-[#00210b] text-[10px] font-bold shadow-xs">
-                  <span className="material-symbols-outlined text-[11px] font-bold">bolt</span>
+                  <AppIcon name="bolt" className="text-[11px] font-bold" />
                 </span>
               </div>
               <h1 className="text-2xl sm:text-[26px] font-bold text-[#0b1c30] tracking-tight">
@@ -298,16 +294,14 @@ export default function LoginPage() {
             {/* Error Notification Banner */}
             {errorMessage && (
               <div className="mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5 animate-in fade-in duration-200">
-                <span className="material-symbols-outlined text-[18px] text-red-600 shrink-0 mt-0.5">
-                  error
-                </span>
+                <AppIcon name="error" className="text-[18px] text-red-600 shrink-0 mt-0.5" />
                 <div className="flex-1 leading-relaxed">{errorMessage}</div>
                 <button
                   type="button"
                   onClick={() => setErrorMessage(null)}
                   className="text-red-500 hover:text-red-700"
                 >
-                  <span className="material-symbols-outlined text-[16px]">close</span>
+                  <AppIcon name="close" className="text-[16px]" />
                 </button>
               </div>
             )}
@@ -316,7 +310,7 @@ export default function LoginPage() {
             {serverOffline && (
               <div className="mb-5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex flex-col gap-2">
                 <div className="flex items-center gap-1.5 font-semibold text-emerald-900">
-                  <span className="material-symbols-outlined text-[16px]">info</span>
+                  <AppIcon name="info" className="text-[16px]" />
                   <span>{t.demoLoginPrompt}</span>
                 </div>
                 <button
@@ -325,7 +319,7 @@ export default function LoginPage() {
                   className="w-full py-2 px-3 rounded-lg bg-[#00d166] hover:bg-[#00b858] text-[#00210b] font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-colors"
                 >
                   <span>{t.demoLoginBtn}</span>
-                  <span className="material-symbols-outlined text-[16px]">rocket_launch</span>
+                  <AppIcon name="rocket_launch" className="text-[16px]" />
                 </button>
               </div>
             )}
@@ -333,9 +327,7 @@ export default function LoginPage() {
             {/* Success Notification Banner */}
             {successMessage && (
               <div className="mb-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2.5 animate-in fade-in duration-200">
-                <span className="material-symbols-outlined text-[18px] text-emerald-600 shrink-0">
-                  task_alt
-                </span>
+                <AppIcon name="task_alt" className="text-[18px] text-emerald-600 shrink-0" />
                 <span className="font-semibold">{successMessage}</span>
               </div>
             )}
@@ -349,7 +341,7 @@ export default function LoginPage() {
                 </label>
                 <div className="relative flex items-center rounded-xl bg-[#eff4ff] border border-transparent focus-within:border-[#00d166] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#00d166]/30 focus-within:shadow-sm transition-all">
                   <div className="pl-3.5 flex items-center pointer-events-none text-[#64748b]">
-                    <span className="material-symbols-outlined text-[20px]">mail</span>
+                    <AppIcon name="mail" className="text-[20px]" />
                   </div>
                   <input
                     id="identifier"
@@ -380,7 +372,7 @@ export default function LoginPage() {
                 </div>
                 <div className="relative flex items-center rounded-xl bg-[#eff4ff] border border-transparent focus-within:border-[#00d166] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#00d166]/30 focus-within:shadow-sm transition-all">
                   <div className="pl-3.5 flex items-center pointer-events-none text-[#64748b]">
-                    <span className="material-symbols-outlined text-[20px]">lock</span>
+                    <AppIcon name="lock" className="text-[20px]" />
                   </div>
                   <input
                     id="passwordField"
@@ -397,9 +389,7 @@ export default function LoginPage() {
                     aria-label="Toggle password visibility"
                     className="pr-3.5 pl-2 h-full flex items-center text-[#64748b] hover:text-[#0b1c30] transition-colors"
                   >
-                    <span className="material-symbols-outlined text-[20px]">
-                      {showPassword ? 'visibility_off' : 'visibility'}
-                    </span>
+                    <AppIcon name={showPassword ? 'visibility_off' : 'visibility'} className="text-[20px]" />
                   </button>
                 </div>
               </div>
@@ -416,7 +406,7 @@ export default function LoginPage() {
                   <span className="text-xs text-[#0b1c30] font-medium">{t.rememberMe}</span>
                 </label>
                 <span className="text-xs text-[#64748b] flex items-center gap-1 font-medium">
-                  <span className="material-symbols-outlined text-[15px] text-[#006d32]">shield</span>
+                  <AppIcon name="shield" className="text-[15px] text-[#006d32]" />
                   {t.sessionDuration}
                 </span>
               </div>
@@ -429,15 +419,13 @@ export default function LoginPage() {
               >
                 {isLoading ? (
                   <>
-                    <span className="material-symbols-outlined animate-spin text-[18px]">
-                      progress_activity
-                    </span>
+                    <AppIcon name="progress_activity" className="animate-spin text-[18px]" />
                     <span>{t.authenticating}</span>
                   </>
                 ) : (
                   <>
                     <span>{t.signInButton}</span>
-                    <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    <AppIcon name="arrow_forward" className="text-[18px]" />
                   </>
                 )}
               </button>
@@ -505,7 +493,7 @@ export default function LoginPage() {
           <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 border border-slate-100 flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-[#006d32]">
-                <span className="material-symbols-outlined text-[24px]">lock_reset</span>
+                <AppIcon name="lock_reset" className="text-[24px]" />
                 <h3 className="font-bold text-base text-[#0b1c30]">
                   {lang === 'EN' ? 'Reset Password' : 'পাসওয়ার্ড রিসেট'}
                 </h3>
@@ -515,7 +503,7 @@ export default function LoginPage() {
                 onClick={() => setShowForgotModal(false)}
                 className="text-slate-400 hover:text-slate-700 p-1"
               >
-                <span className="material-symbols-outlined text-[20px]">close</span>
+                <AppIcon name="close" className="text-[20px]" />
               </button>
             </div>
             <p className="text-xs text-[#475569] leading-relaxed">

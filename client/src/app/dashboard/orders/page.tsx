@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import AppIcon from '@/components/ui/AppIcon';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import DashboardSidebar from '@/components/dashboard/DashboardSidebar';
 import DashboardTopbar from '@/components/dashboard/DashboardTopbar';
@@ -12,6 +13,15 @@ import OrdersDataTable, {
 import OrdersInsightsStrip from '@/components/orders/OrdersInsightsStrip';
 import OrderDetailsModal from '@/components/orders/OrderDetailsModal';
 import { AuthUser, clearAuthSession, getStoredUser } from '@/lib/auth';
+import {
+  dispatchOrderApi,
+  fetchOrdersApi,
+  hasRealAuthToken,
+  mapBackendOrderToOrderRecord,
+  seedSampleOrdersApi,
+  testCourierConnectionApi,
+  updateOrderApi,
+} from '@/lib/orders';
 import { DashboardNavKey } from '@/data/dashboardMock';
 import {
   ConfidenceFilter,
@@ -52,10 +62,13 @@ export default function OrdersPage() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const [orders, setOrders] = useState<OrderRecord[]>(INITIAL_ORDERS_LIST);
+  const [isLiveBackend, setIsLiveBackend] = useState(false);
+  const [loadingOrders, setLoadingOrders] = useState(false);
+  const [seedingDemo, setSeedingDemo] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<OrderStatusFilter>('ALL');
   const [districtFilter, setDistrictFilter] = useState<string>('All Districts');
-  const [datePreset, setDatePreset] = useState<DateRangePreset>('OCT_19_25');
+  const [datePreset, setDatePreset] = useState<DateRangePreset>('ALL');
   const [confidenceFilter, setConfidenceFilter] =
     useState<ConfidenceFilter>('ALL');
 
@@ -92,59 +105,92 @@ export default function OrdersPage() {
 
   const t = ORDERS_COPY[lang];
 
-  const later = (fn: () => void, ms: number) => {
+  const later = useCallback((fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
-  };
+  }, []);
 
-  const showToast = (type: 'success' | 'error', text: string) => {
-    setToast({ type, text });
-    later(() => setToast(null), 2800);
-  };
+  const showToast = useCallback(
+    (type: 'success' | 'error', text: string) => {
+      setToast({ type, text });
+      later(() => setToast(null), 2800);
+    },
+    [later],
+  );
+
+  const loadLocalDraftOrders = useCallback(() => {
+    try {
+      const raw = localStorage.getItem(DRAFT_ORDERS_KEY);
+      if (raw) {
+        const parsedDrafts = JSON.parse(raw) as StoredDraftOrder[];
+        if (Array.isArray(parsedDrafts) && parsedDrafts.length > 0) {
+          const converted: OrderRecord[] = parsedDrafts.map((item) => ({
+            id: item.id.startsWith('#') ? item.id : `#${item.id}`,
+            customerName: item.recipientName || 'New Customer',
+            phone: item.phone || '01700-000000',
+            address: item.fullAddress || 'Address pending verification',
+            thana: item.thana || 'Mirpur',
+            district: (item.district || 'Dhaka').split(' ')[0],
+            codAmount: Number(item.codAmount) || 1250,
+            confidence: 95,
+            status: item.status || 'READY_TO_BOOK',
+            trackingAwb: null,
+            courier: 'Steadfast',
+            dateLabel: 'Just now',
+            dayOffset: 0,
+            productSummary: 'AI Parsed Parcel',
+          }));
+          setOrders((prev) => {
+            const existingIds = new Set(prev.map((o) => o.id));
+            const fresh = converted.filter((c) => !existingIds.has(c.id));
+            return fresh.length > 0 ? [...fresh, ...prev] : prev;
+          });
+        }
+      }
+    } catch {
+      // ignore storage errors in demo mode
+    }
+  }, []);
 
   useEffect(() => {
+    let active = true;
     const timer = window.setTimeout(() => {
       setUser(getStoredUser());
-
-      // Merge any locally saved draft orders created from /dashboard/new-order
-      try {
-        const raw = localStorage.getItem(DRAFT_ORDERS_KEY);
-        if (raw) {
-          const parsedDrafts = JSON.parse(raw) as StoredDraftOrder[];
-          if (Array.isArray(parsedDrafts) && parsedDrafts.length > 0) {
-            const converted: OrderRecord[] = parsedDrafts.map((item) => ({
-              id: item.id.startsWith('#') ? item.id : `#${item.id}`,
-              customerName: item.recipientName || 'New Customer',
-              phone: item.phone || '01700-000000',
-              address: item.fullAddress || 'Address pending verification',
-              thana: item.thana || 'Mirpur',
-              district: (item.district || 'Dhaka').split(' ')[0],
-              codAmount: Number(item.codAmount) || 1250,
-              confidence: 95,
-              status: item.status || 'READY_TO_BOOK',
-              trackingAwb: null,
-              courier: 'Steadfast',
-              dateLabel: 'Just now',
-              dayOffset: 0,
-              productSummary: 'AI Parsed Parcel',
-            }));
-            setOrders((prev) => {
-              const existingIds = new Set(prev.map((o) => o.id));
-              const fresh = converted.filter((c) => !existingIds.has(c.id));
-              return fresh.length > 0 ? [...fresh, ...prev] : prev;
-            });
-          }
-        }
-      } catch {
-        // ignore storage errors in demo mode
+      if (!hasRealAuthToken()) {
+        loadLocalDraftOrders();
+        return;
       }
+
+      setIsLiveBackend(true);
+      setLoadingOrders(true);
+      void fetchOrdersApi()
+        .then((backendOrders) => {
+          if (!active) return;
+          setOrders(backendOrders.map(mapBackendOrderToOrderRecord));
+          setSelectedIds([]);
+          setEditingId(null);
+          setEditDraft(null);
+          setSyncLabel('PostgreSQL Live');
+        })
+        .catch(() => {
+          if (!active) return;
+          loadLocalDraftOrders();
+          showToast(
+            'error',
+            'Could not reach live backend. Showing local demo orders.',
+          );
+        })
+        .finally(() => {
+          if (active) setLoadingOrders(false);
+        });
     }, 0);
 
     const pending = timers.current;
     return () => {
+      active = false;
       window.clearTimeout(timer);
       pending.forEach((id) => window.clearTimeout(id));
     };
-  }, []);
+  }, [loadLocalDraftOrders, showToast]);
 
   const statusCounts = useMemo(() => {
     const counts = {
@@ -328,12 +374,40 @@ export default function OrdersPage() {
     setEditDraft((prev) => (prev ? { ...prev, [field]: value } : null));
   };
 
-  const handleSaveEdit = (id: string) => {
+  const handleSaveEdit = async (id: string) => {
     if (!editDraft) return;
     const numericCod = Number(editDraft.codAmount.replace(/,/g, '').trim());
     if (!editDraft.customerName.trim() || Number.isNaN(numericCod)) {
       showToast('error', 'Please enter a valid customer name and COD amount.');
       return;
+    }
+
+    const existing = orders.find((o) => o.id === id);
+    const nextStatus =
+      existing?.status === 'PENDING' ? 'READY_TO_BOOK' : existing?.status;
+
+    if (isLiveBackend) {
+      try {
+        const updated = await updateOrderApi(id, {
+          customerName: editDraft.customerName.trim(),
+          customerPhone: editDraft.phone.trim(),
+          fullAddress: editDraft.address.trim(),
+          thana: editDraft.thana.trim() || existing?.thana,
+          district: editDraft.district.trim() || existing?.district,
+          codAmount: Math.max(0, numericCod),
+          aiConfidence: 'HIGH',
+          status: nextStatus === 'READY_TO_BOOK' ? 'READY_TO_BOOK' : undefined,
+        });
+        const mapped = mapBackendOrderToOrderRecord(updated);
+        setOrders((prev) => prev.map((o) => (o.id === id ? mapped : o)));
+        setEditingId(null);
+        setEditDraft(null);
+        showToast('success', `Saved changes for ${mapped.displayId || id}`);
+        return;
+      } catch {
+        showToast('error', 'Failed to update order on server.');
+        return;
+      }
     }
 
     setOrders((prev) =>
@@ -356,21 +430,69 @@ export default function OrdersPage() {
     );
     setEditingId(null);
     setEditDraft(null);
-    showToast('success', `Saved changes for ${id}`);
+    showToast('success', `Saved changes for ${existing?.displayId || id}`);
   };
 
-  const handleBookOrder = (id: string) => {
+  const handleBookOrder = async (id: string) => {
+    const existing = orders.find((o) => o.id === id);
+    if (isLiveBackend) {
+      try {
+        const updated = await dispatchOrderApi(id, 'Steadfast Courier');
+        const mapped = mapBackendOrderToOrderRecord(updated);
+        setOrders((prev) => prev.map((o) => (o.id === id ? mapped : o)));
+        showToast(
+          'success',
+          `${mapped.displayId || id} booked on Steadfast (${mapped.trackingAwb || 'STDF'})`,
+        );
+        return;
+      } catch {
+        showToast('error', 'Failed to dispatch consignment via Steadfast API.');
+        return;
+      }
+    }
+
     const awb = generateAwb(id);
     setOrders((prev) =>
       prev.map((o) =>
         o.id === id ? { ...o, status: 'BOOKED', trackingAwb: awb } : o,
       ),
     );
-    showToast('success', `${id} booked on Steadfast (${awb})`);
+    showToast('success', `${existing?.displayId || id} booked on Steadfast (${awb})`);
   };
 
-  const handleBulkBookSteadfast = () => {
+  const handleBulkBookSteadfast = async () => {
     const selectedSet = new Set(selectedIds);
+    const eligible = orders.filter(
+      (o) =>
+        selectedSet.has(o.id) &&
+        (o.status === 'READY_TO_BOOK' || o.status === 'PENDING'),
+    );
+
+    if (isLiveBackend) {
+      if (eligible.length === 0) {
+        setSelectedIds([]);
+        showToast('success', 'Selected orders already have active Steadfast AWBs.');
+        return;
+      }
+      try {
+        const updatedRows = await Promise.all(
+          eligible.map((o) => dispatchOrderApi(o.id, 'Steadfast Courier')),
+        );
+        const mappedById = new Map(
+          updatedRows.map((row) => [row.id, mapBackendOrderToOrderRecord(row)]),
+        );
+        setOrders((prev) => prev.map((o) => mappedById.get(o.id) || o));
+        setSelectedIds([]);
+        showToast(
+          'success',
+          `Booked ${updatedRows.length} consignment${updatedRows.length > 1 ? 's' : ''} via Steadfast API`,
+        );
+      } catch {
+        showToast('error', 'Bulk courier dispatch failed.');
+      }
+      return;
+    }
+
     let bookedCount = 0;
     setOrders((prev) =>
       prev.map((o) => {
@@ -400,9 +522,21 @@ export default function OrdersPage() {
     }
   };
 
-  const handleBulkCancel = () => {
+  const handleBulkCancel = async () => {
     const selectedSet = new Set(selectedIds);
     const count = selectedIds.length;
+
+    if (isLiveBackend) {
+      try {
+        await Promise.all(
+          selectedIds.map((id) => updateOrderApi(id, { status: 'CANCELLED' })),
+        );
+      } catch {
+        showToast('error', 'Failed to cancel selected orders.');
+        return;
+      }
+    }
+
     setOrders((prev) =>
       prev.map((o) =>
         selectedSet.has(o.id) ? { ...o, status: 'CANCELLED' } : o,
@@ -416,7 +550,27 @@ export default function OrdersPage() {
     showToast('success', `Cancelled ${count} selected order(s)`);
   };
 
-  const handleVerifyOrder = (id: string) => {
+  const handleVerifyOrder = async (id: string) => {
+    const existing = orders.find((o) => o.id === id);
+    if (isLiveBackend) {
+      try {
+        const updated = await updateOrderApi(id, {
+          status: 'READY_TO_BOOK',
+          aiConfidence: 'HIGH',
+        });
+        const mapped = mapBackendOrderToOrderRecord(updated);
+        setOrders((prev) => prev.map((o) => (o.id === id ? mapped : o)));
+        showToast(
+          'success',
+          `${mapped.displayId || id} verified and marked Ready to Book`,
+        );
+        return;
+      } catch {
+        showToast('error', 'Failed to verify order.');
+        return;
+      }
+    }
+
     setOrders((prev) =>
       prev.map((o) =>
         o.id === id
@@ -424,22 +578,49 @@ export default function OrdersPage() {
           : o,
       ),
     );
-    showToast('success', `${id} address verified and marked Ready to Book`);
+    showToast(
+      'success',
+      `${existing?.displayId || id} address verified and marked Ready to Book`,
+    );
   };
 
-  const handleMarkDelivered = (id: string) => {
+  const handleMarkDelivered = async (id: string) => {
+    const existing = orders.find((o) => o.id === id);
+    if (isLiveBackend) {
+      try {
+        const updated = await updateOrderApi(id, { status: 'DELIVERED' });
+        const mapped = mapBackendOrderToOrderRecord(updated);
+        setOrders((prev) => prev.map((o) => (o.id === id ? mapped : o)));
+        showToast('success', `${mapped.displayId || id} marked as Delivered`);
+        return;
+      } catch {
+        showToast('error', 'Failed to update delivery status.');
+        return;
+      }
+    }
+
     setOrders((prev) =>
       prev.map((o) => (o.id === id ? { ...o, status: 'DELIVERED' } : o)),
     );
-    showToast('success', `${id} marked as Delivered`);
+    showToast('success', `${existing?.displayId || id} marked as Delivered`);
   };
 
-  const handleCancelOrder = (id: string) => {
+  const handleCancelOrder = async (id: string) => {
+    const existing = orders.find((o) => o.id === id);
+    if (isLiveBackend) {
+      try {
+        await updateOrderApi(id, { status: 'CANCELLED' });
+      } catch {
+        showToast('error', 'Failed to cancel order.');
+        return;
+      }
+    }
+
     setOrders((prev) =>
       prev.map((o) => (o.id === id ? { ...o, status: 'CANCELLED' } : o)),
     );
     setSelectedIds((prev) => prev.filter((item) => item !== id));
-    showToast('success', `${id} moved to cancelled orders`);
+    showToast('success', `${existing?.displayId || id} moved to cancelled orders`);
   };
 
   const handleRtoClaim = (order: OrderRecord) => {
@@ -449,7 +630,39 @@ export default function OrdersPage() {
     );
   };
 
-  const handleBatchResolveThanas = () => {
+  const handleBatchResolveThanas = async () => {
+    const candidates = orders
+      .filter((o) => o.confidence < 90 && o.status === 'PENDING')
+      .slice(0, 6);
+
+    if (isLiveBackend) {
+      if (candidates.length === 0) {
+        showToast('success', 'All pending Thana mappings are already resolved!');
+        return;
+      }
+      try {
+        const updatedRows = await Promise.all(
+          candidates.map((o) =>
+            updateOrderApi(o.id, {
+              status: 'READY_TO_BOOK',
+              aiConfidence: 'HIGH',
+            }),
+          ),
+        );
+        const mappedById = new Map(
+          updatedRows.map((row) => [row.id, mapBackendOrderToOrderRecord(row)]),
+        );
+        setOrders((prev) => prev.map((o) => mappedById.get(o.id) || o));
+        showToast(
+          'success',
+          `Auto-resolved ${updatedRows.length} Thana mappings with AI confidence ≥ 95%`,
+        );
+      } catch {
+        showToast('error', 'Failed to batch resolve Thana mappings.');
+      }
+      return;
+    }
+
     let resolved = 0;
     setOrders((prev) =>
       prev.map((o) => {
@@ -474,7 +687,7 @@ export default function OrdersPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'parcelpilot-orders-oct-2025.csv';
+    link.download = `parcelpilot-orders-${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
     showToast(
@@ -490,9 +703,29 @@ export default function OrdersPage() {
     window.print();
   };
 
-  const handleSyncSteadfast = () => {
+  const handleSyncSteadfast = async () => {
     if (syncing) return;
     setSyncing(true);
+    if (isLiveBackend) {
+      try {
+        const [backendOrders, health] = await Promise.all([
+          fetchOrdersApi(),
+          testCourierConnectionApi(),
+        ]);
+        setOrders(backendOrders.map(mapBackendOrderToOrderRecord));
+        setSyncLabel(lang === 'BN' ? 'এইমাত্র সিঙ্ক হয়েছে' : 'Synced just now');
+        showToast(
+          'success',
+          `PostgreSQL synced (${backendOrders.length} orders) • Courier: ${health.mode.toUpperCase()}`,
+        );
+      } catch {
+        showToast('error', 'Courier & database sync failed.');
+      } finally {
+        setSyncing(false);
+      }
+      return;
+    }
+
     later(() => {
       setSyncing(false);
       setSyncLabel(lang === 'BN' ? 'এইমাত্র সিঙ্ক হয়েছে' : 'Synced just now');
@@ -500,14 +733,42 @@ export default function OrdersPage() {
     }, 650);
   };
 
+  const handleSeedSampleOrders = async () => {
+    if (seedingDemo) return;
+    setSeedingDemo(true);
+    try {
+      const res = await seedSampleOrdersApi();
+      setOrders(res.orders.map(mapBackendOrderToOrderRecord));
+      showToast('success', `Loaded ${res.seeded} sample orders into PostgreSQL.`);
+    } catch {
+      showToast('error', 'Failed to seed sample orders.');
+    } finally {
+      setSeedingDemo(false);
+    }
+  };
+
   const handleResetFilters = () => {
     setSearchQuery('');
     setStatusFilter('ALL');
     setDistrictFilter('All Districts');
-    setDatePreset('OCT_19_25');
+    setDatePreset('ALL');
     setConfidenceFilter('ALL');
     setPage(1);
   };
+
+  const activeOrdersList = useMemo(
+    () => orders.filter((o) => o.status !== 'CANCELLED'),
+    [orders],
+  );
+  const totalCodAmount = useMemo(
+    () => activeOrdersList.reduce((sum, o) => sum + o.codAmount, 0),
+    [activeOrdersList],
+  );
+  const avgConfidenceText = useMemo(() => {
+    if (activeOrdersList.length === 0) return '95.0';
+    const sum = activeOrdersList.reduce((acc, o) => acc + o.confidence, 0);
+    return (sum / activeOrdersList.length).toFixed(1);
+  }, [activeOrdersList]);
 
   return (
     <div className="min-h-screen bg-[#f8f9ff] text-[#0b1c30] antialiased">
@@ -546,15 +807,31 @@ export default function OrdersPage() {
               totalOrders={statusCounts.ALL}
               unfulfilledCount={unfulfilledCount}
               readyToBookCount={statusCounts.READY_TO_BOOK}
-              todaysCod={214850}
-              aiParsingAvg="94.6"
+              todaysCod={totalCodAmount}
+              aiParsingAvg={avgConfidenceText}
               reviewCount={reviewQueueCount}
-              syncing={syncing}
+              syncing={syncing || loadingOrders}
               syncLabel={syncLabel}
               onSyncSteadfast={handleSyncSteadfast}
               onExportCsv={handleExportCsv}
               onBatchPrint={handleBatchPrint}
             />
+
+            {isLiveBackend && !loadingOrders && statusCounts.ALL === 0 && (
+              <div className="mb-4 rounded-xl border border-[#00d166]/40 bg-[#e8f5e9]/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="text-[13px] text-[#0b1c30]">
+                  <span className="font-bold">PostgreSQL Connected:</span> Your account currently has 0 saved orders. Create a new order with Gemini AI or load sample BD consignments.
+                </div>
+                <button
+                  type="button"
+                  onClick={handleSeedSampleOrders}
+                  disabled={seedingDemo}
+                  className="shrink-0 px-3.5 py-2 rounded-lg bg-[#006d32] text-white text-[12px] font-semibold hover:brightness-95 transition-all cursor-pointer disabled:opacity-60"
+                >
+                  {seedingDemo ? 'Loading Sample Orders...' : 'Load 5 Sample Orders'}
+                </button>
+              </div>
+            )}
 
             <OrdersFiltersBar
               t={t}
@@ -630,7 +907,7 @@ export default function OrdersPage() {
             <OrdersInsightsStrip
               t={t}
               reviewQueueCount={reviewQueueCount}
-              aiParsingAvg="94.6"
+              aiParsingAvg={avgConfidenceText}
               onConfigureRouting={() =>
                 showToast('success', 'Steadfast auto-routing is active for Dhaka & Chattogram')
               }
@@ -664,9 +941,7 @@ export default function OrdersPage() {
               : 'bg-[#ba1a1a] text-white'
           }`}
         >
-          <span className="material-symbols-outlined text-[18px]">
-            {toast.type === 'success' ? 'check_circle' : 'error'}
-          </span>
+          <AppIcon name={toast.type === 'success' ? 'check_circle' : 'error'} className="text-[18px]" />
           <span>{toast.text}</span>
         </div>
       )}

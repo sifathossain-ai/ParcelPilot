@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -47,17 +48,13 @@ export default function DashboardSidebar({
         <div className="h-16 px-4 flex items-center justify-between border-b border-slate-800/80">
           <Link href="/" className="flex items-center gap-2.5 group">
             <div className="w-8 h-8 rounded-lg bg-[#00d166] text-[#00210b] flex items-center justify-center shadow-sm transition-transform group-hover:scale-105">
-              <span className="material-symbols-outlined text-[20px] font-bold">
-                local_shipping
-              </span>
+              <AppIcon name="local_shipping" className="text-[20px] font-bold" />
             </div>
             <span className="text-[18px] font-bold text-white tracking-tight leading-none">
               ParcelPilot
             </span>
           </Link>
-          <span className="material-symbols-outlined text-[#00d166] text-[18px]">
-            send
-          </span>
+          <AppIcon name="send" className="text-[#00d166] text-[18px]" />
         </div>
 
         {/* Navigation Links */}
@@ -96,17 +93,13 @@ export default function DashboardSidebar({
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-[20px]">
-                    {item.icon}
-                  </span>
+                  <AppIcon name={item.icon} className="text-[20px]" />
                   <span>{item.label}</span>
                 </div>
 
                 {item.badge && (
                   <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#00d166]/20 text-[#00d166] text-[11px] font-semibold tracking-wider uppercase border border-[#00d166]/40">
-                    <span className="material-symbols-outlined text-[12px]">
-                      auto_awesome
-                    </span>
+                    <AppIcon name="auto_awesome" className="text-[12px]" />
                     {item.badge}
                   </span>
                 )}
@@ -121,9 +114,7 @@ export default function DashboardSidebar({
         <div className="bg-white/5 rounded-xl p-2.5 flex items-center justify-between border border-slate-800/80 gap-2">
           <div className="flex items-center gap-2.5 overflow-hidden min-w-0">
             <div className="w-9 h-9 rounded-lg bg-[#dce9ff]/15 border border-slate-700 flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[#64ff92] text-[20px]">
-                store
-              </span>
+              <AppIcon name="store" className="text-[#64ff92] text-[20px]" />
             </div>
             <div className="flex flex-col min-w-0">
               <span className="text-white font-medium text-[13px] truncate leading-tight">
@@ -146,7 +137,7 @@ export default function DashboardSidebar({
             title="Logout"
             className="text-slate-400 hover:text-[#ffdad6] hover:bg-white/10 p-1.5 rounded-lg transition-colors cursor-pointer shrink-0"
           >
-            <span className="material-symbols-outlined text-[18px]">logout</span>
+            <AppIcon name="logout" className="text-[18px]" />
           </button>
         </div>
       </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useState, useRef, useEffect } from 'react';
 import { AuthUser } from '@/lib/auth';
 import {
@@ -61,14 +62,12 @@ export default function DashboardTopbar({
             aria-label="Open navigation menu"
             className="lg:hidden p-2 -ml-1 rounded-lg text-[#0b1c30] hover:bg-[#eff4ff] transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[22px]">menu</span>
+            <AppIcon name="menu" className="text-[22px]" />
           </button>
 
           <div className="hidden sm:flex items-center gap-2">
             <div className="w-7 h-7 rounded-md bg-[#006d32] text-white flex items-center justify-center shadow-xs">
-              <span className="material-symbols-outlined text-[16px]">
-                local_shipping
-              </span>
+              <AppIcon name="local_shipping" className="text-[16px]" />
             </div>
             <nav className="flex items-center gap-1 text-[#3c4a3d] text-[12px]">
               <button
@@ -78,9 +77,7 @@ export default function DashboardTopbar({
               >
                 Portal
               </button>
-              <span className="material-symbols-outlined text-[14px]">
-                chevron_right
-              </span>
+              <AppIcon name="chevron_right" className="text-[14px]" />
               <button
                 type="button"
                 onClick={() => onSelectNav('orders')}
@@ -88,9 +85,7 @@ export default function DashboardTopbar({
               >
                 Logistics Roster
               </button>
-              <span className="material-symbols-outlined text-[14px] hidden md:inline">
-                chevron_right
-              </span>
+              <AppIcon name="chevron_right" className="text-[14px] hidden md:inline" />
               <span className="text-[#0b1c30] font-semibold">Dhaka North Hub</span>
             </nav>
           </div>
@@ -99,9 +94,7 @@ export default function DashboardTopbar({
         {/* Center: Search Input */}
         <div className="flex-1 max-w-lg mx-1 sm:mx-4">
           <div className="relative flex items-center">
-            <span className="material-symbols-outlined absolute left-3 text-[#565e74] text-[18px] pointer-events-none">
-              search
-            </span>
+            <AppIcon name="search" className="absolute left-3 text-[#565e74] text-[18px] pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -116,7 +109,7 @@ export default function DashboardTopbar({
                 className="absolute right-2.5 text-[#565e74] hover:text-[#0b1c30] cursor-pointer"
                 title="Clear search"
               >
-                <span className="material-symbols-outlined text-[16px]">close</span>
+                <AppIcon name="close" className="text-[16px]" />
               </button>
             )}
           </div>
@@ -156,7 +149,7 @@ export default function DashboardTopbar({
             onClick={onOpenNewOrder}
             className="inline-flex items-center gap-1.5 h-10 px-3 sm:px-4 bg-[#00d166] text-[#005324] font-semibold text-[13px] rounded-lg shadow-xs hover:brightness-95 transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">add</span>
+            <AppIcon name="add" className="text-[18px]" />
             <span className="hidden sm:inline">{t.newOrderShort}</span>
           </button>
 
@@ -168,9 +161,7 @@ export default function DashboardTopbar({
               aria-label="Notifications"
               className="relative p-2 text-[#3c4a3d] hover:text-[#0b1c30] hover:bg-[#eff4ff] rounded-lg transition-colors cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[22px]">
-                notifications
-              </span>
+              <AppIcon name="notifications" className="text-[22px]" />
               <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#00d166] rounded-full ring-2 ring-white" />
             </button>
 
@@ -219,11 +210,9 @@ export default function DashboardTopbar({
               className="flex items-center gap-1 cursor-pointer group"
             >
               <div className="w-8 h-8 rounded-full bg-[#006d32] flex items-center justify-center text-white shadow-xs">
-                <span className="material-symbols-outlined text-[18px]">person</span>
+                <AppIcon name="person" className="text-[18px]" />
               </div>
-              <span className="material-symbols-outlined text-[#3c4a3d] text-[18px] group-hover:text-[#0b1c30]">
-                expand_more
-              </span>
+              <AppIcon name="expand_more" className="text-[#3c4a3d] text-[18px] group-hover:text-[#0b1c30]" />
             </button>
 
             {profileOpen && (
@@ -244,9 +233,7 @@ export default function DashboardTopbar({
                   }}
                   className="w-full flex items-center gap-2 px-2.5 py-2 text-[12px] font-medium text-[#0b1c30] hover:bg-[#eff4ff] rounded-lg cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[16px]">
-                    settings
-                  </span>
+                  <AppIcon name="settings" className="text-[16px]" />
                   <span>Courier & Account Settings</span>
                 </button>
                 <button
@@ -254,9 +241,7 @@ export default function DashboardTopbar({
                   onClick={onLogout}
                   className="w-full flex items-center gap-2 px-2.5 py-2 text-[12px] font-medium text-[#ba1a1a] hover:bg-[#ffdad6]/50 rounded-lg cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[16px]">
-                    logout
-                  </span>
+                  <AppIcon name="logout" className="text-[16px]" />
                   <span>Sign Out</span>
                 </button>
               </div>

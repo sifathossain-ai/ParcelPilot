@@ -40,6 +40,7 @@ export interface WebhookTimelineEvent {
 export interface ConsignmentRecord {
   trackingCode: string;
   orderId: string;
+  backendOrderId?: string;
   recipientName: string;
   phone: string;
   destination: string;

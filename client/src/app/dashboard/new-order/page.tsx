@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import DashboardSidebar from '@/components/dashboard/DashboardSidebar';
@@ -9,15 +10,22 @@ import { ResultTabs, ResultView, ScanningPreview } from '@/components/new-order/
 import ParsedEntityHighlights from '@/components/new-order/ParsedEntityHighlights';
 import StructuredCourierForm, { FieldErrors } from '@/components/new-order/StructuredCourierForm';
 import { AuthUser, clearAuthSession, getStoredUser } from '@/lib/auth';
+import {
+  createOrderApi,
+  extractAddressApi,
+  hasRealAuthToken,
+} from '@/lib/orders';
 import { DashboardNavKey } from '@/data/dashboardMock';
 import {
   CourierFields,
+  DISTRICT_HUBS,
   EMPTY_FIELDS,
   NEW_ORDER_COPY,
   ParseResult,
   PRESET_MESSAGES,
   PresetKey,
   detectOperator,
+  formatPhone,
   parseCustomerMessage,
 } from '@/data/newOrderMock';
 
@@ -25,6 +33,17 @@ const DRAFT_ORDERS_KEY = 'parcelpilot_draft_orders';
 const DEFAULT_PRESET: PresetKey = 'mirpur';
 
 type SaveState = 'idle' | 'saving' | 'saved';
+
+function matchDistrictHub(rawDistrict?: string): string {
+  if (!rawDistrict) return DISTRICT_HUBS[0];
+  const lower = rawDistrict.toLowerCase();
+  if (lower.includes('dhaka')) return DISTRICT_HUBS[0];
+  if (lower.includes('chattogram') || lower.includes('chittagong')) return 'Chattogram';
+  const exact = DISTRICT_HUBS.find((hub) =>
+    hub.toLowerCase().includes(lower.trim()),
+  );
+  return exact || DISTRICT_HUBS[0];
+}
 
 export default function NewOrderPage() {
   const router = useRouter();
@@ -36,7 +55,7 @@ export default function NewOrderPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  // Start with the Mirpur sample so the page looks exactly like the design.
+  // Start with the Mirpur sample so the page looks clean on load.
   const initial = parseCustomerMessage(PRESET_MESSAGES[DEFAULT_PRESET].text, DEFAULT_PRESET);
   const [message, setMessage] = useState(PRESET_MESSAGES[DEFAULT_PRESET].text);
   const [activePreset, setActivePreset] = useState<PresetKey | null>(DEFAULT_PRESET);
@@ -69,28 +88,77 @@ export default function NewOrderPage() {
     later(() => setToast(null), 2800);
   };
 
-  const runParse = (text: string, preset: PresetKey | null) => {
+  const runParse = async (text: string, preset: PresetKey | null) => {
     if (!text.trim()) return;
     setIsParsing(true);
     setView('scanning');
-    // fake network delay until the real AI endpoint is wired up
+
+    const localFallback = parseCustomerMessage(text, preset);
+
+    if (hasRealAuthToken()) {
+      try {
+        const aiResult = await extractAddressApi(text);
+        const formattedCod = aiResult.codAmount
+          ? Number(aiResult.codAmount).toLocaleString('en-US')
+          : localFallback.fields.cod;
+
+        const mergedFields: CourierFields = {
+          recipientName: aiResult.customerName || localFallback.fields.recipientName,
+          phone: aiResult.customerPhone || localFallback.fields.phone,
+          altPhone: aiResult.altPhone || localFallback.fields.altPhone,
+          landmark: aiResult.landmark || localFallback.fields.landmark,
+          fullAddress: aiResult.fullAddress || localFallback.fields.fullAddress,
+          area: aiResult.area || localFallback.fields.area,
+          thana: aiResult.thana || localFallback.fields.thana,
+          district: matchDistrictHub(aiResult.district || localFallback.fields.district),
+          cod: formattedCod,
+        };
+
+        const entities = [...localFallback.entities];
+        if (mergedFields.phone && !entities.some((e) => e.kind === 'phone')) {
+          entities.push({
+            kind: 'phone',
+            match: mergedFields.phone,
+            label: formatPhone(mergedFields.phone),
+          });
+        }
+
+        setParsed({
+          entities,
+          fields: mergedFields,
+          confidence: aiResult.confidenceScore || localFallback.confidence,
+        });
+        setParsedSource(text);
+        setFields(mergedFields);
+        setErrors({});
+        setSaveState('idle');
+        setIsParsing(false);
+        setView('result');
+        if (aiResult.engine === 'gemini') {
+          showToast('success', 'Extracted with Gemini AI');
+        }
+        return;
+      } catch {
+        // Gracefully fall back to local parser if backend is offline or unauthenticated
+      }
+    }
+
     later(() => {
-      const result = parseCustomerMessage(text, preset);
-      setParsed(result);
+      setParsed(localFallback);
       setParsedSource(text);
-      setFields(result.fields);
+      setFields(localFallback.fields);
       setErrors({});
       setSaveState('idle');
       setIsParsing(false);
       setView('result');
-    }, 700);
+    }, 500);
   };
 
   const handlePreset = (key: PresetKey) => {
     const text = PRESET_MESSAGES[key].text;
     setMessage(text);
     setActivePreset(key);
-    runParse(text, key);
+    void runParse(text, key);
   };
 
   const handleMessageChange = (value: string) => {
@@ -137,7 +205,7 @@ export default function NewOrderPage() {
     return next;
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (saveState === 'saving') return;
     const nextErrors = validate();
     setErrors(nextErrors);
@@ -147,13 +215,38 @@ export default function NewOrderPage() {
     }
 
     setSaveState('saving');
-    // Save locally until the orders API is live, then redirect directly to Orders
+    const codNumeric = Number(fields.cod.replace(/,/g, '')) || 0;
+    const cleanDistrict = fields.district.split('(')[0].trim();
+
+    if (hasRealAuthToken()) {
+      try {
+        await createOrderApi({
+          rawMessage: parsedSource || message,
+          customerName: fields.recipientName.trim(),
+          customerPhone: fields.phone.trim(),
+          fullAddress: fields.fullAddress.trim(),
+          thana: fields.thana.trim(),
+          district: cleanDistrict,
+          area: fields.area.trim(),
+          landmark: fields.landmark.trim(),
+          codAmount: codNumeric,
+          aiConfidence: String(parsed?.confidence ?? 95),
+        });
+        setSaveState('saved');
+        showToast('success', t.savedToast);
+        router.push('/dashboard/orders');
+        return;
+      } catch {
+        // Fall through to local draft fallback if server is temporarily unreachable
+      }
+    }
+
     try {
       const existing = JSON.parse(localStorage.getItem(DRAFT_ORDERS_KEY) || '[]');
       const order = {
         id: `PP-${Date.now().toString().slice(-6)}`,
         ...fields,
-        codAmount: Number(fields.cod.replace(/,/g, '')),
+        codAmount: codNumeric,
         confidence: parsed?.confidence ?? 95,
         rawMessage: parsedSource || message,
         status: 'READY_TO_BOOK',
@@ -234,7 +327,7 @@ export default function NewOrderPage() {
                 <p className="text-[14px] text-[#565e74] mt-0.5 max-w-3xl">{t.subtitle}</p>
               </div>
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#eff4ff] border border-[#bbcbb9]/30 self-start lg:self-auto">
-                <span className="material-symbols-outlined text-[#006d32] text-[18px]">verified</span>
+                <AppIcon name="verified" className="text-[#006d32] text-[18px]" />
                 <span className="text-[13px] font-semibold">{t.courierReady}</span>
               </div>
             </div>
@@ -250,7 +343,7 @@ export default function NewOrderPage() {
                   onChange={handleMessageChange}
                   onPreset={handlePreset}
                   onClear={handleClear}
-                  onParse={() => runParse(message, activePreset)}
+                  onParse={() => void runParse(message, activePreset)}
                   textareaRef={textareaRef}
                 />
               </section>
@@ -290,19 +383,18 @@ export default function NewOrderPage() {
                       </button>
                       <button
                         type="button"
-                        onClick={handleSave}
+                        onClick={() => void handleSave()}
                         disabled={saveState === 'saving'}
                         className={`ml-auto inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-[13px] font-semibold text-white shadow-sm transition-all cursor-pointer active:scale-95 disabled:cursor-wait ${
                           saveState === 'saved' ? 'bg-[#005324]' : 'bg-[#006d32] hover:brightness-110'
                         }`}
                       >
-                        <span
-                          className={`material-symbols-outlined text-[20px] ${
+                        <AppIcon
+                          name={saveState === 'saving' ? 'sync' : saveState === 'saved' ? 'task_alt' : 'check_circle'}
+                          className={`text-[20px] ${
                             saveState === 'saving' ? 'animate-spin' : ''
                           }`}
-                        >
-                          {saveState === 'saving' ? 'sync' : saveState === 'saved' ? 'task_alt' : 'check_circle'}
-                        </span>
+                        />
                         <span>
                           {saveState === 'saving' ? t.saving : saveState === 'saved' ? t.saved : t.save}
                         </span>
@@ -324,9 +416,7 @@ export default function NewOrderPage() {
             toast.type === 'success' ? 'bg-[#0b1c30] text-white' : 'bg-[#ba1a1a] text-white'
           }`}
         >
-          <span className="material-symbols-outlined text-[18px]">
-            {toast.type === 'success' ? 'check_circle' : 'error'}
-          </span>
+          <AppIcon name={toast.type === 'success' ? 'check_circle' : 'error'} className="text-[18px]" />
           <span>{toast.text}</span>
         </div>
       )}

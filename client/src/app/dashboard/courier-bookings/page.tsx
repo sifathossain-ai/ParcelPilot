@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import AppIcon from '@/components/ui/AppIcon';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import DashboardSidebar from '@/components/dashboard/DashboardSidebar';
 import DashboardTopbar from '@/components/dashboard/DashboardTopbar';
@@ -13,6 +14,17 @@ import {
   LabelManifestModal,
 } from '@/components/courier-bookings/CourierBookingModals';
 import { AuthUser, clearAuthSession, getStoredUser } from '@/lib/auth';
+import {
+  BackendOrderStatus,
+  createOrderApi,
+  dispatchOrderApi,
+  fetchOrdersApi,
+  hasRealAuthToken,
+  mapBackendOrderToBookingRecord,
+  testCourierConnectionApi,
+  trackCourierApi,
+  updateOrderApi,
+} from '@/lib/orders';
 import { DashboardNavKey } from '@/data/dashboardMock';
 import {
   BASELINE_COUNTS,
@@ -46,6 +58,7 @@ export default function CourierBookingsPage() {
 
   const [consignments, setConsignments] =
     useState<ConsignmentRecord[]>(INITIAL_CONSIGNMENTS);
+  const [isLiveBackend, setIsLiveBackend] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [partnerFilter, setPartnerFilter] =
     useState<CourierPartnerKey>('steadfast');
@@ -73,28 +86,102 @@ export default function CourierBookingsPage() {
 
   const t = COURIER_BOOKINGS_COPY[lang];
 
+  const later = useCallback((fn: () => void, ms: number) => {
+    timers.current.push(window.setTimeout(fn, ms));
+  }, []);
+
+  const showToast = useCallback(
+    (type: 'success' | 'error', text: string) => {
+      setToast({ type, text });
+      later(() => setToast(null), 2800);
+    },
+    [later],
+  );
+
+  const hydrateTrackingTimeline = useCallback(async (trackingCode: string) => {
+    if (!trackingCode || trackingCode.startsWith('PEND-')) return;
+    try {
+      const res = await trackCourierApi(trackingCode);
+      if (res.timeline?.length) {
+        setConsignments((prev) =>
+          prev.map((row) =>
+            row.trackingCode === trackingCode
+              ? {
+                  ...row,
+                  timeline: res.timeline.map((step, idx) => ({
+                    title: step.label,
+                    subtitle: step.hub,
+                    timestamp: step.timestamp,
+                    active: idx === 0 || step.completed,
+                  })),
+                }
+              : row,
+          ),
+        );
+      }
+    } catch {
+      // Keep default timeline if tracking fetch fails
+    }
+  }, []);
+
+  const loadBookings = useCallback(async () => {
+    if (!hasRealAuthToken()) return;
+    setIsLiveBackend(true);
+    try {
+      const backendOrders = await fetchOrdersApi();
+      const mapped = backendOrders
+        .filter(
+          (o) =>
+            o.status !== 'CANCELLED' &&
+            (Boolean(o.trackingCode) || o.status !== 'PENDING'),
+        )
+        .map(mapBackendOrderToBookingRecord);
+      setConsignments(mapped);
+      setPartnerFilter('all');
+      if (mapped.length > 0) {
+        setActiveTrackingCode(mapped[0].trackingCode);
+        setSelectedCodes([mapped[0].trackingCode]);
+        void hydrateTrackingTimeline(mapped[0].trackingCode);
+      } else {
+        setActiveTrackingCode('');
+        setSelectedCodes([]);
+      }
+    } catch {
+      // Keep mock fallback if offline
+    }
+  }, [hydrateTrackingTimeline]);
+
   useEffect(() => {
-    const timer = window.setTimeout(() => setUser(getStoredUser()), 0);
+    const timer = window.setTimeout(() => {
+      setUser(getStoredUser());
+      void loadBookings();
+    }, 0);
     const pending = timers.current;
     return () => {
       window.clearTimeout(timer);
       pending.forEach((id) => window.clearTimeout(id));
     };
-  }, []);
-
-  const later = (fn: () => void, ms: number) => {
-    timers.current.push(window.setTimeout(fn, ms));
-  };
-
-  const showToast = (type: 'success' | 'error', text: string) => {
-    setToast({ type, text });
-    later(() => setToast(null), 2800);
-  };
+  }, [loadBookings]);
 
   // Track delta from newly booked or status-changed consignments relative to initial list
   const extraAddedCount = consignments.length - INITIAL_CONSIGNMENTS.length;
 
   const tabCounts = useMemo<Record<StatusTabKey, number>>(() => {
+    if (isLiveBackend) {
+      return {
+        ALL: consignments.length,
+        IN_REVIEW: consignments.filter((r) => r.status === 'IN_REVIEW').length,
+        IN_TRANSIT_GROUP: consignments.filter(
+          (r) => r.status === 'PICKED_UP' || r.status === 'IN_TRANSIT',
+        ).length,
+        OUT_FOR_DELIVERY: consignments.filter(
+          (r) => r.status === 'OUT_FOR_DELIVERY',
+        ).length,
+        DELIVERED: consignments.filter((r) => r.status === 'DELIVERED').length,
+        RETURN_RTO: consignments.filter((r) => r.status === 'RETURN_RTO').length,
+      };
+    }
+
     const countDiff = (predicate: (r: ConsignmentRecord) => boolean) =>
       consignments.filter(predicate).length -
       INITIAL_CONSIGNMENTS.filter(predicate).length;
@@ -116,7 +203,7 @@ export default function CourierBookingsPage() {
       RETURN_RTO:
         BASELINE_COUNTS.RETURN_RTO + countDiff((r) => r.status === 'RETURN_RTO'),
     };
-  }, [consignments, extraAddedCount]);
+  }, [consignments, extraAddedCount, isLiveBackend]);
 
   const filteredConsignments = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -180,6 +267,7 @@ export default function CourierBookingsPage() {
   );
 
   const isDefaultScope =
+    !isLiveBackend &&
     partnerFilter === 'steadfast' &&
     dateFilter === 'TODAY_PRESET' &&
     statusTab === 'ALL' &&
@@ -194,6 +282,14 @@ export default function CourierBookingsPage() {
     consignments.find((c) => c.trackingCode === activeTrackingCode) ||
     pageRows[0] ||
     consignments[0];
+
+  const liveDeliveredCodTotal = useMemo(
+    () =>
+      consignments
+        .filter((c) => c.status === 'DELIVERED')
+        .reduce((sum, c) => sum + c.codAmount, 0),
+    [consignments],
+  );
 
   const handleToggleSelect = (code: string) => {
     setSelectedCodes((prev) =>
@@ -214,9 +310,27 @@ export default function CourierBookingsPage() {
     }
   };
 
-  const handleSyncWebhooks = () => {
+  const handleSyncWebhooks = async () => {
     if (syncing) return;
     setSyncing(true);
+    if (isLiveBackend) {
+      try {
+        const [, health] = await Promise.all([
+          loadBookings(),
+          testCourierConnectionApi(),
+        ]);
+        showToast(
+          'success',
+          `Courier webhooks synced (${health.mode.toUpperCase()} • ${health.latencyMs}ms).`,
+        );
+      } catch {
+        showToast('error', 'Failed to sync courier events.');
+      } finally {
+        setSyncing(false);
+      }
+      return;
+    }
+
     later(() => {
       setSyncing(false);
       showToast('success', 'Steadfast & Pathao webhook events synced.');
@@ -245,7 +359,27 @@ export default function CourierBookingsPage() {
     showToast('success', `Tracking code ${code} copied to clipboard.`);
   };
 
-  const handleUpdateStatus = (code: string, status: ConsignmentStatus) => {
+  const handleUpdateStatus = async (code: string, status: ConsignmentStatus) => {
+    const targetRow = consignments.find((r) => r.trackingCode === code);
+    if (isLiveBackend && targetRow?.backendOrderId) {
+      const statusToBackend: Record<ConsignmentStatus, BackendOrderStatus> = {
+        IN_REVIEW: 'READY_TO_BOOK',
+        PICKED_UP: 'BOOKED',
+        IN_TRANSIT: 'IN_TRANSIT',
+        OUT_FOR_DELIVERY: 'IN_TRANSIT',
+        DELIVERED: 'DELIVERED',
+        RETURN_RTO: 'RETURNED',
+      };
+      try {
+        await updateOrderApi(targetRow.backendOrderId, {
+          status: statusToBackend[status],
+        });
+      } catch {
+        showToast('error', `Failed to update ${code} in PostgreSQL.`);
+        return;
+      }
+    }
+
     const labelMap: Record<ConsignmentStatus, string> = {
       IN_REVIEW: 'Address Verification in Review',
       PICKED_UP: 'Picked Up from Hub',
@@ -276,13 +410,47 @@ export default function CourierBookingsPage() {
     showToast('success', `${code} marked as ${status.replace(/_/g, ' ')}.`);
   };
 
-  const handleCreateConsignment = (input: {
+  const handleCreateConsignment = async (input: {
     recipientName: string;
     phone: string;
     destination: string;
     partner: ConsignmentRecord['partner'];
     codAmount: number;
   }) => {
+    if (isLiveBackend) {
+      try {
+        const createdOrder = await createOrderApi({
+          rawMessage: `${input.recipientName}, ${input.phone}, ${input.destination}, COD ${input.codAmount}`,
+          customerName: input.recipientName,
+          customerPhone: input.phone.replace(/\D/g, ''),
+          fullAddress: input.destination,
+          district: input.destination.split(',').pop()?.trim() || 'Dhaka',
+          codAmount: input.codAmount,
+          aiConfidence: 'HIGH',
+        });
+        const dispatchedOrder = await dispatchOrderApi(
+          createdOrder.id,
+          `${input.partner} Courier`,
+        );
+        const mapped = mapBackendOrderToBookingRecord(dispatchedOrder);
+        setConsignments((prev) => [mapped, ...prev]);
+        setPartnerFilter('all');
+        setStatusTab('ALL');
+        setPage(1);
+        setActiveTrackingCode(mapped.trackingCode);
+        setSelectedCodes((prev) => [mapped.trackingCode, ...prev]);
+        void hydrateTrackingTimeline(mapped.trackingCode);
+        showToast(
+          'success',
+          `Booked ${mapped.trackingCode} via ${input.partner} Sandbox API.`,
+        );
+        return;
+      } catch {
+        showToast('error', 'Failed to create and dispatch consignment.');
+        return;
+      }
+    }
+
     const prefix = PARTNER_PREFIX[input.partner];
     const rand = Math.floor(90428200 + Math.random() * 8000);
     const trackingCode = `${prefix}-${rand}`;
@@ -408,10 +576,18 @@ export default function CourierBookingsPage() {
           <div className="px-4 sm:px-6 lg:px-8 py-6 flex flex-col w-full">
             <CourierHeaderStats
               t={t}
-              bookedTodayCount={BASELINE_METRICS.bookedToday + extraAddedCount}
+              bookedTodayCount={
+                isLiveBackend
+                  ? consignments.length
+                  : BASELINE_METRICS.bookedToday + extraAddedCount
+              }
               inTransitCount={tabCounts.IN_TRANSIT_GROUP}
               deliveredCount={tabCounts.DELIVERED}
-              deliveredCodTotal={BASELINE_METRICS.deliveredCodTotal}
+              deliveredCodTotal={
+                isLiveBackend
+                  ? liveDeliveredCodTotal
+                  : BASELINE_METRICS.deliveredCodTotal
+              }
               rtoCount={tabCounts.RETURN_RTO}
               onGenerateManifest={handleGenerateManifest}
               onOpenBookModal={() => setBookModalOpen(true)}
@@ -455,8 +631,13 @@ export default function CourierBookingsPage() {
                   totalPages={totalPages}
                   displayTotalPages={displayTotalPages}
                   onPageChange={setPage}
-                  activeTrackingCode={activeConsignment.trackingCode}
-                  onSelectActive={(row) => setActiveTrackingCode(row.trackingCode)}
+                  activeTrackingCode={activeConsignment?.trackingCode ?? ''}
+                  onSelectActive={(row) => {
+                    setActiveTrackingCode(row.trackingCode);
+                    if (isLiveBackend) {
+                      void hydrateTrackingTimeline(row.trackingCode);
+                    }
+                  }}
                   selectedCodes={selectedCodes}
                   onToggleSelect={handleToggleSelect}
                   onToggleSelectAllPage={handleToggleSelectAllPage}
@@ -473,25 +654,27 @@ export default function CourierBookingsPage() {
               </div>
 
               {/* Right Live Webhook Log & SLA Drawer */}
-              <CourierWebhookDrawer
-                t={t}
-                consignment={activeConsignment}
-                onPrintLabel={(row) =>
-                  setPrintModal({ mode: 'stickers', items: [row] })
-                }
-                onNotifySms={(row) =>
-                  showToast(
-                    'success',
-                    `Tracking SMS sent to ${row.recipientName} (${row.phone}).`,
-                  )
-                }
-                onCallRider={(row) =>
-                  showToast(
-                    'success',
-                    `Rider contact ${row.riderPhone} ready for ${row.trackingCode}.`,
-                  )
-                }
-              />
+              {activeConsignment ? (
+                <CourierWebhookDrawer
+                  t={t}
+                  consignment={activeConsignment}
+                  onPrintLabel={(row) =>
+                    setPrintModal({ mode: 'stickers', items: [row] })
+                  }
+                  onNotifySms={(row) =>
+                    showToast(
+                      'success',
+                      `Tracking SMS sent to ${row.recipientName} (${row.phone}).`,
+                    )
+                  }
+                  onCallRider={(row) =>
+                    showToast(
+                      'success',
+                      `Rider contact ${row.riderPhone} ready for ${row.trackingCode}.`,
+                    )
+                  }
+                />
+              ) : null}
             </div>
           </div>
         </main>
@@ -522,9 +705,7 @@ export default function CourierBookingsPage() {
               : 'bg-[#ba1a1a] text-white'
           }`}
         >
-          <span className="material-symbols-outlined text-[18px]">
-            {toast.type === 'success' ? 'check_circle' : 'error'}
-          </span>
+          <AppIcon name={toast.type === 'success' ? 'check_circle' : 'error'} className="text-[18px]" />
           <span>{toast.text}</span>
         </div>
       )}

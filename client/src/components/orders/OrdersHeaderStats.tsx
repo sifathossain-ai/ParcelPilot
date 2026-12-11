@@ -1,5 +1,6 @@
 'use client';
 
+import AppIcon from '@/components/ui/AppIcon';
 import React from 'react';
 import Link from 'next/link';
 import { formatBdtAmount, OrdersCopy } from '@/data/ordersMock';
@@ -57,9 +58,7 @@ export default function OrdersHeaderStats({
             onClick={onExportCsv}
             className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-white text-[#0b1c30] font-medium text-[13px] shadow-2xs border border-[#bbcbb9]/35 hover:bg-[#eff4ff] transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px] text-[#565e74]">
-              download
-            </span>
+            <AppIcon name="download" className="text-[18px] text-[#565e74]" />
             <span>{t.exportCsv}</span>
           </button>
 
@@ -68,9 +67,7 @@ export default function OrdersHeaderStats({
             onClick={onBatchPrint}
             className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-white text-[#0b1c30] font-medium text-[13px] shadow-2xs border border-[#bbcbb9]/35 hover:bg-[#eff4ff] transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px] text-[#565e74]">
-              print
-            </span>
+            <AppIcon name="print" className="text-[18px] text-[#565e74]" />
             <span>{t.batchPrint}</span>
           </button>
 
@@ -78,7 +75,7 @@ export default function OrdersHeaderStats({
             href="/dashboard/new-order"
             className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-[#00d166] text-[#005324] font-semibold text-[13px] shadow-2xs hover:brightness-95 transition-all"
           >
-            <span className="material-symbols-outlined text-[20px]">add</span>
+            <AppIcon name="add" className="text-[20px]" />
             <span>{t.newOrder}</span>
           </Link>
         </div>
@@ -96,14 +93,12 @@ export default function OrdersHeaderStats({
               {unfulfilledCount}
             </span>
             <span className="text-[12px] text-[#0059bb] flex items-center gap-1 mt-0.5 font-medium">
-              <span className="material-symbols-outlined text-[14px]">bolt</span>
+              <AppIcon name="bolt" className="text-[14px]" />
               {readyToBookCount} {t.readyToBookNote}
             </span>
           </div>
           <div className="w-10 h-10 rounded-lg bg-[#d8e2ff]/55 flex items-center justify-center text-[#0059bb] shrink-0">
-            <span className="material-symbols-outlined text-[22px]">
-              local_shipping
-            </span>
+            <AppIcon name="local_shipping" className="text-[22px]" />
           </div>
         </div>
 
@@ -117,16 +112,12 @@ export default function OrdersHeaderStats({
               ৳ {formatBdtAmount(todaysCod)}
             </span>
             <span className="text-[12px] text-[#006d32] flex items-center gap-1 mt-0.5 font-medium">
-              <span className="material-symbols-outlined text-[14px]">
-                trending_up
-              </span>
+              <AppIcon name="trending_up" className="text-[14px]" />
               +14.2%
             </span>
           </div>
           <div className="w-10 h-10 rounded-lg bg-[#64ff92]/40 flex items-center justify-center text-[#006d32] shrink-0">
-            <span className="material-symbols-outlined text-[22px]">
-              payments
-            </span>
+            <AppIcon name="payments" className="text-[22px]" />
           </div>
         </div>
 
@@ -140,16 +131,12 @@ export default function OrdersHeaderStats({
               {aiParsingAvg}%
             </span>
             <span className="text-[12px] text-[#3c4a3d] flex items-center gap-1 mt-0.5">
-              <span className="material-symbols-outlined text-[14px]">
-                verified
-              </span>
+              <AppIcon name="verified" className="text-[14px]" />
               {reviewCount} {t.reviewsSuffix}
             </span>
           </div>
           <div className="w-10 h-10 rounded-lg bg-[#dce9ff] flex items-center justify-center text-[#0b1c30] shrink-0">
-            <span className="material-symbols-outlined text-[22px]">
-              auto_fix_high
-            </span>
+            <AppIcon name="auto_fix_high" className="text-[22px]" />
           </div>
         </div>
 
@@ -168,20 +155,14 @@ export default function OrdersHeaderStats({
               {t.operational}
             </span>
             <span className="text-[12px] text-[#006d32] flex items-center gap-1 mt-0.5 font-medium">
-              <span
-                className={`material-symbols-outlined text-[14px] ${
+              <AppIcon name="sync" className={`text-[14px] ${
                   syncing ? 'animate-spin' : ''
-                }`}
-              >
-                sync
-              </span>
+                }`} />
               {syncLabel}
             </span>
           </div>
           <div className="w-10 h-10 rounded-lg bg-[#e5eeff] flex items-center justify-center text-[#3c4a3d] shrink-0">
-            <span className="material-symbols-outlined text-[22px]">
-              cloud_done
-            </span>
+            <AppIcon name="cloud_done" className="text-[22px]" />
           </div>
         </button>
       </div>
