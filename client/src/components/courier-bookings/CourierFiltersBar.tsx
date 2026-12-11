@@ -60,75 +60,37 @@ export default function CourierFiltersBar({
     key: StatusTabKey;
     label: string;
     count: number;
-    idleClass: string;
-    activeClass: string;
   }[] = [
-    {
-      key: 'ALL',
-      label: t.tabAll,
-      count: tabCounts.ALL,
-      idleClass: 'bg-[#eff4ff] text-[#565e74] hover:text-[#0b1c30]',
-      activeClass: 'bg-[#0b1c30] text-[#f8f9ff]',
-    },
-    {
-      key: 'IN_REVIEW',
-      label: t.tabInReview,
-      count: tabCounts.IN_REVIEW,
-      idleClass: 'bg-[#eff4ff] text-[#565e74] hover:text-[#0b1c30]',
-      activeClass: 'bg-[#0b1c30] text-[#f8f9ff]',
-    },
-    {
-      key: 'IN_TRANSIT_GROUP',
-      label: t.tabInTransit,
-      count: tabCounts.IN_TRANSIT_GROUP,
-      idleClass: 'bg-[#0059bb]/10 text-[#0059bb] hover:bg-[#0059bb]/20',
-      activeClass: 'bg-[#0059bb] text-white shadow-xs',
-    },
-    {
-      key: 'OUT_FOR_DELIVERY',
-      label: t.tabOutForDelivery,
-      count: tabCounts.OUT_FOR_DELIVERY,
-      idleClass: 'bg-[#eff4ff] text-[#565e74] hover:text-[#0b1c30]',
-      activeClass: 'bg-[#0070ea] text-white shadow-xs',
-    },
-    {
-      key: 'DELIVERED',
-      label: t.tabDelivered,
-      count: tabCounts.DELIVERED,
-      idleClass: 'bg-[#006d32]/10 text-[#006d32] hover:bg-[#006d32]/20',
-      activeClass: 'bg-[#006d32] text-white shadow-xs',
-    },
-    {
-      key: 'RETURN_RTO',
-      label: t.tabReturn,
-      count: tabCounts.RETURN_RTO,
-      idleClass: 'bg-[#ffdad6] text-[#93000a] hover:brightness-95',
-      activeClass: 'bg-[#ba1a1a] text-white shadow-xs',
-    },
+    { key: 'ALL', label: t.tabAll, count: tabCounts.ALL },
+    { key: 'IN_REVIEW', label: t.tabInReview, count: tabCounts.IN_REVIEW },
+    { key: 'IN_TRANSIT_GROUP', label: t.tabInTransit, count: tabCounts.IN_TRANSIT_GROUP },
+    { key: 'OUT_FOR_DELIVERY', label: t.tabOutForDelivery, count: tabCounts.OUT_FOR_DELIVERY },
+    { key: 'DELIVERED', label: t.tabDelivered, count: tabCounts.DELIVERED },
+    { key: 'RETURN_RTO', label: t.tabReturn, count: tabCounts.RETURN_RTO },
   ];
 
   return (
-    <div className="bg-white p-4 rounded-xl shadow-sm border border-[#bbcbb9]/20 flex flex-col gap-4">
+    <div className="bg-white p-3.5 rounded-xl border border-slate-200/80 flex flex-col gap-3">
       {/* Top Filter Row */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
         {/* Live Search Bar */}
-        <div className="relative flex-1 max-w-lg">
-          <AppIcon name="search" className="absolute left-3 top-2.5 text-[#565e74] text-[18px] pointer-events-none" />
+        <div className="relative flex-1 max-w-md">
+          <AppIcon name="search" className="absolute left-3 top-2.5 text-slate-400 text-[16px] pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={t.searchPlaceholder}
-            className="w-full h-10 pl-9 pr-8 bg-[#eff4ff] rounded-lg text-[14px] text-[#0b1c30] placeholder:text-[#565e74] border border-transparent focus:outline-none focus:bg-white focus:border-[#0059bb] focus:ring-2 focus:ring-[#0059bb]/20 transition-all"
+            className="w-full h-9 pl-9 pr-8 bg-slate-50 border border-slate-200 rounded-lg text-[13px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 transition-all"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange('')}
               aria-label="Clear search"
-              className="absolute right-2.5 top-2.5 text-[#565e74] hover:text-[#0b1c30] cursor-pointer"
+              className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-700 cursor-pointer"
             >
-              <AppIcon name="close" className="text-[18px]" />
+              <AppIcon name="close" className="text-[16px]" />
             </button>
           )}
         </div>
@@ -140,7 +102,7 @@ export default function CourierFiltersBar({
               aria-label="Filter by courier partner"
               value={partnerFilter}
               onChange={(e) => onPartnerChange(e.target.value as CourierPartnerKey)}
-              className="h-10 pl-4 pr-8 bg-[#eff4ff] hover:bg-[#e5eeff] rounded-lg text-[14px] font-medium text-[#0b1c30] appearance-none focus:outline-none focus:ring-2 focus:ring-[#0059bb]/20 cursor-pointer transition-colors"
+              className="h-9 pl-3 pr-8 bg-slate-50 hover:bg-slate-100/80 border border-slate-200 rounded-lg text-[13px] font-medium text-slate-700 appearance-none focus:outline-none focus:border-emerald-600 cursor-pointer transition-colors"
             >
               <option value="steadfast">{t.partnerSteadfast}</option>
               <option value="all">{t.partnerAll}</option>
@@ -148,7 +110,7 @@ export default function CourierFiltersBar({
               <option value="redx">{t.partnerRedx}</option>
               <option value="paperfly">{t.partnerPaperfly}</option>
             </select>
-            <AppIcon name="expand_more" className="absolute right-2.5 top-2.5 text-[18px] text-[#565e74] pointer-events-none" />
+            <AppIcon name="expand_more" className="absolute right-2.5 top-2.5 text-[16px] text-slate-400 pointer-events-none" />
           </div>
 
           {/* Date Preset Dropdown */}
@@ -156,15 +118,15 @@ export default function CourierFiltersBar({
             <button
               type="button"
               onClick={() => setDateMenuOpen((prev) => !prev)}
-              className="h-10 px-4 bg-[#eff4ff] hover:bg-[#e5eeff] text-[#0b1c30] rounded-lg text-[14px] font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="h-9 px-3 bg-slate-50 hover:bg-slate-100/80 border border-slate-200 text-slate-700 rounded-lg text-[13px] font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <AppIcon name="calendar_today" className="text-[16px] text-[#565e74]" />
+              <AppIcon name="calendar_today" className="text-[15px] text-slate-400" />
               <span>{dateLabels[dateFilter]}</span>
-              <AppIcon name="arrow_drop_down" className="text-[16px] text-[#565e74]" />
+              <AppIcon name="arrow_drop_down" className="text-[15px] text-slate-400" />
             </button>
 
             {dateMenuOpen && (
-              <div className="absolute right-0 mt-1.5 w-48 bg-white rounded-xl shadow-xl border border-[#bbcbb9]/40 p-1.5 z-30">
+              <div className="absolute right-0 mt-1.5 w-44 bg-white rounded-xl shadow-lg border border-slate-200/80 p-1.5 z-30">
                 {(Object.keys(dateLabels) as DateFilterKey[]).map((key) => (
                   <button
                     key={key}
@@ -173,10 +135,10 @@ export default function CourierFiltersBar({
                       onDateChange(key);
                       setDateMenuOpen(false);
                     }}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer ${
+                    className={`w-full text-left px-3 py-1.5 rounded-lg text-[13px] transition-colors cursor-pointer ${
                       dateFilter === key
-                        ? 'bg-[#eff4ff] text-[#0059bb] font-semibold'
-                        : 'text-[#0b1c30] hover:bg-[#eff4ff]/60'
+                        ? 'bg-slate-100 text-slate-900 font-medium'
+                        : 'text-slate-600 hover:bg-slate-50'
                     }`}
                   >
                     {dateLabels[key]}
@@ -191,15 +153,15 @@ export default function CourierFiltersBar({
             onClick={onExportCsv}
             title={t.exportCsv}
             aria-label={t.exportCsv}
-            className="h-10 w-10 flex items-center justify-center bg-[#eff4ff] hover:bg-[#e5eeff] text-[#0b1c30] rounded-lg transition-colors cursor-pointer"
+            className="h-9 w-9 flex items-center justify-center bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 rounded-lg transition-colors cursor-pointer"
           >
-            <AppIcon name="download" className="text-[18px] text-[#565e74]" />
+            <AppIcon name="download" className="text-[16px]" />
           </button>
         </div>
       </div>
 
-      {/* Status Filter Pill Bar */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+      {/* Status Segmented Tabs */}
+      <div className="flex items-center gap-1 overflow-x-auto pt-1 border-t border-slate-100">
         {tabs.map((tab) => {
           const isActive = statusTab === tab.key;
           return (
@@ -207,11 +169,16 @@ export default function CourierFiltersBar({
               key={tab.key}
               type="button"
               onClick={() => onStatusTabChange(tab.key)}
-              className={`px-3 py-1 rounded-full text-[12px] font-semibold tracking-wide whitespace-nowrap transition-all cursor-pointer ${
-                isActive ? tab.activeClass : tab.idleClass
+              className={`px-3 py-1.5 rounded-lg text-[12.5px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                isActive
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`}
             >
-              {tab.label} ({tab.count})
+              {tab.label}{' '}
+              <span className={`tabular-nums ${isActive ? 'text-slate-300' : 'text-slate-400'}`}>
+                {tab.count}
+              </span>
             </button>
           );
         })}
