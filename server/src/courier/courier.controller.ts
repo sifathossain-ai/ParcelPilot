@@ -1,8 +1,10 @@
-import { Controller, Post, Body } from '@nestjs/common';
+import { Controller, Post, Body, UseGuards } from '@nestjs/common';
 import { CourierService } from './courier.service';
 import { BookCourierDto } from './dto/book-courier.dto';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @Controller('courier')
+@UseGuards(JwtAuthGuard)
 export class CourierController {
   constructor(private readonly courierService: CourierService) {}
 
