@@ -16,7 +16,6 @@ import DashboardTopbar from '@/components/dashboard/DashboardTopbar';
 import AnalyticsSection from '@/components/dashboard/AnalyticsSection';
 import AttentionAndRoster from '@/components/dashboard/AttentionAndRoster';
 import {
-  NewOrderModal,
   AttentionFixModal,
   OrderInspectorModal,
 } from '@/components/dashboard/QuickOrderModal';
@@ -38,7 +37,6 @@ export default function DashboardPage() {
   const [inTransitCount, setInTransitCount] = useState(86);
   const [deliveredCount] = useState(34);
 
-  const [newOrderModalOpen, setNewOrderModalOpen] = useState(false);
   const [editingAttention, setEditingAttention] =
     useState<AttentionItem | null>(null);
   const [inspectingOrder, setInspectingOrder] = useState<{
@@ -67,12 +65,12 @@ export default function DashboardPage() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'n') {
         e.preventDefault();
-        setNewOrderModalOpen(true);
+        router.push('/dashboard/new-order');
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [router]);
 
   const handleLogout = () => {
     clearAuthSession();
@@ -81,7 +79,7 @@ export default function DashboardPage() {
 
   const handleSelectNav = (nav: DashboardNavKey) => {
     if (nav === 'new-order') {
-      setNewOrderModalOpen(true);
+      router.push('/dashboard/new-order');
       return;
     }
     if (nav === 'courier-bookings') {
@@ -128,13 +126,6 @@ export default function DashboardPage() {
     showToast('Exported parcelpilot_daily_dispatch.csv');
   };
 
-  const handleCreateOrder = (newOrder: ConsignmentOrder) => {
-    setOrders((prev) => [newOrder, ...prev]);
-    setTotalOrdersCount((prev) => prev + 1);
-    setReadyToBookCount((prev) => prev + 1);
-    showToast(`Added ${newOrder.id} (${newOrder.customerName}) as READY_TO_BOOK`);
-  };
-
   const handleBookOrder = (orderId: string) => {
     const generatedSf = `SF-${Math.floor(70000000 + Math.random() * 29000000)}`;
     setOrders((prev) =>
@@ -166,7 +157,6 @@ export default function DashboardPage() {
 
   const shopDisplayName = user?.shopName || 'Dhaka Trends & Co.';
   const t = DASHBOARD_COPY[lang];
-  const nextOrderNumber = 8493 + (orders.length - INITIAL_ORDERS.length);
 
   return (
     <div className="min-h-screen bg-[#f8f9ff] text-[#0b1c30] font-sans">
@@ -185,7 +175,7 @@ export default function DashboardPage() {
           onChangeLang={setLang}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
-          onOpenNewOrder={() => setNewOrderModalOpen(true)}
+          onOpenNewOrder={() => router.push('/dashboard/new-order')}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onSelectNav={handleSelectNav}
           user={user}
@@ -249,7 +239,7 @@ export default function DashboardPage() {
 
                 <button
                   type="button"
-                  onClick={() => setNewOrderModalOpen(true)}
+                  onClick={() => router.push('/dashboard/new-order')}
                   className="inline-flex items-center gap-2 h-10 px-4 bg-[#00d166] text-[#005324] font-semibold text-[13px] rounded-lg shadow-xs hover:brightness-95 transition-all cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[18px]">
@@ -318,7 +308,7 @@ export default function DashboardPage() {
                   onInspectOrder={(order, mode) =>
                     setInspectingOrder({ order, mode })
                   }
-                  onViewAllOrders={() => setActiveNav('orders')}
+                  onViewAllOrders={() => router.push('/dashboard/orders')}
                 />
               </>
             )}
@@ -327,13 +317,6 @@ export default function DashboardPage() {
       </div>
 
       {/* Modals */}
-      <NewOrderModal
-        open={newOrderModalOpen}
-        onClose={() => setNewOrderModalOpen(false)}
-        onCreateOrder={handleCreateOrder}
-        nextOrderNum={nextOrderNumber}
-      />
-
       <AttentionFixModal
         key={editingAttention?.id || 'closed'}
         item={editingAttention}

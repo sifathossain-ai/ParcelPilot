@@ -32,7 +32,7 @@ describe('AuthService', () => {
   beforeEach(() => {
     userRepository = {
       findOne: jest.fn(),
-      create: jest.fn((data) => data as User),
+      create: jest.fn((data: unknown) => data as User) as unknown as Repository<User>['create'],
       save: jest.fn(),
       createQueryBuilder: jest.fn(),
     };
