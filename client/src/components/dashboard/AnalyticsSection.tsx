@@ -15,6 +15,8 @@ interface AnalyticsSectionProps {
   readyToBookCount: number;
   inTransitCount: number;
   deliveredCount: number;
+  returnedCount?: number;
+  isLiveBackend?: boolean;
 }
 
 function buildSmoothPath(coords: { x: number; y: number }[]): string {
@@ -35,7 +37,42 @@ export default function AnalyticsSection({
   readyToBookCount,
   inTransitCount,
   deliveredCount,
+  returnedCount = 0,
+  isLiveBackend = false,
 }: AnalyticsSectionProps) {
+  const breakdownItems = isLiveBackend
+    ? [
+        {
+          label: 'Delivered',
+          labelBn: 'ডেলিভার্ড',
+          count: deliveredCount,
+          percent: totalOrdersCount > 0 ? Math.round((deliveredCount / totalOrdersCount) * 100) : 0,
+          color: '#213145',
+        },
+        {
+          label: 'In Transit',
+          labelBn: 'ট্রানজিটে আছে',
+          count: inTransitCount,
+          percent: totalOrdersCount > 0 ? Math.round((inTransitCount / totalOrdersCount) * 100) : 0,
+          color: '#00d166',
+        },
+        {
+          label: 'Ready to Book',
+          labelBn: 'বুকিংয়ের জন্য প্রস্তুত',
+          count: readyToBookCount,
+          percent: totalOrdersCount > 0 ? Math.round((readyToBookCount / totalOrdersCount) * 100) : 0,
+          color: '#0070ea',
+        },
+        {
+          label: 'Returned / Exception',
+          labelBn: 'রিটার্ন / সমস্যা',
+          count: returnedCount,
+          percent: totalOrdersCount > 0 ? Math.round((returnedCount / totalOrdersCount) * 100) : 0,
+          color: '#ba1a1a',
+          isError: true,
+        },
+      ]
+    : STATUS_BREAKDOWN_ITEMS;
   const [range, setRange] = useState<TrendRange>('Daily');
   const currentSeries = TREND_DATA[range];
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -383,7 +420,7 @@ export default function AnalyticsSection({
 
           {/* Breakdown Legend */}
           <div className="flex flex-col gap-2 pt-2">
-            {STATUS_BREAKDOWN_ITEMS.map((item) => (
+            {breakdownItems.map((item) => (
               <div
                 key={item.label}
                 className="flex items-center justify-between text-[14px]"
