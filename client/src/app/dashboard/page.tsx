@@ -315,7 +315,11 @@ export default function DashboardPage() {
   const t = DASHBOARD_COPY[lang];
 
   return (
-    <div className="min-h-screen bg-[#f8f9ff] text-[#0b1c30] font-sans">
+    <div
+      className={`min-h-screen bg-slate-50/70 text-slate-900 font-sans ${
+        lang === 'BN' ? 'font-bangla' : ''
+      }`}
+    >
       <DashboardSidebar
         activeNav={activeNav}
         onSelectNav={handleSelectNav}
@@ -342,21 +346,26 @@ export default function DashboardPage() {
           <div className="flex flex-col w-full gap-6">
             {/* Sub-tab Banner when viewing Orders / Courier Bookings / Settings */}
             {activeNav !== 'dashboard' && (
-              <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-xs flex items-center justify-between">
+              <div className="bg-white rounded-xl p-4 border border-slate-200/80 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <AppIcon name={activeNav === 'orders'
-                      ? 'inventory_2'
-                      : activeNav === 'courier-bookings'
-                        ? 'local_shipping'
-                        : 'settings'} className="text-[#006d32]" />
-                  <span className="font-semibold text-[14px] capitalize">
+                  <AppIcon
+                    name={
+                      activeNav === 'orders'
+                        ? 'inventory_2'
+                        : activeNav === 'courier-bookings'
+                          ? 'local_shipping'
+                          : 'settings'
+                    }
+                    className="text-emerald-600"
+                  />
+                  <span className="font-semibold text-[14px] text-slate-900 capitalize">
                     {activeNav.replace('-', ' ')} View (Mock Preview)
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveNav('dashboard')}
-                  className="text-[12px] font-semibold text-[#0059bb] hover:underline cursor-pointer"
+                  className="text-[12px] font-medium text-slate-600 hover:text-slate-900 hover:underline cursor-pointer"
                 >
                   Back to Overview
                 </button>
@@ -366,15 +375,10 @@ export default function DashboardPage() {
             {/* 1. Header & Welcome Area */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-1.5">
-                  <h1 className="text-[22px] sm:text-[24px] leading-[32px] font-semibold text-[#0b1c30] tracking-tight">
-                    {t.welcomeBack}, {shopDisplayName}
-                  </h1>
-                  <span className="text-[24px]" aria-hidden="true">
-                    👋
-                  </span>
-                </div>
-                <p className="text-[14px] leading-[20px] text-[#565e74]">
+                <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+                  {t.welcomeBack}, {shopDisplayName}
+                </h1>
+                <p className="text-[13.5px] text-slate-500">
                   {t.subtitle}
                 </p>
               </div>
@@ -383,20 +387,19 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={handleExportCsv}
-                  className="inline-flex items-center gap-2 h-10 px-4 bg-white text-[#0b1c30] font-semibold text-[13px] rounded-lg shadow-xs border border-slate-100 hover:bg-[#eff4ff] transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 h-9 px-3.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer"
                 >
-                  <AppIcon name="download" className="text-[18px] text-[#565e74]" />
+                  <AppIcon name="download" className="text-[16px] text-slate-500" />
                   <span>{t.exportCsv}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => router.push('/dashboard/new-order')}
-                  className="inline-flex items-center gap-2 h-10 px-4 bg-[#00d166] text-[#005324] font-semibold text-[13px] rounded-lg shadow-xs hover:brightness-95 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white h-9 px-3.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer"
                 >
-                  <AppIcon name="add_circle" className="text-[18px]" />
                   <span>{t.newOrderPaste}</span>
-                  <kbd className="ml-1 px-1.5 py-0.5 text-[11px] font-semibold bg-[#005324]/10 rounded">
+                  <kbd className="hidden sm:inline-block ml-1 px-1.5 py-0.5 text-[10.5px] font-medium bg-white/15 text-emerald-50 rounded">
                     ⌘N
                   </kbd>
                 </button>
@@ -404,32 +407,32 @@ export default function DashboardPage() {
             </div>
 
             {activeNav === 'settings' ? (
-              <div className="bg-white rounded-xl p-6 shadow-xs border border-slate-100 max-w-2xl">
-                <h2 className="text-[18px] font-bold text-[#0b1c30] mb-1">
+              <div className="bg-white rounded-xl p-6 border border-slate-200/80 max-w-2xl">
+                <h2 className="text-[16px] font-semibold text-slate-900 mb-1">
                   Merchant &amp; Steadfast API Settings
                 </h2>
-                <p className="text-[13px] text-[#565e74] mb-4">
+                <p className="text-[13px] text-slate-500 mb-4">
                   Connect live Steadfast Courier API keys once backend server deployment is active.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
                   <div>
-                    <label className="block font-semibold text-[#0b1c30] mb-1">
+                    <label className="block font-medium text-slate-700 mb-1">
                       Store Name
                     </label>
                     <input
                       readOnly
                       value={shopDisplayName}
-                      className="w-full h-10 px-3 rounded-lg bg-[#eff4ff] border border-[#bbcbb9]/40 text-[#0b1c30]"
+                      className="w-full h-10 px-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-900"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-[#0b1c30] mb-1">
+                    <label className="block font-medium text-slate-700 mb-1">
                       Merchant Email
                     </label>
                     <input
                       readOnly
                       value={user?.email || 'dhakatrends@gmail.com'}
-                      className="w-full h-10 px-3 rounded-lg bg-[#eff4ff] border border-[#bbcbb9]/40 text-[#0b1c30]"
+                      className="w-full h-10 px-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-900"
                     />
                   </div>
                 </div>
@@ -437,15 +440,15 @@ export default function DashboardPage() {
             ) : (
               <>
                 {isLiveBackend && totalOrdersCount === 0 && (
-                  <div className="rounded-xl border border-[#00d166]/40 bg-[#e8f5e9]/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="text-[13px] text-[#0b1c30]">
-                      <span className="font-bold">PostgreSQL Connected:</span> No orders saved yet. Create a parcel via Gemini AI or load 5 sample orders to explore live stats.
+                  <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="text-[13px] text-slate-700">
+                      <span className="font-semibold text-slate-900">PostgreSQL Connected:</span> No orders saved yet. Create a parcel via Gemini AI or load 5 sample orders to explore live stats.
                     </div>
                     <button
                       type="button"
                       onClick={handleSeedSampleOrders}
                       disabled={seedingDemo}
-                      className="shrink-0 px-3.5 py-2 rounded-lg bg-[#006d32] text-white text-[12px] font-semibold hover:brightness-95 transition-all cursor-pointer disabled:opacity-60"
+                      className="shrink-0 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[12px] font-medium transition-colors cursor-pointer disabled:opacity-60"
                     >
                       {seedingDemo ? 'Seeding...' : 'Load 5 Sample Orders'}
                     </button>
@@ -500,8 +503,8 @@ export default function DashboardPage() {
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-5 right-5 z-50 bg-[#0b1c30] text-white px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 text-[13px] font-medium flex items-center gap-2">
-          <AppIcon name="check_circle" className="text-[#00d166] text-[18px]" />
+        <div className="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg border border-slate-800 text-[13px] font-medium flex items-center gap-2">
+          <AppIcon name="check_circle" className="text-emerald-400 text-[18px]" />
           <span>{toastMessage}</span>
         </div>
       )}
