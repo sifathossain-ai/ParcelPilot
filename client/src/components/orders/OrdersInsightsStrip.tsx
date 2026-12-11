@@ -2,12 +2,13 @@
 
 import AppIcon from '@/components/ui/AppIcon';
 import React from 'react';
-import { COURIER_SPLIT_MOCK, OrdersCopy } from '@/data/ordersMock';
+import { CourierSplitItem, OrdersCopy } from '@/data/ordersMock';
 
 interface OrdersInsightsStripProps {
   t: OrdersCopy;
   reviewQueueCount: number;
   aiParsingAvg: string;
+  courierSplit?: CourierSplitItem[];
   onConfigureRouting: () => void;
   onBatchResolveThanas: () => void;
   onReviewQueue: () => void;
@@ -16,10 +17,17 @@ interface OrdersInsightsStripProps {
 
 const CALM_COURIER_COLORS = ['#10b981', '#3b82f6', '#94a3b8'];
 
+const EMPTY_SPLIT: CourierSplitItem[] = [
+  { name: 'Steadfast Courier', count: 0, percent: 0, color: '#10b981' },
+  { name: 'Pathao Logistics', count: 0, percent: 0, color: '#3b82f6' },
+  { name: 'RedX / Other', count: 0, percent: 0, color: '#94a3b8' },
+];
+
 export default function OrdersInsightsStrip({
   t,
   reviewQueueCount,
   aiParsingAvg,
+  courierSplit = EMPTY_SPLIT,
   onConfigureRouting,
   onBatchResolveThanas,
   onReviewQueue,
@@ -35,12 +43,12 @@ export default function OrdersInsightsStrip({
               {t.insights.courierSplit}
             </h3>
             <span className="text-[11.5px] font-medium text-slate-400">
-              Oct 2025
+              Live
             </span>
           </div>
 
           <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden flex my-2">
-            {COURIER_SPLIT_MOCK.map((item, idx) => (
+            {courierSplit.map((item, idx) => (
               <div
                 key={item.name}
                 style={{
@@ -52,7 +60,7 @@ export default function OrdersInsightsStrip({
           </div>
 
           <div className="flex flex-col gap-1.5 text-[12px] mt-1">
-            {COURIER_SPLIT_MOCK.map((item, idx) => (
+            {courierSplit.map((item, idx) => (
               <div
                 key={item.name}
                 className="flex items-center justify-between"
